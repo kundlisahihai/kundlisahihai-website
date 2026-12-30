@@ -492,10 +492,18 @@
           .replace(/\bGemini\b/gi, "Expert 1")
           .replace(/\bClaude\b/gi, "Expert 2")
           .replace(/\b(?:ChatGPT|GPT-4o?|GPT)\b/gi, "Expert 3")
-          .replace(/\b3\s*AIs?\b/gi, "3 Experts")
           .replace(/जेमिनी/g, "Expert 1")
           .replace(/क्लॉड/g, "Expert 2")
-          .replace(/चैटजीपीटी/g, "Expert 3");
+          .replace(/चैटजीपीटी/g, "Expert 3")
+          .replace(/तीनों\s*AIs?\b/gi, "तीनों Experts")
+          .replace(/सभी\s*AIs?\b/gi, "सभी Experts")
+          .replace(/दोनों\s*AIs?\b/gi, "दोनों Experts")
+          .replace(/\b3\s*AIs?\b/gi, "3 Experts")
+          .replace(/\bAIs\b/g, "Experts")
+          .replace(/\bAI\b/g, "Expert")
+          .replace(/एआई/g, "Expert")
+          .replace(/\bBook[- ]?(?:Backed|Based)\s+Review\b/gi, "Text-Based Review")
+          .replace(/(?:पुस्तक|किताब)[- ]?आधारित\s*(?:समीक्षा|विश्लेषण)/g, "Text-Based Review");
       }
 
       function renderAiTab(c) {
