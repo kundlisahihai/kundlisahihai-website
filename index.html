@@ -89,6 +89,7 @@
       SUPABASE_ANON_KEY: "",
       RAZORPAY_KEY_ID: "",
       RAZORPAY_PAYMENT_LINK: "https://rzp.io/rzp/TcqGo1fh",
+      N8N_WEBHOOK_URL: "https://kundlisahihai.app.n8n.cloud/webhook/kundli-consultation",
       WHATSAPP_CHANNEL_URL: "https://whatsapp.com/channel/",
       FACE_TO_FACE_FEE: 1000,
       FACE_TO_FACE_DURATION: "30 मिनट",
@@ -2398,6 +2399,36 @@
           state.consultations.unshift(record);
           safeSet(STORAGE_CONSULTS_KEY, state.consultations);
           renderConsultations();
+
+          // Live n8n Workflow A dispatch (saves to Supabase + admin.html + 5-tab Excel + 3 Experts)
+          const webhookUrl = (window.KSH_CONFIG && window.KSH_CONFIG.N8N_WEBHOOK_URL) || "https://kundlisahihai.app.n8n.cloud/webhook/kundli-consultation";
+          const birthDobRaw = prof ? (prof.dob || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.dob || "") : "");
+          const birthDobIso = (typeof parseDobToIso === "function" && parseDobToIso(birthDobRaw)) ? parseDobToIso(birthDobRaw) : birthDobRaw;
+          const birthTobRaw = prof ? (prof.tob || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.tob || "") : "");
+          const birthTobShort = String(birthTobRaw || "").slice(0, 5);
+          const birthPlaceRaw = prof ? (prof.place || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.place || "") : "");
+          const n8nPayload = {
+            Ticket_ID: record.ticketId,
+            Client_Name: record.profileName,
+            Birth_Date: birthDobIso,
+            Birth_Time: birthTobShort,
+            Birth_Place: birthPlaceRaw,
+            Client_Phone: record.whatsapp,
+            Preferred_Language: record.language === "हिंदी" ? "Hindi" : (record.language === "ગુજરાતી" ? "Gujarati" : record.language),
+            Client_Question: isOpd ? (record.question + " (प्रत्यक्ष भेंट स्लॉट: " + record.opdSlot + ")") : record.question,
+            Mode: record.mode,
+            Topic: record.topic,
+            Source: "website"
+          };
+          if (webhookUrl) {
+            fetch(webhookUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(n8nPayload)
+            }).then(function (r) {
+              if (r.ok) showToast("आपका परामर्श अनुरोध सफलतापूर्वक दर्ज हो गया!", "success");
+            }).catch(function () {});
+          }
 
           let sumHtml =
             "<div><b>टिकट आईडी:</b> " + record.ticketId + "</div>" +
