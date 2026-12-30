@@ -187,8 +187,8 @@
           </div>
 
           <div class="lg:col-span-1">
-            <label for="input-dob" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblDob">जन्म तिथि</label>
-            <input id="input-dob" type="date" required class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+            <label for="input-dob" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblDob">जन्म तिथि (DD.MM.YYYY)</label>
+            <input id="input-dob" type="text" inputmode="numeric" maxlength="10" required placeholder="DD.MM.YYYY (जैसे 14.02.1980)" autocomplete="bday" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40 font-mono tracking-wide" />
           </div>
 
           <div class="lg:col-span-1">
@@ -196,41 +196,17 @@
             <input id="input-tob" type="time" step="1" required class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
           </div>
 
-          <div class="lg:col-span-1">
-            <label for="input-place" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblPlace">जन्म स्थान (शहर)</label>
-            <input id="input-place" type="text" list="indian-cities" required placeholder="जैसे: Ahmedabad, Sikar" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
-            <datalist id="indian-cities">
-              <option value="Ahmedabad, Gujarat"></option>
-              <option value="Sikar, Rajasthan"></option>
-              <option value="Jaipur, Rajasthan"></option>
-              <option value="Surat, Gujarat"></option>
-              <option value="Vadodara, Gujarat"></option>
-              <option value="Rajkot, Gujarat"></option>
-              <option value="Mumbai, Maharashtra"></option>
-              <option value="Pune, Maharashtra"></option>
-              <option value="New Delhi, Delhi"></option>
-              <option value="Bengaluru, Karnataka"></option>
-              <option value="Hyderabad, Telangana"></option>
-              <option value="Kolkata, West Bengal"></option>
-              <option value="Chennai, Tamil Nadu"></option>
-              <option value="Indore, Madhya Pradesh"></option>
-              <option value="Jodhpur, Rajasthan"></option>
-              <option value="Udaipur, Rajasthan"></option>
-              <option value="Bikaner, Rajasthan"></option>
-              <option value="Lucknow, Uttar Pradesh"></option>
-              <option value="Varanasi, Uttar Pradesh"></option>
-              <option value="Chandigarh"></option>
-              <option value="Dubai, UAE"></option>
-              <option value="London, UK"></option>
-              <option value="Singapore"></option>
-              <option value="New York, USA"></option>
-            </datalist>
+          <div class="lg:col-span-1 relative" id="place-autocomplete-wrap">
+            <label for="input-place" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblPlace">जन्म स्थान (गाँव / शहर / देश)</label>
+            <input id="input-place" type="text" required autocomplete="off" placeholder="कोई भी गाँव या शहर टाइप करें..." class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+            <div id="place-selected-hint" class="hidden text-[11px] text-maroon-dark mt-1 font-mono"></div>
+            <div id="place-suggestions" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-[#DFD1C0] rounded-xl shadow-lg max-h-60 overflow-y-auto divide-y divide-stone-100"></div>
           </div>
 
           <div class="sm:col-span-2 lg:col-span-5 flex flex-wrap items-center justify-between gap-3 pt-1">
             <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-stone-700 cursor-pointer select-none">
               <input id="input-save-profile" type="checkbox" checked class="w-4 h-4 rounded accent-maroon" />
-              <span data-i18n="saveCheck">इसे "मेरी कुंडलियाँ" में सेव करें</span>
+              <span data-i18n="saveCheck">इसे "मेरी कुंडलियाँ" में सेव करें <span class="text-[11px] text-stone-500">(लॉगिन आवश्यक)</span></span>
             </label>
 
             <button id="generate-btn" type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
@@ -343,7 +319,7 @@
                 <h3 class="font-bold text-maroon-dark text-base" data-i18n="d1Title">लग्न कुंडली (D1)</h3>
                 <span id="d1-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-cream text-maroon font-medium">अंश व अवस्था सहित</span>
               </div>
-              <div id="d1-svg-wrap" class="w-full max-w-[380px]"></div>
+              <div id="d1-svg-wrap" class="w-full max-w-[460px]"></div>
             </div>
 
             <div class="bg-white rounded-2xl border border-[#E8DDD0] p-4 sm:p-5 card-shadow flex flex-col items-center">
@@ -351,7 +327,7 @@
                 <h3 class="font-bold text-maroon-dark text-base" data-i18n="d9Title">नवांश कुंडली (D9)</h3>
                 <span id="d9-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-cream text-maroon font-medium">विवाह एवं बल</span>
               </div>
-              <div id="d9-svg-wrap" class="w-full max-w-[380px]"></div>
+              <div id="d9-svg-wrap" class="w-full max-w-[460px]"></div>
             </div>
           </div>
 
@@ -405,7 +381,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-5 flex flex-col items-center">
-                <div id="transit-svg-wrap" class="w-full max-w-[360px]"></div>
+                <div id="transit-svg-wrap" class="w-full max-w-[440px]"></div>
                 <div class="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-stone-600">
                   <span><b class="text-maroon-dark">↑</b> उच्च</span>
                   <span><b class="text-maroon-dark">↓</b> नीच</span>
@@ -467,7 +443,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-5 flex flex-col items-center">
-                <div id="varsha-svg-wrap" class="w-full max-w-[360px]"></div>
+                <div id="varsha-svg-wrap" class="w-full max-w-[440px]"></div>
                 <div class="mt-2.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-stone-600">
                   <span><b class="text-maroon-dark">मुं</b> मुंथा (Muntha)</span>
                   <span><b class="text-maroon-dark">↑</b> उच्च</span>
@@ -644,8 +620,8 @@
           <!-- OPD Date/Slot Fields (Hidden in Online Mode) -->
           <div id="opd-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-ivory border border-[#E8DDD0]">
             <div>
-              <label for="opd-date" class="block text-xs font-semibold text-stone-700 mb-1">पसंदीदा भेंट तिथि (Date)</label>
-              <input id="opd-date" type="date" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white" />
+              <label for="opd-date" class="block text-xs font-semibold text-stone-700 mb-1">पसंदीदा भेंट तिथि (DD.MM.YYYY)</label>
+              <input id="opd-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD.MM.YYYY (जैसे 15.01.2027)" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white font-mono tracking-wide" />
             </div>
             <div>
               <label for="opd-slot" class="block text-xs font-semibold text-stone-700 mb-1">पसंदीदा 30-मिनट समय स्लॉट</label>
@@ -740,6 +716,10 @@
                 <input id="auth-email" type="email" required placeholder="name@example.com" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm" />
               </div>
               <div>
+                <label for="auth-mobile" class="block text-xs font-semibold text-stone-700 mb-1">मोबाइल / WhatsApp नंबर <span class="text-[11px] font-normal text-stone-500">(नए अकाउंट के लिए आवश्यक)</span></label>
+                <input id="auth-mobile" type="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm" />
+              </div>
+              <div>
                 <div class="flex items-center justify-between mb-1">
                   <label for="auth-password" class="block text-xs font-semibold text-stone-700">पासवर्ड (Password)</label>
                   <button id="show-forgot-btn" type="button" class="text-[11px] font-semibold text-maroon hover:underline">पासवर्ड भूल गए?</button>
@@ -749,6 +729,10 @@
               <label class="flex items-start gap-2 text-[11px] text-stone-600 cursor-pointer">
                 <input id="auth-consent" type="checkbox" checked class="mt-0.5 w-3.5 h-3.5 rounded accent-maroon shrink-0" />
                 <span>मैं Privacy Policy व Terms से सहमत हूँ।</span>
+              </label>
+              <label class="flex items-start gap-2 text-[11px] text-stone-600 cursor-pointer">
+                <input id="auth-marketing-optin" type="checkbox" class="mt-0.5 w-3.5 h-3.5 rounded accent-maroon shrink-0" />
+                <span>मैं WhatsApp / SMS पर मुफ्त दैनिक राशिफल, शुभ मुहूर्त व नए अपडेट प्राप्त करने की सहमति देता/देती हूँ (वैकल्पिक — कभी भी बंद कर सकते हैं)।</span>
               </label>
               <div class="flex gap-2">
                 <button id="auth-signin-btn" type="submit" class="flex-1 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold transition-colors">लॉगिन करें</button>
@@ -866,6 +850,75 @@
           बाद में करें
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: Soft Gate Login Popup -->
+  <div id="soft-gate-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-[#E8DDD0]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold text-maroon-dark bg-ivory px-2.5 py-0.5 rounded-full border border-[#DFD1C0]">सुरक्षित अकाउंट</span>
+          <h3 id="soft-gate-title" class="text-lg font-bold text-maroon-dark mt-1.5">आगे बढ़ने के लिए लॉगिन करें</h3>
+        </div>
+        <button id="close-soft-gate-modal" type="button" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="soft-gate-msg" class="text-xs sm:text-sm text-stone-600">आप फ्री कुंडली प्रीव्यू बिना लॉगिन के देख सकते हैं। कुंडली सेव करने या परामर्श बुक करने के लिए कृपया लॉगिन / साइन अप करें।</p>
+      <form id="soft-gate-auth-form" class="space-y-3">
+        <div>
+          <label for="sg-email" class="block text-xs font-semibold text-stone-700 mb-1">ईमेल पता</label>
+          <input id="sg-email" type="email" required placeholder="name@example.com" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <div>
+          <label for="sg-mobile" class="block text-xs font-semibold text-stone-700 mb-1">मोबाइल / WhatsApp नंबर <span class="text-[11px] font-normal text-stone-500">(नए अकाउंट के लिए आवश्यक)</span></label>
+          <input id="sg-mobile" type="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <div>
+          <label for="sg-password" class="block text-xs font-semibold text-stone-700 mb-1">पासवर्ड (कम से कम 6 अक्षर)</label>
+          <input id="sg-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <label class="flex items-start gap-2 text-[11px] text-stone-600 cursor-pointer">
+          <input id="sg-marketing-optin" type="checkbox" class="mt-0.5 w-3.5 h-3.5 rounded accent-maroon shrink-0" />
+          <span>WhatsApp / SMS पर मुफ्त राशिफल व अपडेट पाने की सहमति (वैकल्पिक)।</span>
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+          <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">
+            लॉगिन करें
+          </button>
+          <button id="sg-signup-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] font-semibold text-sm transition-colors">
+            नया अकाउंट बनाएँ
+          </button>
+        </div>
+      </form>
+      <button id="sg-cancel-btn" type="button" class="w-full py-2 text-xs text-stone-500 hover:text-stone-700 font-medium">
+        अभी नहीं, केवल प्रीव्यू देखें
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal: Set New Password (after clicking Supabase reset email link) -->
+  <div id="recovery-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-[#E8DDD0]">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold text-maroon-dark bg-ivory px-2.5 py-0.5 rounded-full border border-[#DFD1C0]">पासवर्ड रीसेट</span>
+          <h3 class="text-lg font-bold text-maroon-dark mt-1.5">नया पासवर्ड सेट करें</h3>
+        </div>
+        <button id="close-recovery-modal" type="button" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="recovery-form" class="space-y-3">
+        <div>
+          <label for="recovery-new-pass" class="block text-xs font-semibold text-stone-700 mb-1">नया पासवर्ड (कम से कम 6 अक्षर)</label>
+          <input id="recovery-new-pass" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">
+          नया पासवर्ड सेव करें
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1041,6 +1094,98 @@
         }, 3200);
       }
 
+      // Date format helpers (DD.MM.YYYY everywhere)
+      function fmtDDMMYYYY(val) {
+        if (!val) return "—";
+        const s = String(val).trim();
+        const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/);
+        if (isoMatch) {
+          return isoMatch[3] + "." + isoMatch[2] + "." + isoMatch[1] + (isoMatch[4] || "");
+        }
+        const dmyMatch = s.match(/^(\d{2})[./-](\d{2})[./-](\d{4})(.*)$/);
+        if (dmyMatch) {
+          return dmyMatch[1] + "." + dmyMatch[2] + "." + dmyMatch[3] + (dmyMatch[4] || "");
+        }
+        return s;
+      }
+
+      function parseDobToIso(val) {
+        if (!val) return null;
+        const s = String(val).trim();
+        let d, m, y;
+        const m1 = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+        const m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m1) {
+          d = parseInt(m1[1], 10); m = parseInt(m1[2], 10); y = parseInt(m1[3], 10);
+        } else if (m2) {
+          y = parseInt(m2[1], 10); m = parseInt(m2[2], 10); d = parseInt(m2[3], 10);
+        } else {
+          return null;
+        }
+        if (y < 1800 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+        return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      }
+
+      function attachDobMask(el) {
+        if (!el) return;
+        el.addEventListener("input", function () {
+          const digits = el.value.replace(/\D/g, "").slice(0, 8);
+          let out = digits;
+          if (digits.length > 4) out = digits.slice(0, 2) + "." + digits.slice(2, 4) + "." + digits.slice(4);
+          else if (digits.length > 2) out = digits.slice(0, 2) + "." + digits.slice(2);
+          el.value = out;
+        });
+      }
+
+      // Live worldwide city/town/village search state
+      let selectedPlaceCoords = null;
+      let placeSearchTimer = null;
+      let pendingAuthAction = null;
+
+      function openSoftGate(title, message, onSuccess) {
+        pendingAuthAction = typeof onSuccess === "function" ? onSuccess : null;
+        const t = document.getElementById("soft-gate-title");
+        const m = document.getElementById("soft-gate-msg");
+        if (t && title) t.textContent = title;
+        if (m && message) m.textContent = message;
+        document.getElementById("soft-gate-modal").classList.remove("hidden");
+        if (window.lucide) window.lucide.createIcons();
+      }
+      function closeSoftGate() {
+        document.getElementById("soft-gate-modal").classList.add("hidden");
+        pendingAuthAction = null;
+      }
+
+      // Real Supabase Auth REST helpers (active when SUPABASE_ANON_KEY is set in config.js)
+      let recoveryAccessToken = null;
+      function getSupabaseCfg() {
+        const url = (window.KSH_CONFIG && window.KSH_CONFIG.SUPABASE_URL || "").replace(/\/$/, "");
+        const key = (window.KSH_CONFIG && window.KSH_CONFIG.SUPABASE_ANON_KEY || "").trim();
+        return { url: url, key: key, enabled: Boolean(url && key) };
+      }
+
+      async function supabaseAuthRequest(endpoint, method, body, bearerToken) {
+        const cfg = getSupabaseCfg();
+        const headers = {
+          "Content-Type": "application/json",
+          "apikey": cfg.key
+        };
+        if (bearerToken) headers["Authorization"] = "Bearer " + bearerToken;
+        const resp = await fetch(cfg.url + endpoint, {
+          method: method || "POST",
+          headers: headers,
+          body: body ? JSON.stringify(body) : undefined
+        });
+        let data = {};
+        try { data = await resp.json(); } catch (e) {}
+        if (!resp.ok) {
+          throw new Error(data.msg || data.error_description || data.message || ("Auth error " + resp.status));
+        }
+        return data;
+      }
+
       // Build status badges HTML for tables
       function buildStatusBadges(p) {
         const isHi = state.lang === "hi";
@@ -1071,32 +1216,32 @@
         const retroSym = state.lang === "hi" ? "व" : "R";
 
         const HOUSE_COORDS = {
-          1:  { sx: 180, sy: 152, px: 180, py: 90 },
-          2:  { sx: 90,  sy: 54,  px: 90,  py: 27 },
-          3:  { sx: 50,  sy: 95,  px: 28,  py: 76 },
-          4:  { sx: 142, sy: 184, px: 88,  py: 180 },
-          5:  { sx: 50,  sy: 272, px: 28,  py: 268 },
-          6:  { sx: 90,  sy: 316, px: 90,  py: 341 },
-          7:  { sx: 180, sy: 220, px: 180, py: 278 },
-          8:  { sx: 270, sy: 316, px: 270, py: 341 },
-          9:  { sx: 310, sy: 272, px: 332, py: 268 },
-          10: { sx: 218, sy: 184, px: 272, py: 180 },
-          11: { sx: 310, sy: 95,  px: 332, py: 76 },
-          12: { sx: 270, sy: 54,  px: 270, py: 27 }
+          1:  { sx: 180, sy: 158, px: 180, py: 88,  wide: true },
+          2:  { sx: 90,  sy: 74,  px: 90,  py: 34,  wide: false },
+          3:  { sx: 68,  sy: 95,  px: 36,  py: 92,  wide: false },
+          4:  { sx: 154, sy: 185, px: 88,  py: 182, wide: true },
+          5:  { sx: 68,  sy: 274, px: 36,  py: 272, wide: false },
+          6:  { sx: 90,  sy: 296, px: 90,  py: 334, wide: false },
+          7:  { sx: 180, sy: 214, px: 180, py: 278, wide: true },
+          8:  { sx: 270, sy: 296, px: 270, py: 334, wide: false },
+          9:  { sx: 292, sy: 274, px: 324, py: 272, wide: false },
+          10: { sx: 206, sy: 185, px: 272, py: 182, wide: true },
+          11: { sx: 292, sy: 95,  px: 324, py: 92,  wide: false },
+          12: { sx: 270, sy: 74,  px: 270, py: 34,  wide: false }
         };
 
         let itemsSvg = "";
         for (let h = 1; h <= 12; h++) {
           const signNum = ((lagnaSignNum - 1 + (h - 1)) % 12) + 1;
           const c = HOUSE_COORDS[h];
-          itemsSvg += '<text x="' + c.sx + '" y="' + c.sy + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#966216">' + signNum + "</text>";
+          itemsSvg += '<text x="' + c.sx + '" y="' + c.sy + '" text-anchor="middle" font-size="13" font-weight="800" fill="#8B5A12">' + signNum + "</text>";
 
           const pList = housesMap[h] || housesMap[String(h)] || [];
           if (pList.length > 0) {
-            // Each planet gets its own crisp line if <= 3, or compactly stacked
-            const lineStep = pList.length >= 4 ? 12.5 : 14.5;
-            const fontSize = pList.length >= 4 ? 9.5 : 10.8;
-            const startY = c.py - ((pList.length - 1) * (lineStep / 2));
+            const count = pList.length;
+            const fontSize = count >= 4 ? (c.wide ? 13 : 11.8) : count === 3 ? (c.wide ? 14.5 : 13) : (c.wide ? 16 : 14.8);
+            const lineStep = count >= 4 ? (c.wide ? 16 : 14) : count === 3 ? (c.wide ? 18 : 15.5) : 19.5;
+            const startY = c.py - ((count - 1) * (lineStep / 2)) + 4;
 
             pList.forEach(function (pName, idx) {
               const info = pMap[pName] || {};
@@ -1118,7 +1263,7 @@
 
               itemsSvg +=
                 '<text x="' + c.px + '" y="' + (startY + idx * lineStep) + '" text-anchor="middle" font-size="' + fontSize + '" font-weight="700" fill="#5A1212">' +
-                code + '<tspan font-size="' + (fontSize - 1) + '" fill="#6B5B52" font-weight="600">' + degVal + "</tspan>" + syms +
+                code + '<tspan font-size="' + Math.max(10.5, fontSize - 2) + '" fill="#4E3B31" font-weight="700">' + degVal + "</tspan>" + syms +
                 "</text>";
             });
           }
@@ -1207,7 +1352,7 @@
         const vp = data.varshaphal || SAMPLE_PREVIEW.varshaphal;
         if (!vp) return;
 
-        document.getElementById("varsha-meta-line").textContent = (isHi ? "वर्ष प्रवेश: " : "Varshapravesh: ") + (vp.varshapravesh_datetime || "—");
+        document.getElementById("varsha-meta-line").textContent = (isHi ? "वर्ष प्रवेश: " : "Varshapravesh: ") + fmtDDMMYYYY(vp.varshapravesh_datetime || "—");
         document.getElementById("varsha-year-pill").textContent = (isHi ? "वर्ष " : "Year ") + (vp.varsha_year || "—") + " (" + (vp.running_year_number || "") + (isHi ? "वाँ वर्ष)" : "th yr)");
         document.getElementById("vp-lagna").textContent = (isHi ? vp.varsha_lagna.sign_hi : vp.varsha_lagna.sign) + " (" + vp.varsha_lagna.degree + ")";
         document.getElementById("vp-muntha-sign").textContent = isHi ? vp.muntha.sign_hi : vp.muntha.sign;
@@ -1409,7 +1554,7 @@
           return (
             '<button type="button" data-md-idx="' + idx + '" class="text-left p-3 rounded-xl border transition-all cursor-pointer ' + cls + '">' +
             '<div class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-maroon-dark">' + (isHi ? md.planet_hi : md.planet) + "</span>" + curTag + "</div>" +
-            '<div class="text-xs text-stone-500 mt-1">' + md.start + " → " + md.end + "</div>" +
+            '<div class="text-xs text-stone-500 mt-1">' + fmtDDMMYYYY(md.start) + " → " + fmtDDMMYYYY(md.end) + "</div>" +
             "</button>"
           );
         }).join("");
@@ -1429,7 +1574,7 @@
           return (
             '<button type="button" data-ad-idx="' + idx + '" class="text-left p-3 rounded-xl border transition-all cursor-pointer ' + cls + '">' +
             '<div class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-maroon-dark">' + (isHi ? ad.planet_hi : ad.planet) + "</span>" + curTag + "</div>" +
-            '<div class="text-xs text-stone-500 mt-1">' + ad.start + " → " + ad.end + "</div>" +
+            '<div class="text-xs text-stone-500 mt-1">' + fmtDDMMYYYY(ad.start) + " → " + fmtDDMMYYYY(ad.end) + "</div>" +
             "</button>"
           );
         }).join("");
@@ -1448,7 +1593,7 @@
           return (
             '<div class="p-3 rounded-xl border ' + cls + '">' +
             '<div class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-maroon-dark">' + (isHi ? pd.planet_hi : pd.planet) + "</span>" + curTag + "</div>" +
-            '<div class="text-xs text-stone-500 mt-1">' + pd.start + " → " + pd.end + "</div>" +
+            '<div class="text-xs text-stone-500 mt-1">' + fmtDDMMYYYY(pd.start) + " → " + fmtDDMMYYYY(pd.end) + "</div>" +
             "</div>"
           );
         }).join("");
@@ -1465,7 +1610,7 @@
 
         const isHi = state.lang === "hi";
         document.getElementById("res-meta-name").textContent = data.meta.name;
-        document.getElementById("res-meta-details").textContent = data.meta.birth_datetime + " • " + data.meta.place;
+        document.getElementById("res-meta-details").textContent = fmtDDMMYYYY(data.meta.birth_datetime) + " • " + data.meta.place;
 
         const badge = document.getElementById("res-mode-badge");
         const badgeText = document.getElementById("res-mode-text");
@@ -1485,7 +1630,7 @@
         document.getElementById("sum-dasha").textContent = isHi
           ? cd.mahadasha_hi + " / " + cd.antardasha_hi + " / " + cd.pratyantardasha_hi
           : cd.mahadasha + " / " + cd.antardasha + " / " + cd.pratyantardasha;
-        document.getElementById("sum-dasha-date").textContent = (isHi ? "स्थिति: " : "As of: ") + cd.as_of;
+        document.getElementById("sum-dasha-date").textContent = (isHi ? "स्थिति: " : "As of: ") + fmtDDMMYYYY(cd.as_of);
 
         // Slider 1: D1 & D9 Charts WITH Degrees & Exalted/Debil/Vargottama/Combust/Retro signs
         document.getElementById("d1-svg-wrap").innerHTML = buildNorthIndianSVG(data.charts.d1_lagna_sign_num, data.charts.d1_houses, data.planets, true);
@@ -1541,9 +1686,63 @@
         }).join("");
       }
 
+      function normalizeTob(t) {
+        const parts = String(t || "12:00:00").trim().split(":");
+        const hh = String(parseInt(parts[0] || "12", 10)).padStart(2, "0");
+        const mm = String(parseInt(parts[1] || "0", 10)).padStart(2, "0");
+        const ss = String(parseInt(parts[2] || "0", 10)).padStart(2, "0");
+        return hh + ":" + mm + ":" + ss;
+      }
+
+      function makeProfileKey(p) {
+        const nm = String(p.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+        const db = fmtDDMMYYYY(p.dob || "").trim();
+        const tb = normalizeTob(p.tob || "");
+        const pl = String(p.place || "").trim().toLowerCase().replace(/\s+/g, " ");
+        return nm + "|" + db + "|" + tb + "|" + pl;
+      }
+
+      function dedupeProfiles(list) {
+        const seen = new Set();
+        const out = [];
+        (list || []).forEach(function (p) {
+          const k = makeProfileKey(p);
+          if (!seen.has(k)) {
+            seen.add(k);
+            out.push(p);
+          }
+        });
+        return out;
+      }
+
       function renderProfiles() {
         const grid = document.getElementById("profiles-grid");
         const select = document.getElementById("consult-profile-select");
+
+        // Privacy Gate: Hide saved family kundalis until user logs in
+        if (!state.user || !state.user.email) {
+          grid.innerHTML =
+            '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center space-y-3 card-shadow">' +
+            '<div class="w-12 h-12 mx-auto rounded-full bg-ivory border border-[#DFD1C0] flex items-center justify-center text-maroon">' +
+            '<i data-lucide="lock" class="w-5 h-5"></i></div>' +
+            '<h3 class="text-base sm:text-lg font-bold text-maroon-dark">परिवार की सेव की गई कुंडलियाँ सुरक्षित हैं</h3>' +
+            '<p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">अपनी और परिवार की सेव की गई कुंडलियाँ देखने के लिए कृपया अपने अकाउंट में लॉगिन करें।</p>' +
+            '<button type="button" id="unlock-profiles-btn" class="px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">लॉगिन / साइन अप करें</button>' +
+            '</div>';
+          select.innerHTML = '<option value="">लॉगिन करने के बाद सेव की गई कुंडली चुनें</option>';
+          const unlockBtn = document.getElementById("unlock-profiles-btn");
+          if (unlockBtn) {
+            unlockBtn.addEventListener("click", function () {
+              openSoftGate(
+                "मेरी कुंडलियाँ देखने के लिए लॉगिन करें",
+                "लॉगिन करते ही आपकी और परिवार की सभी सेव की गई कुंडलियाँ यहाँ दिखने लगेंगी।",
+                function () { renderProfiles(); }
+              );
+            });
+          }
+          if (window.lucide) window.lucide.createIcons();
+          return;
+        }
 
         if (state.profiles.length === 0) {
           grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center text-stone-500 text-sm">अभी कोई कुंडली सेव नहीं है। "नई कुंडली जोड़ें" पर क्लिक करें।</div>';
@@ -1561,7 +1760,7 @@
             '<h3 class="font-bold text-maroon-dark text-base">' + prof.name + "</h3>" +
             '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-maroon shrink-0">' + prof.relation + "</span>" +
             "</div>" +
-            '<div class="text-xs text-stone-500 mt-1 space-y-0.5"><div>' + prof.dob + " • " + prof.tob + "</div><div>" + prof.place + "</div></div>" +
+            '<div class="text-xs text-stone-500 mt-1 space-y-0.5"><div>' + fmtDDMMYYYY(prof.dob) + " • " + prof.tob + "</div><div>" + prof.place + "</div></div>" +
             '<div class="flex gap-2 mt-3 text-xs">' +
             '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">लग्न: <b>' + lagnaTxt + "</b></span>" +
             '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">राशि: <b>' + moonTxt + "</b></span>" +
@@ -1575,9 +1774,13 @@
         }).join("");
 
         select.innerHTML = state.profiles.map(function (prof) {
-          return '<option value="' + prof.id + '">' + prof.name + " (" + prof.relation + " • " + prof.dob + ")</option>";
+          return '<option value="' + prof.id + '">' + prof.name + " (" + prof.relation + " • " + fmtDDMMYYYY(prof.dob) + ")</option>";
         }).join("");
 
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function bindAccountAndLegalListeners() {
         // Forgot Password Flow
         document.getElementById("show-forgot-btn").addEventListener("click", function () {
           document.getElementById("auth-logged-out").classList.add("hidden");
@@ -1587,14 +1790,25 @@
           document.getElementById("auth-forgot-box").classList.add("hidden");
           document.getElementById("auth-logged-out").classList.remove("hidden");
         });
-        document.getElementById("forgot-form").addEventListener("submit", function (e) {
+        document.getElementById("forgot-form").addEventListener("submit", async function (e) {
           e.preventDefault();
           const fEmail = document.getElementById("forgot-email").value.trim();
           if (!fEmail) return;
-          showToast(fEmail + " पर पासवर्ड रीसेट लिंक भेजने का अनुरोध दर्ज हुआ।", "success");
-          document.getElementById("forgot-email").value = "";
-          document.getElementById("auth-forgot-box").classList.add("hidden");
-          document.getElementById("auth-logged-out").classList.remove("hidden");
+          const cfg = getSupabaseCfg();
+          if (!cfg.enabled) {
+            showToast("अभी वेबसाइट प्रीव्यू मोड में है — असली रीसेट ईमेल भेजने के लिए config.js में Supabase Public (anon) Key जोड़ें।", "error");
+            return;
+          }
+          try {
+            const redirectTo = window.location.origin + window.location.pathname;
+            await supabaseAuthRequest("/auth/v1/recover?redirect_to=" + encodeURIComponent(redirectTo), "POST", { email: fEmail });
+            showToast(fEmail + " पर पासवर्ड रीसेट लिंक भेज दिया गया है। कृपया Inbox या Spam फ़ोल्डर जाँचें।", "success");
+            document.getElementById("forgot-email").value = "";
+            document.getElementById("auth-forgot-box").classList.add("hidden");
+            document.getElementById("auth-logged-out").classList.remove("hidden");
+          } catch (err) {
+            showToast("रीसेट ईमेल नहीं भेजा जा सका: " + err.message, "error");
+          }
         });
 
         // Data Export (JSON) & Delete All Data
@@ -1682,6 +1896,11 @@
 
       function renderConsultations() {
         const list = document.getElementById("consultations-list");
+        if (!state.user || !state.user.email) {
+          document.getElementById("consult-count-badge").textContent = "लॉगिन आवश्यक";
+          list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">अपने पिछले परामर्श देखने के लिए कृपया लॉगिन करें।</div>';
+          return;
+        }
         document.getElementById("consult-count-badge").textContent = state.consultations.length + " टिकट";
         if (state.consultations.length === 0) {
           list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">अभी तक कोई परामर्श बुक नहीं हुआ है।</div>';
@@ -1759,7 +1978,7 @@
         const apiUrl = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "") + "/api/preview";
         try {
           const controller = new AbortController();
-          const timer = setTimeout(function () { controller.abort(); }, 18000);
+          const timer = setTimeout(function () { controller.abort(); }, 60000);
           const res = await fetch(apiUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1775,12 +1994,8 @@
         } catch (err) {
           loader.classList.add("hidden");
           results.classList.remove("opacity-40");
-          const fallback = JSON.parse(JSON.stringify(SAMPLE_PREVIEW));
-          fallback.meta.name = payload.name;
-          fallback.meta.birth_datetime = payload.dob + " " + payload.tob;
-          fallback.meta.place = payload.place;
-          showToast("लाइव सर्वर से संपर्क नहीं हो पाया — सैंपल प्रीव्यू दिखाया जा रहा है।", "info");
-          return { data: fallback, isLive: false };
+          showToast("सर्वर से संपर्क नहीं हो पाया। कृपया 15–20 सेकंड बाद दोबारा 'कुंडली देखें (फ्री)' दबाएँ।", "error");
+          return null;
         }
       }
 
@@ -1804,12 +2019,16 @@
           loggedIn.classList.add("hidden");
           headerLbl.textContent = state.lang === "hi" ? "लॉगिन" : "Login";
         }
+        renderProfiles();
+        renderConsultations();
       }
 
       function init() {
-        state.profiles = safeGet(STORAGE_PROFILES_KEY, []);
+        state.profiles = dedupeProfiles(safeGet(STORAGE_PROFILES_KEY, []));
+        safeSet(STORAGE_PROFILES_KEY, state.profiles);
         state.consultations = safeGet(STORAGE_CONSULTS_KEY, []);
         state.user = safeGet(STORAGE_USER_KEY, null);
+        bindAccountAndLegalListeners();
 
         // Clean start: keep preview results hidden until user enters birth details
         // Load configurable Face-to-Face fee, duration & 30-min slots from KSH_CONFIG
@@ -1919,28 +2138,143 @@
 
 
 
+        // Smart DD.MM.YYYY auto-mask on date fields
+        attachDobMask(document.getElementById("input-dob"));
+        attachDobMask(document.getElementById("opd-date"));
+
+        // Live worldwide place autocomplete (OpenStreetMap Nominatim + debounce)
+        const placeInput = document.getElementById("input-place");
+        const placeList = document.getElementById("place-suggestions");
+        const placeHint = document.getElementById("place-selected-hint");
+
+        function renderPlaceOptions(items) {
+          if (!items || items.length === 0) {
+            placeList.innerHTML = '<div class="px-3 py-2.5 text-xs text-stone-500">कोई स्थान नहीं मिला। शहर/ज़िले का नाम इंग्लिश में लिखकर देखें।</div>';
+            placeList.classList.remove("hidden");
+            return;
+          }
+          placeList.innerHTML = items.map(function (it, idx) {
+            const addr = it.address || {};
+            const mainName = addr.city || addr.town || addr.village || addr.hamlet || addr.county || (it.display_name || "").split(",")[0];
+            const sub = [addr.state_district || addr.county, addr.state, addr.country].filter(Boolean).join(", ");
+            const label = mainName + (sub ? ", " + sub : "");
+            return '<button type="button" data-place-idx="' + idx + '" class="w-full text-left px-3 py-2 hover:bg-ivory/80 transition-colors flex flex-col gap-0.5">' +
+              '<span class="text-xs sm:text-sm font-semibold text-stone-800">' + mainName + '</span>' +
+              '<span class="text-[11px] text-stone-500 truncate">' + (sub || it.display_name || label) + '</span>' +
+              '</button>';
+          }).join("");
+          placeList._items = items;
+          placeList.classList.remove("hidden");
+        }
+
+        if (placeInput && placeList) {
+          placeInput.addEventListener("input", function () {
+            selectedPlaceCoords = null;
+            if (placeHint) { placeHint.classList.add("hidden"); placeHint.textContent = ""; }
+            const q = placeInput.value.trim();
+            if (placeSearchTimer) clearTimeout(placeSearchTimer);
+            if (q.length < 3) {
+              placeList.classList.add("hidden");
+              return;
+            }
+            placeList.innerHTML = '<div class="px-3 py-2.5 text-xs text-stone-500">खोजा जा रहा है...</div>';
+            placeList.classList.remove("hidden");
+            placeSearchTimer = setTimeout(async function () {
+              try {
+                const url = "https://nominatim.openstreetmap.org/search?format=json&limit=6&addressdetails=1&accept-language=en&q=" + encodeURIComponent(q);
+                const resp = await fetch(url, { headers: { "Accept": "application/json" } });
+                if (!resp.ok) throw new Error("Nominatim " + resp.status);
+                const data = await resp.json();
+                renderPlaceOptions(data);
+              } catch (e) {
+                placeList.innerHTML = '<div class="px-3 py-2.5 text-xs text-stone-500">अभी सुझाव उपलब्ध नहीं हैं — आप शहर का नाम सीधे लिखकर भी आगे बढ़ सकते हैं।</div>';
+              }
+            }, 350);
+          });
+
+          placeList.addEventListener("click", function (ev) {
+            const btn = ev.target.closest("[data-place-idx]");
+            if (!btn || !placeList._items) return;
+            const it = placeList._items[parseInt(btn.getAttribute("data-place-idx"), 10)];
+            if (!it) return;
+            const addr = it.address || {};
+            const mainName = addr.city || addr.town || addr.village || addr.hamlet || addr.county || (it.display_name || "").split(",")[0];
+            const sub = [addr.state, addr.country].filter(Boolean).join(", ");
+            const cleanName = mainName + (sub ? ", " + sub : "");
+            placeInput.value = cleanName;
+            selectedPlaceCoords = { lat: parseFloat(it.lat), lon: parseFloat(it.lon), label: cleanName };
+            if (placeHint) {
+              placeHint.textContent = "चयनित निर्देशांक: " + selectedPlaceCoords.lat.toFixed(4) + ", " + selectedPlaceCoords.lon.toFixed(4);
+              placeHint.classList.remove("hidden");
+            }
+            placeList.classList.add("hidden");
+          });
+
+          document.addEventListener("click", function (ev) {
+            if (!ev.target.closest("#place-autocomplete-wrap")) {
+              placeList.classList.add("hidden");
+            }
+          });
+        }
+
         // Main Form submit
         document.getElementById("kundali-form").addEventListener("submit", async function (e) {
           e.preventDefault();
           const name = document.getElementById("input-name").value.trim();
           const relation = document.getElementById("input-relation").value;
-          const dob = document.getElementById("input-dob").value;
+          const dobRaw = document.getElementById("input-dob").value.trim();
+          const dobIso = parseDobToIso(dobRaw);
           const tob = document.getElementById("input-tob").value || "12:00:00";
           const place = document.getElementById("input-place").value.trim();
           const saveFlag = document.getElementById("input-save-profile").checked;
-          if (!name || !dob || !place) return;
+          if (!name || !place) return;
+          if (!dobIso) {
+            showToast("कृपया जन्म तिथि सही प्रारूप DD.MM.YYYY में दर्ज करें (जैसे 14.02.1980)।", "error");
+            document.getElementById("input-dob").focus();
+            return;
+          }
+          document.getElementById("input-dob").value = fmtDDMMYYYY(dobIso);
 
-          const result = await fetchKundaliPreview({ name: name, dob: dob, tob: tob, place: place });
+          const payload = { name: name, dob: dobIso, tob: tob, place: place };
+          if (selectedPlaceCoords && !isNaN(selectedPlaceCoords.lat) && !isNaN(selectedPlaceCoords.lon)) {
+            payload.lat = selectedPlaceCoords.lat;
+            payload.lon = selectedPlaceCoords.lon;
+          }
+
+          const result = await fetchKundaliPreview(payload);
+          if (!result) return;
           renderPreview(result.data, result.isLive);
 
           if (saveFlag) {
-            state.profiles.unshift({
-              id: "ksh-" + Date.now(),
-              name: name, relation: relation, dob: dob, tob: tob, place: place, preview: result.data
-            });
-            safeSet(STORAGE_PROFILES_KEY, state.profiles);
-            renderProfiles();
-            showToast(name + " की कुंडली सेव हो गई!", "success");
+            const doSaveProfile = function () {
+              const candidate = {
+                id: "ksh-" + Date.now(),
+                name: name, relation: relation, dob: fmtDDMMYYYY(dobIso), tob: normalizeTob(tob), place: place, preview: result.data
+              };
+              const candKey = makeProfileKey(candidate);
+              const existingIdx = state.profiles.findIndex(function (p) { return makeProfileKey(p) === candKey; });
+              if (existingIdx !== -1) {
+                state.profiles[existingIdx].preview = result.data;
+                state.profiles[existingIdx].relation = relation;
+                safeSet(STORAGE_PROFILES_KEY, state.profiles);
+                renderProfiles();
+                showToast("यह कुंडली पहले से 'मेरी कुंडलियाँ' में सेव है (डुप्लिकेट नहीं जोड़ी गई)।", "info");
+                return;
+              }
+              state.profiles.unshift(candidate);
+              safeSet(STORAGE_PROFILES_KEY, state.profiles);
+              renderProfiles();
+              showToast(name + " की कुंडली सेव हो गई!", "success");
+            };
+            if (!state.user || !state.user.email) {
+              openSoftGate(
+                "कुंडली सेव करने के लिए लॉगिन करें",
+                "आपकी कुंडली स्क्रीन पर तैयार है। इसे 'मेरी कुंडलियाँ' में सुरक्षित सेव करने के लिए कृपया लॉगिन या नया अकाउंट बनाएँ।",
+                doSaveProfile
+              );
+            } else {
+              doSaveProfile();
+            }
           }
         });
 
@@ -2020,6 +2354,18 @@
 
         document.getElementById("consult-form").addEventListener("submit", function (e) {
           e.preventDefault();
+          const formEl = this;
+          if (!state.user || !state.user.email) {
+            openSoftGate(
+              "परामर्श बुक करने के लिए लॉगिन करें",
+              "आपकी बुकिंग और WhatsApp फ़ॉलो-अप को सुरक्षित रखने के लिए कृपया लॉगिन या नया अकाउंट बनाएँ। लॉगिन के बाद आपका अनुरोध अपने आप आगे बढ़ जाएगा।",
+              function () {
+                if (typeof formEl.requestSubmit === "function") formEl.requestSubmit();
+                else formEl.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+              }
+            );
+            return;
+          }
           const profId = document.getElementById("consult-profile-select").value;
           const prof = state.profiles.find(function (p) { return p.id === profId; });
           const lang = document.getElementById("consult-lang").value;
@@ -2029,8 +2375,9 @@
           const opdSlot = document.getElementById("opd-slot").value;
           if (!whatsapp) return;
           if (state.consultMode === "online" && !question) return;
-          if (state.consultMode === "opd" && !opdDate) {
-            showToast("कृपया प्रत्यक्ष भेंट के लिए पसंदीदा तिथि चुनें।", "error");
+          if (state.consultMode === "opd" && !parseDobToIso(opdDate)) {
+            showToast("कृपया प्रत्यक्ष भेंट के लिए पसंदीदा तिथि सही प्रारूप DD.MM.YYYY में दर्ज करें।", "error");
+            document.getElementById("opd-date").focus();
             return;
           }
 
@@ -2085,17 +2432,121 @@
           switchView("account");
         });
 
-        function handleAuth(mode) {
+        const STORAGE_LOCAL_ACCOUNTS_KEY = "ksh_local_accounts_v1";
+        async function hashPass(str) {
+          try {
+            if (window.crypto && window.crypto.subtle) {
+              const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("ksh_salt_2026::" + str));
+              return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+            }
+          } catch (e) {}
+          let h = 2166136261;
+          for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+          return "fnv_" + (h >>> 0).toString(16);
+        }
+
+        function normalizeMobile(raw) {
+          const digits = String(raw || "").replace(/\D/g, "");
+          if (digits.length === 10) return "+91" + digits;
+          if (digits.length >= 11 && digits.length <= 15) return "+" + digits;
+          return "";
+        }
+
+        async function performAuth(email, pass, mode, mobileRaw, marketingOptIn) {
+          const cleanEmail = email.trim().toLowerCase();
+          const cleanMobile = normalizeMobile(mobileRaw);
+          if (mode === "signup" && !cleanMobile) {
+            throw new Error("नया अकाउंट बनाने के लिए कृपया 10-अंकों का सही मोबाइल / WhatsApp नंबर दर्ज करें।");
+          }
+
+          const cfg = getSupabaseCfg();
+          if (cfg.enabled) {
+            if (mode === "signup") {
+              const data = await supabaseAuthRequest("/auth/v1/signup", "POST", {
+                email: cleanEmail,
+                password: pass,
+                data: {
+                  phone: cleanMobile,
+                  whatsapp_number: cleanMobile,
+                  marketing_opt_in: Boolean(marketingOptIn)
+                }
+              });
+              const tok = data.access_token || (data.session && data.session.access_token) || null;
+              state.user = { email: cleanEmail, mobile: cleanMobile, marketing_opt_in: Boolean(marketingOptIn), access_token: tok };
+              safeSet(STORAGE_USER_KEY, state.user);
+              updateAuthUI();
+              if (!tok) {
+                showToast("अकाउंट बन गया! कृपया अपना ईमेल कन्फर्म करें, फिर लॉगिन करें।", "success");
+              } else {
+                showToast("अकाउंट बन गया और लॉगिन सफल!", "success");
+              }
+            } else {
+              const data = await supabaseAuthRequest("/auth/v1/token?grant_type=password", "POST", { email: cleanEmail, password: pass });
+              const meta = (data.user && data.user.user_metadata) || {};
+              state.user = {
+                email: (data.user && data.user.email) || cleanEmail,
+                mobile: meta.whatsapp_number || meta.phone || cleanMobile || "",
+                marketing_opt_in: Boolean(meta.marketing_opt_in),
+                access_token: data.access_token || null
+              };
+              safeSet(STORAGE_USER_KEY, state.user);
+              updateAuthUI();
+              showToast("लॉगिन सफल!", "success");
+            }
+          } else {
+            // Strict local password verification in Preview Mode
+            const accounts = safeGet(STORAGE_LOCAL_ACCOUNTS_KEY, {});
+            const passHash = await hashPass(pass);
+            if (mode === "signup") {
+              if (accounts[cleanEmail]) {
+                throw new Error("यह ईमेल पहले से रजिस्टर्ड है। कृपया सही पासवर्ड से 'लॉगिन करें'।");
+              }
+              accounts[cleanEmail] = {
+                passHash: passHash,
+                mobile: cleanMobile,
+                marketing_opt_in: Boolean(marketingOptIn),
+                created_at: new Date().toISOString()
+              };
+              safeSet(STORAGE_LOCAL_ACCOUNTS_KEY, accounts);
+              state.user = { email: cleanEmail, mobile: cleanMobile, marketing_opt_in: Boolean(marketingOptIn) };
+              safeSet(STORAGE_USER_KEY, state.user);
+              updateAuthUI();
+              showToast("नया अकाउंट बन गया और लॉगिन सफल!", "success");
+            } else {
+              const acc = accounts[cleanEmail];
+              if (!acc) {
+                throw new Error("इस ईमेल से कोई अकाउंट नहीं मिला। कृपया पहले 'नया अकाउंट' बनाएँ।");
+              }
+              if (acc.passHash !== passHash) {
+                throw new Error("गलत पासवर्ड! कृपया सही पासवर्ड दर्ज करें।");
+              }
+              state.user = { email: cleanEmail, mobile: acc.mobile || cleanMobile || "", marketing_opt_in: Boolean(acc.marketing_opt_in) };
+              safeSet(STORAGE_USER_KEY, state.user);
+              updateAuthUI();
+              showToast("लॉगिन सफल!", "success");
+            }
+          }
+          // Auto-fill WhatsApp number in Consultation form if available
+          const cw = document.getElementById("consult-whatsapp");
+          if (cw && !cw.value && state.user && state.user.mobile) {
+            cw.value = state.user.mobile;
+          }
+        }
+
+        async function handleAuth(mode) {
           const email = document.getElementById("auth-email").value.trim();
           const pass = document.getElementById("auth-password").value;
+          const mobile = (document.getElementById("auth-mobile") && document.getElementById("auth-mobile").value) || "";
+          const mkt = Boolean(document.getElementById("auth-marketing-optin") && document.getElementById("auth-marketing-optin").checked);
           if (!email || pass.length < 6) {
             showToast("कृपया सही ईमेल और कम से कम 6 अक्षरों का पासवर्ड डालें।", "error");
             return;
           }
-          state.user = { email: email };
-          safeSet(STORAGE_USER_KEY, state.user);
-          updateAuthUI();
-          showToast(mode === "signup" ? "अकाउंट बन गया और लॉगिन सफल!" : "लॉगिन सफल!", "success");
+          try {
+            await performAuth(email, pass, mode, mobile, mkt);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
         }
         document.getElementById("auth-form").addEventListener("submit", function (e) { e.preventDefault(); handleAuth("signin"); });
         document.getElementById("auth-signup-btn").addEventListener("click", function () { handleAuth("signup"); });
@@ -2105,6 +2556,63 @@
           updateAuthUI();
           showToast("आप सफलतापूर्वक लॉगआउट हो गई हैं।", "info");
         });
+
+        // Soft Gate popup handlers
+        async function handleSoftGateAuth(mode) {
+          const email = document.getElementById("sg-email").value.trim();
+          const pass = document.getElementById("sg-password").value;
+          const mobile = (document.getElementById("sg-mobile") && document.getElementById("sg-mobile").value) || "";
+          const mkt = Boolean(document.getElementById("sg-marketing-optin") && document.getElementById("sg-marketing-optin").checked);
+          if (!email || pass.length < 6) {
+            showToast("कृपया सही ईमेल और कम से कम 6 अक्षरों का पासवर्ड डालें।", "error");
+            return;
+          }
+          try {
+            await performAuth(email, pass, mode, mobile, mkt);
+            const cb = pendingAuthAction;
+            closeSoftGate();
+            if (cb) setTimeout(cb, 80);
+          } catch (err) {
+            showToast(err.message, "error");
+          }
+        }
+
+        // Detect Supabase Password Reset redirect (#access_token=...&type=recovery)
+        (function checkRecoveryHash() {
+          if (!window.location.hash || window.location.hash.indexOf("type=recovery") === -1) return;
+          const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+          const tok = params.get("access_token");
+          if (tok) {
+            recoveryAccessToken = tok;
+            document.getElementById("recovery-modal").classList.remove("hidden");
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        })();
+        document.getElementById("close-recovery-modal").addEventListener("click", function () {
+          document.getElementById("recovery-modal").classList.add("hidden");
+          recoveryAccessToken = null;
+        });
+        document.getElementById("recovery-form").addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const newPass = document.getElementById("recovery-new-pass").value;
+          if (!newPass || newPass.length < 6 || !recoveryAccessToken) return;
+          try {
+            await supabaseAuthRequest("/auth/v1/user", "PUT", { password: newPass }, recoveryAccessToken);
+            document.getElementById("recovery-modal").classList.add("hidden");
+            document.getElementById("recovery-new-pass").value = "";
+            recoveryAccessToken = null;
+            showToast("नया पासवर्ड सेव हो गया! अब आप नए पासवर्ड से लॉगिन कर सकती हैं।", "success");
+          } catch (err) {
+            showToast("पासवर्ड अपडेट नहीं हो पाया: " + err.message, "error");
+          }
+        });
+        document.getElementById("soft-gate-auth-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          handleSoftGateAuth("signin");
+        });
+        document.getElementById("sg-signup-btn").addEventListener("click", function () { handleSoftGateAuth("signup"); });
+        document.getElementById("close-soft-gate-modal").addEventListener("click", closeSoftGate);
+        document.getElementById("sg-cancel-btn").addEventListener("click", closeSoftGate);
 
         if (window.lucide) window.lucide.createIcons();
       }
