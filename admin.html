@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ज्योतिषी रिव्यू डैशबोर्ड — Kundli Sahi Hai</title>
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="./config.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { DEFAULT: "#7C1D1D", dark: "#5A1212", light: "#9B2C2C" },
+            ivory: "#FBF7F0",
+            cream: "#F4ECE0",
+            gold: { DEFAULT: "#B68A52", light: "#E7D6BC" }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', "system-ui", "sans-serif"],
+            serif: ['"Playfair Display"', '"Noto Sans Devanagari"', "serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #FBF7F0; color: #292524; }
+    .card-shadow { box-shadow: 0 2px 12px rgba(90, 18, 18, 0.06); }
+    textarea::-webkit-scrollbar, .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    textarea::-webkit-scrollbar-thumb, .thin-scroll::-webkit-scrollbar-thumb { background: #D8C7B4; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Toast container -->
+  <div id="toast-wrap" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-maroon text-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <img src="data:image/jpeg;base64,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" alt="Kundli Sahi Hai" class="w-10 h-10 rounded-lg object-cover border border-gold/50 bg-white shrink-0" />
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base tracking-wide truncate">कुंडली सही है — ज्योतिषी रिव्यू डैशबोर्ड</div>
+          <div class="text-[11px] text-amber-100/85 truncate">शांत, फ़ोकस्ड परामर्श समीक्षा एवं अनुमोदन केंद्र</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="conn-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/15 text-amber-100 border border-white/20">
+          डेमो / लोकल मोड
+        </span>
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition-colors">
+          मुख्य वेबसाइट
+        </a>
+        <button id="admin-logout-btn" type="button" class="hidden px-3 py-1.5 rounded-lg bg-white text-maroon-dark hover:bg-ivory text-xs font-semibold transition-colors">
+          लॉगआउट
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN GATE (Only authorized Jyotishi admin email) -->
+  <main id="admin-login-view" class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-[#E8DDD0] card-shadow max-w-md w-full p-6 sm:p-7 space-y-5">
+      <div class="text-center space-y-2">
+        <img src="data:image/jpeg;base64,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" alt="Kundli Sahi Hai" class="w-14 h-14 mx-auto rounded-xl object-cover border border-[#DFD1C0]" />
+        <h1 class="text-xl font-bold text-maroon-dark">निजी ज्योतिषी लॉगिन</h1>
+        <p class="text-xs sm:text-sm text-stone-600">यह डैशबोर्ड केवल अधिकृत ज्योतिषी अकाउंट (<b>kundlisahihai@gmail.com</b>) के लिए सुरक्षित है।</p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-3.5">
+        <div>
+          <label for="adm-email" class="block text-xs font-semibold text-stone-700 mb-1">अधिकृत ईमेल</label>
+          <input id="adm-email" type="email" required value="kundlisahihai@gmail.com" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <div>
+          <label for="adm-pass" class="block text-xs font-semibold text-stone-700 mb-1">पासवर्ड</label>
+          <input id="adm-pass" type="password" required minlength="6" placeholder="अपना Supabase पासवर्ड डालें" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">
+          डैशबोर्ड खोलें
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-stone-100 text-center">
+        <button id="open-demo-btn" type="button" class="text-xs font-semibold text-maroon hover:underline">
+          प्रीव्यू / सैंपल केस के साथ डैशबोर्ड देखें
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- MAIN WORKSPACE (Hidden until admin logs in) -->
+  <main id="admin-workspace" class="hidden flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-5">
+    <!-- Top KPI / Filter Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+      <div class="bg-white rounded-xl border border-[#E8DDD0] p-3.5 card-shadow">
+        <div class="text-[11px] font-semibold text-stone-500">पेंडिंग रिव्यू</div>
+        <div id="kpi-pending" class="text-2xl font-bold text-maroon-dark mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#E8DDD0] p-3.5 card-shadow">
+        <div class="text-[11px] font-semibold text-stone-500">अप्रूव्ड / भेजे गए</div>
+        <div id="kpi-approved" class="text-2xl font-bold text-maroon-dark mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#E8DDD0] p-3.5 card-shadow">
+        <div class="text-[11px] font-semibold text-stone-500">प्रत्यक्ष भेंट (30 मिनट)</div>
+        <div id="kpi-f2f" class="text-2xl font-bold text-maroon-dark mt-0.5">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[#E8DDD0] p-3.5 card-shadow flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-semibold text-stone-500">कुल केस</div>
+          <div id="kpi-total" class="text-2xl font-bold text-maroon-dark mt-0.5">0</div>
+        </div>
+        <button id="refresh-cases-btn" type="button" class="p-2 rounded-lg bg-ivory hover:bg-cream border border-[#DFD1C0] text-maroon-dark" title="डेटा ताज़ा करें">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-Column Focused Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT COLUMN: Case Queue List -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-[#E8DDD0] card-shadow overflow-hidden flex flex-col max-h-[calc(100vh-205px)]">
+        <div class="p-3.5 border-b border-[#EFE6D8] space-y-2.5 bg-ivory/60">
+          <div class="relative">
+            <input id="case-search" type="text" placeholder="नाम, टिकट ID या विषय खोजें..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-xs sm:text-sm bg-white" />
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-2.5"></i>
+          </div>
+          <div class="flex gap-1.5 text-xs">
+            <button type="button" data-filter="pending" class="filter-pill flex-1 py-1.5 rounded-lg font-semibold bg-maroon text-white">पेंडिंग</button>
+            <button type="button" data-filter="approved" class="filter-pill flex-1 py-1.5 rounded-lg font-semibold bg-white text-stone-700 border border-[#DFD1C0]">अप्रूव्ड</button>
+            <button type="button" data-filter="all" class="filter-pill flex-1 py-1.5 rounded-lg font-semibold bg-white text-stone-700 border border-[#DFD1C0]">सभी</button>
+          </div>
+        </div>
+
+        <div id="cases-list" class="divide-y divide-stone-100 overflow-y-auto thin-scroll flex-1"></div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Distraction-Free Focused Review Area -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-[#E8DDD0] card-shadow p-4 sm:p-6 space-y-5">
+        <div id="no-case-selected" class="py-16 text-center text-stone-500 text-sm">
+          बाईं ओर की सूची से किसी भी ग्राहक का केस चुनें।
+        </div>
+
+        <div id="case-detail-panel" class="hidden space-y-5">
+          <!-- Client Header -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#EFE6D8]">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="det-name" class="text-xl font-bold text-maroon-dark">—</h2>
+                <span id="det-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivory text-maroon-dark border border-[#DFD1C0]">—</span>
+                <span id="det-lang-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-stone-700 border border-[#DFD1C0]">हिंदी</span>
+              </div>
+              <div id="det-birth-line" class="text-xs sm:text-sm text-stone-600">—</div>
+              <div id="det-meta-line" class="text-xs text-stone-500">—</div>
+            </div>
+
+            <!-- Quick 1-click Reference Actions -->
+            <div class="flex flex-wrap gap-2">
+              <a id="btn-open-excel" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs font-semibold transition-colors">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                5-टैब हिंदी Excel खोलें
+              </a>
+              <button id="btn-live-summary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs font-semibold transition-colors">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                लाइव लग्न/दशा जाँचें
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Live API Quick Summary Drawer -->
+          <div id="live-summary-drawer" class="hidden rounded-xl bg-ivory/80 border border-[#E8DDD0] p-4 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-maroon-dark">लाइव वैदिक गणना (तुरंत जाँच)</span>
+              <button id="close-live-drawer" type="button" class="text-xs text-stone-500 hover:text-maroon">बंद करें</button>
+            </div>
+            <div id="live-summary-body" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+          </div>
+
+          <!-- Client Question Box -->
+          <div class="rounded-xl bg-ivory border border-[#E8DDD0] p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-maroon uppercase tracking-wide">ग्राहक का प्रश्न</span>
+              <span id="det-topic" class="text-xs font-semibold text-stone-600">—</span>
+            </div>
+            <p id="det-question" class="text-sm sm:text-base text-stone-800 leading-relaxed whitespace-pre-wrap">—</p>
+          </div>
+
+          <!-- 3-AI Reference Notes (Tabbed so it NEVER clutters your writing box) -->
+          <div class="rounded-xl border border-[#E8DDD0] overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-ivory/70 border-b border-[#E8DDD0]">
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" data-ai-tab="consensus" class="ai-tab-btn px-2.5 py-1 rounded-lg font-semibold bg-maroon text-white">सहमति सारांश</button>
+                <button type="button" data-ai-tab="gemini" class="ai-tab-btn px-2.5 py-1 rounded-lg font-semibold bg-white text-stone-700 border border-[#DFD1C0]">Gemini (16 किताबें)</button>
+                <button type="button" data-ai-tab="claude" class="ai-tab-btn px-2.5 py-1 rounded-lg font-semibold bg-white text-stone-700 border border-[#DFD1C0]">Claude</button>
+                <button type="button" data-ai-tab="chatgpt" class="ai-tab-btn px-2.5 py-1 rounded-lg font-semibold bg-white text-stone-700 border border-[#DFD1C0]">ChatGPT</button>
+              </div>
+              <button id="copy-ai-to-editor" type="button" class="text-xs font-semibold text-maroon hover:underline">
+                एडिटर में कॉपी करें ↓
+              </button>
+            </div>
+            <div id="ai-tab-content" class="p-4 text-xs sm:text-sm text-stone-700 leading-relaxed max-h-52 overflow-y-auto thin-scroll whitespace-pre-wrap bg-white">—</div>
+          </div>
+
+          <!-- Large, Comfortable Final Answer Editor -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="final-reply-editor" class="text-sm font-bold text-maroon-dark">अंतिम उत्तर (यहाँ आराम से एडिट करें)</label>
+              <span id="editor-word-count" class="text-xs text-stone-500">0 शब्द</span>
+            </div>
+            <textarea
+              id="final-reply-editor"
+              rows="11"
+              placeholder="ग्राहक के लिए सरल, स्पष्ट और सम्मानजनक मार्गदर्शन यहाँ लिखें या ऊपर से AI ड्राफ्ट कॉपी करके संशोधित करें..."
+              class="w-full p-4 rounded-xl border border-[#D8C7B4] focus:border-maroon focus:ring-2 focus:ring-maroon/15 outline-none text-sm sm:text-base leading-relaxed bg-[#FFFDF9] text-stone-900"
+            ></textarea>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#EFE6D8]">
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-save-draft" type="button" class="px-4 py-2.5 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs sm:text-sm font-semibold transition-colors">
+                ड्राफ्ट सेव करें
+              </button>
+              <button id="btn-copy-reply" type="button" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition-colors">
+                उत्तर कॉपी करें
+              </button>
+              <a id="btn-whatsapp-direct" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs sm:text-sm font-semibold transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                WhatsApp में खोलें
+              </a>
+            </div>
+
+            <button id="btn-approve-send" type="button" class="px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors inline-flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Approve करें और भेजें
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const cfg = window.KSH_CONFIG || {};
+      const SUPABASE_URL = (cfg.SUPABASE_URL || "https://xkihqbgowbkddpfkpssu.supabase.co").replace(/\/$/, "");
+      const SUPABASE_ANON_KEY = (cfg.SUPABASE_ANON_KEY || "").trim();
+      const API_BASE_URL = (cfg.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
+      const ADMIN_EMAILS = (cfg.ADMIN_EMAILS && cfg.ADMIN_EMAILS.length ? cfg.ADMIN_EMAILS : ["kundlisahihai@gmail.com"]).map(function (e) { return e.toLowerCase(); });
+      const N8N_APPROVE_WEBHOOK_URL = (cfg.N8N_APPROVE_WEBHOOK_URL || "").trim();
+      const STORAGE_ADMIN_SESSION = "ksh_admin_session_v1";
+      const STORAGE_DEMO_CASES = "ksh_admin_demo_cases_v1";
+
+      const SAMPLE_CASES = [
+        {
+          id: "demo-1",
+          ticket_id: "KSH-20261230-1042",
+          client_name: "राहुल शर्मा",
+          dob: "14.02.1992",
+          tob: "08:35:00",
+          place: "Ahmedabad, Gujarat",
+          whatsapp: "+919825000001",
+          mode: "ऑनलाइन / WhatsApp",
+          topic: "करियर व नौकरी परिवर्तन",
+          preferred_language: "हिंदी",
+          status: "pending",
+          excel_url: "",
+          question: "पिछले 1 साल से नौकरी में बदलाव की कोशिश कर रहा हूँ। क्या अप्रैल 2027 तक नई नौकरी या प्रमोशन के योग बन रहे हैं?",
+          ai_consensus: "सहमति बिंदु:\n• दशम भाव और बुध-बृहस्पति गोचर के आधार पर मार्च–जून 2027 के बीच बदलाव के अनुकूल संकेत हैं।\n• ध्यान देने योग्य: वर्तमान अंतरदशा में जल्दबाज़ी में इस्तीफ़ा देने से बचें; पहले लिखित ऑफर सुनिश्चित करें।",
+          ai_gemini: "16 वैदिक ग्रंथों के आधार पर (बृहत् पाराशर होरा शास्त्र व गोचर फलदीपिका): दशमेश की दशा/गोचर अनुकूल है। मार्च 2027 के बाद स्थान या पद परिवर्तन संभव है।",
+          ai_claude: "दशम भाव पर बृहस्पति की दृष्टि करियर में स्थिर प्रगति दर्शाती है। सरल भाषा में सलाह: फरवरी–मई 2027 के बीच इंटरव्यू के लिए सक्रिय प्रयास करें।",
+          ai_chatgpt: "संरचनात्मक सुझाव: पहले वर्तमान समय की स्थिति समझाएँ, फिर मार्च–जून 2027 की समय-सीमा और व्यावहारिक सावधानी बताएँ।",
+          final_reply: "नमस्ते राहुल जी,\n\nआपकी कुंडली के अनुसार वर्तमान समय धैर्य और तैयारी का है। मार्च 2027 से जून 2027 के बीच करियर में सकारात्मक बदलाव या बेहतर अवसर मिलने के अच्छे संकेत बन रहे हैं।\n\nसुझाव: अभी बिना पक्के ऑफर के वर्तमान नौकरी न छोड़ें। फरवरी 2027 से नए अवसरों के लिए सक्रिय प्रयास शुरू करें—सफलता की संभावना अच्छी है।\n\nशुभकामनाएँ,\nKundli Sahi Hai",
+          created_at: "30.12.2026"
+        },
+        {
+          id: "demo-2",
+          ticket_id: "F2F-20261230-2085",
+          client_name: "प्रिया पटेल",
+          dob: "22.07.1995",
+          tob: "14:15:00",
+          place: "Surat, Gujarat",
+          whatsapp: "+919825000002",
+          mode: "प्रत्यक्ष भेंट (30 मिनट)",
+          topic: "विवाह व जीवनसाथी",
+          preferred_language: "हिंदी",
+          status: "pending",
+          excel_url: "",
+          question: "विवाह के लिए अनुकूल समय कब से शुरू हो रहा है? (प्रत्यक्ष भेंट स्लॉट: 02.01.2027, शाम 04:00 – 04:30 PM)",
+          ai_consensus: "सहमति बिंदु:\n• सप्तम भाव और शुक्र-गुरु गोचर के अनुसार 2027 के उत्तरार्ध में विवाह प्रस्तावों में गति आएगी।\n• प्रत्यक्ष भेंट के समय विस्तृत मिलान बिंदुओं पर चर्चा की जा सकती है।",
+          ai_gemini: "सप्तमेश की स्थिति और गुरु गोचर के अनुसार जुलाई 2027 के बाद अनुकूल विवाह योग बन रहे हैं।",
+          ai_claude: "सकारात्मक व शांत स्वर में समय-सीमा स्पष्ट करें।",
+          ai_chatgpt: "भेंट के लिए प्रमुख 3 बिंदु तैयार रखें: सप्तम भाव, नवांश (D9) और दशा अवधि।",
+          final_reply: "",
+          created_at: "30.12.2026"
+        }
+      ];
+
+      let state = {
+        session: null,
+        isLiveSupabase: false,
+        cases: [],
+        filter: "pending",
+        search: "",
+        selectedId: null,
+        activeAiTab: "consensus"
+      };
+
+      function showToast(msg, type) {
+        const wrap = document.getElementById("toast-wrap");
+        const el = document.createElement("div");
+        const cls = type === "error" ? "bg-red-800 text-white" : type === "info" ? "bg-stone-800 text-white" : "bg-maroon-dark text-white";
+        el.className = "pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium " + cls;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { el.style.opacity = "0"; setTimeout(function () { el.remove(); }, 250); }, 3200);
+      }
+
+      function fmtDDMMYYYY(val) {
+        if (!val) return "—";
+        const s = String(val).trim();
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) return m[3] + "." + m[2] + "." + m[1];
+        return s;
+      }
+
+      function parseToIso(val) {
+        const s = String(val || "").trim();
+        const m1 = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+        if (m1) return m1[3] + "-" + String(m1[2]).padStart(2, "0") + "-" + String(m1[1]).padStart(2, "0");
+        const m2 = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m2) return m2[1] + "-" + m2[2] + "-" + m2[3];
+        return "";
+      }
+
+      function updateWordCount() {
+        const txt = (document.getElementById("final-reply-editor").value || "").trim();
+        const words = txt ? txt.split(/\s+/).length : 0;
+        document.getElementById("editor-word-count").textContent = words + " शब्द • " + txt.length + " अक्षर";
+        updateWhatsappLink();
+      }
+
+      function updateWhatsappLink() {
+        const c = state.cases.find(function (x) { return x.id === state.selectedId; });
+        const link = document.getElementById("btn-whatsapp-direct");
+        if (!c || !link) return;
+        const phone = String(c.whatsapp || "").replace(/\D/g, "");
+        const msg = document.getElementById("final-reply-editor").value.trim();
+        link.href = phone ? ("https://wa.me/" + phone + "?text=" + encodeURIComponent(msg || ("नमस्ते " + c.client_name + " जी, Kundli Sahi Hai से आपका परामर्श उत्तर तैयार है।"))) : "#";
+      }
+
+      function normalizeRow(row) {
+        return {
+          id: row.id || ("row-" + Math.random().toString(36).slice(2)),
+          ticket_id: row.ticket_id || row.id || "—",
+          client_name: row.client_name || row.profile_name || (row.kundali_profiles && row.kundali_profiles.name) || "ग्राहक",
+          dob: fmtDDMMYYYY(row.dob || (row.kundali_profiles && row.kundali_profiles.dob) || ""),
+          tob: row.tob || (row.kundali_profiles && row.kundali_profiles.tob) || "",
+          place: row.place || (row.kundali_profiles && row.kundali_profiles.place) || "",
+          whatsapp: row.whatsapp || row.whatsapp_number || "",
+          mode: row.mode || row.consultation_mode || "ऑनलाइन / WhatsApp",
+          topic: row.topic || row.category || "सामान्य परामर्श",
+          preferred_language: row.preferred_language || row.language || "हिंदी",
+          status: (row.status || "pending").toLowerCase(),
+          excel_url: row.excel_url || row.drive_excel_url || "",
+          question: row.question || "—",
+          ai_consensus: row.ai_consensus || row.ai_draft || "अभी AI सारांश उपलब्ध नहीं है।",
+          ai_gemini: row.ai_gemini || row.gemini_notes || "Gemini (16 किताबें) नोट्स अभी उपलब्ध नहीं हैं।",
+          ai_claude: row.ai_claude || row.claude_notes || "Claude नोट्स अभी उपलब्ध नहीं हैं।",
+          ai_chatgpt: row.ai_chatgpt || row.chatgpt_notes || "ChatGPT नोट्स अभी उपलब्ध नहीं हैं।",
+          final_reply: row.final_reply || row.approved_reply || "",
+          created_at: fmtDDMMYYYY(row.created_at || "")
+        };
+      }
+
+      async function loadCases() {
+        if (state.isLiveSupabase && state.session && state.session.access_token) {
+          try {
+            const resp = await fetch(SUPABASE_URL + "/rest/v1/consultations?select=*&order=created_at.desc&limit=100", {
+              headers: {
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + state.session.access_token
+              }
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+            const rows = await resp.json();
+            state.cases = rows.map(normalizeRow);
+            if (state.cases.length === 0) {
+              showToast("Supabase में अभी कोई परामर्श केस नहीं है।", "info");
+            }
+          } catch (err) {
+            showToast("Supabase से केस लोड नहीं हो पाए (Admin RLS जाँचें): " + err.message, "error");
+            state.cases = [];
+          }
+        } else {
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_DEMO_CASES) || "null");
+            state.cases = saved && saved.length ? saved : SAMPLE_CASES.slice();
+          } catch (e) {
+            state.cases = SAMPLE_CASES.slice();
+          }
+        }
+        renderKpis();
+        renderCaseList();
+        if (!state.selectedId && state.cases.length > 0) {
+          selectCase(state.cases[0].id);
+        } else if (state.selectedId) {
+          selectCase(state.selectedId);
+        }
+      }
+
+      function renderKpis() {
+        const pending = state.cases.filter(function (c) { return c.status !== "approved" && c.status !== "sent" && c.status !== "completed"; }).length;
+        const approved = state.cases.length - pending;
+        const f2f = state.cases.filter(function (c) { return (c.mode || "").indexOf("प्रत्यक्ष") >= 0 || (c.ticket_id || "").indexOf("F2F") === 0; }).length;
+        document.getElementById("kpi-pending").textContent = pending;
+        document.getElementById("kpi-approved").textContent = approved;
+        document.getElementById("kpi-f2f").textContent = f2f;
+        document.getElementById("kpi-total").textContent = state.cases.length;
+      }
+
+      function renderCaseList() {
+        const wrap = document.getElementById("cases-list");
+        const q = state.search.toLowerCase();
+        const filtered = state.cases.filter(function (c) {
+          const isApproved = c.status === "approved" || c.status === "sent" || c.status === "completed";
+          if (state.filter === "pending" && isApproved) return false;
+          if (state.filter === "approved" && !isApproved) return false;
+          if (q) {
+            const hay = (c.client_name + " " + c.ticket_id + " " + c.topic + " " + c.place).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = '<div class="p-6 text-center text-xs text-stone-500">इस फ़िल्टर में कोई केस नहीं है।</div>';
+          return;
+        }
+
+        wrap.innerHTML = filtered.map(function (c) {
+          const active = c.id === state.selectedId;
+          const isApproved = c.status === "approved" || c.status === "sent" || c.status === "completed";
+          const stLabel = isApproved ? "अप्रूव्ड" : "पेंडिंग";
+          return (
+            '<button type="button" data-case-id="' + c.id + '" class="w-full text-left p-3.5 transition-colors ' + (active ? "bg-ivory border-l-4 border-maroon" : "hover:bg-ivory/60") + '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-bold text-sm text-maroon-dark truncate">' + c.client_name + '</span>' +
+            '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ' + (isApproved ? "bg-cream text-maroon-dark" : "bg-maroon text-white") + '">' + stLabel + '</span>' +
+            '</div>' +
+            '<div class="text-xs text-stone-600 truncate mt-0.5">' + c.topic + '</div>' +
+            '<div class="flex items-center justify-between text-[11px] text-stone-400 mt-1">' +
+            '<span>' + c.ticket_id + '</span><span>' + c.preferred_language + ' • ' + c.created_at + '</span>' +
+            '</div></button>'
+          );
+        }).join("");
+      }
+
+      function renderAiTab(c) {
+        const box = document.getElementById("ai-tab-content");
+        if (!c) return;
+        const map = {
+          consensus: c.ai_consensus,
+          gemini: c.ai_gemini,
+          claude: c.ai_claude,
+          chatgpt: c.ai_chatgpt
+        };
+        box.textContent = map[state.activeAiTab] || "—";
+        document.querySelectorAll(".ai-tab-btn").forEach(function (btn) {
+          const isCur = btn.getAttribute("data-ai-tab") === state.activeAiTab;
+          btn.className = "ai-tab-btn px-2.5 py-1 rounded-lg font-semibold " + (isCur ? "bg-maroon text-white" : "bg-white text-stone-700 border border-[#DFD1C0]");
+        });
+      }
+
+      function selectCase(id) {
+        const c = state.cases.find(function (x) { return x.id === id; });
+        if (!c) {
+          document.getElementById("no-case-selected").classList.remove("hidden");
+          document.getElementById("case-detail-panel").classList.add("hidden");
+          return;
+        }
+        state.selectedId = id;
+        document.getElementById("no-case-selected").classList.add("hidden");
+        document.getElementById("case-detail-panel").classList.remove("hidden");
+        document.getElementById("live-summary-drawer").classList.add("hidden");
+
+        document.getElementById("det-name").textContent = c.client_name;
+        const isApproved = c.status === "approved" || c.status === "sent" || c.status === "completed";
+        document.getElementById("det-status-pill").textContent = isApproved ? "अप्रूव्ड" : "पेंडिंग रिव्यू";
+        document.getElementById("det-lang-pill").textContent = c.preferred_language;
+        document.getElementById("det-birth-line").textContent = "जन्म: " + c.dob + " • " + (c.tob || "—") + " • " + (c.place || "—");
+        document.getElementById("det-meta-line").textContent = "टिकट: " + c.ticket_id + " • " + c.mode + " • WhatsApp: " + (c.whatsapp || "—");
+        document.getElementById("det-topic").textContent = c.topic;
+        document.getElementById("det-question").textContent = c.question;
+
+        const exBtn = document.getElementById("btn-open-excel");
+        if (c.excel_url) {
+          exBtn.href = c.excel_url;
+          exBtn.classList.remove("opacity-50", "pointer-events-none");
+        } else {
+          exBtn.href = "#";
+          exBtn.classList.add("opacity-50");
+        }
+
+        document.getElementById("final-reply-editor").value = c.final_reply || "";
+        updateWordCount();
+        renderAiTab(c);
+        renderCaseList();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      async function saveCaseUpdate(newStatus) {
+        const c = state.cases.find(function (x) { return x.id === state.selectedId; });
+        if (!c) return;
+        const replyText = document.getElementById("final-reply-editor").value.trim();
+        if (newStatus === "approved" && !replyText) {
+          showToast("कृपया Approve करने से पहले अंतिम उत्तर लिखें।", "error");
+          return;
+        }
+        c.final_reply = replyText;
+        if (newStatus) c.status = newStatus;
+
+        if (state.isLiveSupabase && state.session && state.session.access_token) {
+          try {
+            const resp = await fetch(SUPABASE_URL + "/rest/v1/consultations?id=eq." + encodeURIComponent(c.id), {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                "apikey": SUPABASE_ANON_KEY,
+                "Authorization": "Bearer " + state.session.access_token,
+                "Prefer": "return=minimal"
+              },
+              body: JSON.stringify({
+                final_reply: c.final_reply,
+                status: c.status
+              })
+            });
+            if (!resp.ok) throw new Error("HTTP " + resp.status);
+          } catch (err) {
+            showToast("Supabase अपडेट में त्रुटि: " + err.message, "error");
+            return;
+          }
+        } else {
+          try { localStorage.setItem(STORAGE_DEMO_CASES, JSON.stringify(state.cases)); } catch (e) {}
+        }
+
+        if (newStatus === "approved" && N8N_APPROVE_WEBHOOK_URL) {
+          try {
+            await fetch(N8N_APPROVE_WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                ticket_id: c.ticket_id,
+                client_name: c.client_name,
+                whatsapp: c.whatsapp,
+                final_reply: c.final_reply,
+                preferred_language: c.preferred_language
+              })
+            });
+          } catch (e) {}
+        }
+
+        renderKpis();
+        selectCase(c.id);
+        showToast(newStatus === "approved" ? "उत्तर Approved हो गया! अब आप WhatsApp में भेज सकती हैं।" : "ड्राफ्ट सुरक्षित सेव हो गया।", "success");
+      }
+
+      async function enterWorkspace(session, isLive) {
+        state.session = session;
+        state.isLiveSupabase = isLive;
+        document.getElementById("admin-login-view").classList.add("hidden");
+        document.getElementById("admin-workspace").classList.remove("hidden");
+        document.getElementById("admin-logout-btn").classList.remove("hidden");
+        const badge = document.getElementById("conn-badge");
+        badge.textContent = isLive ? "Supabase लाइव कनेक्टेड" : "सैंपल / प्रीव्यू मोड";
+        await loadCases();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      // Login Handler
+      document.getElementById("admin-login-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const email = document.getElementById("adm-email").value.trim().toLowerCase();
+        const pass = document.getElementById("adm-pass").value;
+        if (ADMIN_EMAILS.indexOf(email) === -1) {
+          showToast("यह ईमेल अधिकृत ज्योतिषी अकाउंट नहीं है।", "error");
+          return;
+        }
+        if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+          try {
+            const resp = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
+              body: JSON.stringify({ email: email, password: pass })
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.error_description || data.msg || "गलत पासवर्ड या ईमेल");
+            const sess = { email: email, access_token: data.access_token };
+            try { sessionStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify(sess)); } catch (er) {}
+            showToast("ज्योतिषी डैशबोर्ड में स्वागत है!", "success");
+            enterWorkspace(sess, true);
+          } catch (err) {
+            showToast("लॉगिन असफल: " + err.message, "error");
+          }
+        } else {
+          showToast("प्रीव्यू मोड में डैशबोर्ड खोला गया।", "info");
+          enterWorkspace({ email: email }, false);
+        }
+      });
+
+      document.getElementById("open-demo-btn").addEventListener("click", function () {
+        enterWorkspace({ email: "kundlisahihai@gmail.com" }, false);
+      });
+
+      document.getElementById("admin-logout-btn").addEventListener("click", function () {
+        try { sessionStorage.removeItem(STORAGE_ADMIN_SESSION); } catch (e) {}
+        state.session = null;
+        document.getElementById("admin-workspace").classList.add("hidden");
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-logout-btn").classList.add("hidden");
+        showToast("लॉगआउट सफल।", "info");
+      });
+
+      // Filters & Search
+      document.querySelectorAll(".filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-pill").forEach(function (b) {
+            const on = b.getAttribute("data-filter") === state.filter;
+            b.className = "filter-pill flex-1 py-1.5 rounded-lg font-semibold " + (on ? "bg-maroon text-white" : "bg-white text-stone-700 border border-[#DFD1C0]");
+          });
+          renderCaseList();
+        });
+      });
+      document.getElementById("case-search").addEventListener("input", function (e) {
+        state.search = e.target.value.trim();
+        renderCaseList();
+      });
+      document.getElementById("cases-list").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-case-id]");
+        if (btn) selectCase(btn.getAttribute("data-case-id"));
+      });
+      document.getElementById("refresh-cases-btn").addEventListener("click", loadCases);
+
+      // AI Tabs & Copy
+      document.querySelectorAll(".ai-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.activeAiTab = btn.getAttribute("data-ai-tab");
+          const c = state.cases.find(function (x) { return x.id === state.selectedId; });
+          renderAiTab(c);
+        });
+      });
+      document.getElementById("copy-ai-to-editor").addEventListener("click", function () {
+        const txt = document.getElementById("ai-tab-content").textContent || "";
+        const ed = document.getElementById("final-reply-editor");
+        ed.value = ed.value ? (ed.value + "\n\n" + txt) : txt;
+        updateWordCount();
+        showToast("AI संदर्भ नीचे एडिटर में जोड़ दिया गया।", "info");
+      });
+
+      document.getElementById("final-reply-editor").addEventListener("input", updateWordCount);
+      document.getElementById("btn-save-draft").addEventListener("click", function () { saveCaseUpdate(null); });
+      document.getElementById("btn-approve-send").addEventListener("click", function () { saveCaseUpdate("approved"); });
+      document.getElementById("btn-copy-reply").addEventListener("click", async function () {
+        const txt = document.getElementById("final-reply-editor").value.trim();
+        if (!txt) { showToast("कॉपी करने के लिए पहले उत्तर लिखें।", "error"); return; }
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("अंतिम उत्तर कॉपी हो गया!", "success");
+        } catch (e) {
+          showToast("कृपया टेक्स्ट सेलेक्ट करके Ctrl+C दबाएँ।", "info");
+        }
+      });
+
+      document.getElementById("btn-open-excel").addEventListener("click", function (e) {
+        if (this.getAttribute("href") === "#") {
+          e.preventDefault();
+          showToast("इस केस के लिए अभी Google Drive Excel लिंक नहीं जुड़ा है (n8n से जुड़ते ही 1 क्लिक में खुलेगा)।", "info");
+        }
+      });
+
+      // Live API Quick Check Drawer
+      document.getElementById("btn-live-summary").addEventListener("click", async function () {
+        const c = state.cases.find(function (x) { return x.id === state.selectedId; });
+        if (!c) return;
+        const drawer = document.getElementById("live-summary-drawer");
+        const body = document.getElementById("live-summary-body");
+        drawer.classList.remove("hidden");
+        body.innerHTML = '<div class="col-span-full text-stone-500">लाइव वैदिक गणना हो रही है...</div>';
+        try {
+          const dobIso = parseToIso(c.dob);
+          const resp = await fetch(API_BASE_URL + "/api/preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: c.client_name, dob: dobIso, tob: c.tob || "12:00:00", place: c.place || "Ahmedabad, Gujarat" })
+          });
+          if (!resp.ok) throw new Error("API " + resp.status);
+          const d = await resp.json();
+          const cd = d.current_dasha || {};
+          body.innerHTML =
+            '<div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]"><div class="text-[11px] text-stone-500">लग्न</div><div class="font-bold text-maroon-dark">' + d.summary.lagna.sign_hi + ' (' + d.summary.lagna.degree + ')</div></div>' +
+            '<div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]"><div class="text-[11px] text-stone-500">चंद्र राशि</div><div class="font-bold text-maroon-dark">' + d.summary.moon_sign.sign_hi + '</div></div>' +
+            '<div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]"><div class="text-[11px] text-stone-500">नक्षत्र</div><div class="font-bold text-maroon-dark">' + d.summary.nakshatra + '</div></div>' +
+            '<div class="p-2.5 rounded-lg bg-white border border-[#E8DDD0]"><div class="text-[11px] text-stone-500">वर्तमान दशा</div><div class="font-bold text-maroon-dark">' + (cd.mahadasha_hi || "—") + ' / ' + (cd.antardasha_hi || "—") + '</div></div>';
+        } catch (err) {
+          body.innerHTML = '<div class="col-span-full text-red-700">लाइव API से संपर्क नहीं हो पाया: ' + err.message + '</div>';
+        }
+      });
+      document.getElementById("close-live-drawer").addEventListener("click", function () {
+        document.getElementById("live-summary-drawer").classList.add("hidden");
+      });
+
+      // Auto-restore session if already logged in this tab
+      try {
+        const savedSess = JSON.parse(sessionStorage.getItem(STORAGE_ADMIN_SESSION) || "null");
+        if (savedSess && savedSess.email && savedSess.access_token && SUPABASE_ANON_KEY) {
+          enterWorkspace(savedSess, true);
+        }
+      } catch (e) {}
+
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
