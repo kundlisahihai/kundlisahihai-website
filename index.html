@@ -2423,6 +2423,7 @@
           if (webhookUrl) {
             fetch(webhookUrl, {
               method: "POST",
+              keepalive: true,
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(n8nPayload)
             }).then(function (r) {
