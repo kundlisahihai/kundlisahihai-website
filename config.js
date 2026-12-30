@@ -3,7 +3,7 @@
 window.KSH_CONFIG = {
   API_BASE_URL: "https://kundli-sahi-hai-api.onrender.com",
   SUPABASE_URL: "https://xkihqbgowbkddpfkpssu.supabase.co",
-  SUPABASE_ANON_KEY: "", // Supabase -> Project Settings -> API -> anon/publishable key यहाँ पेस्ट करें
+  SUPABASE_ANON_KEY: "sb_publishable_mjMY8dCFZenG-w2DA8gMFg_aGSqGttS", // Supabase -> Project Settings -> API -> anon/publishable key यहाँ पेस्ट करें
   RAZORPAY_KEY_ID: "",
   RAZORPAY_PAYMENT_LINK: "https://rzp.io/rzp/TcqGo1fh",
   WHATSAPP_CHANNEL_URL: "https://whatsapp.com/channel/", // अपना आधिकारिक WhatsApp Channel लिंक यहाँ डालें
