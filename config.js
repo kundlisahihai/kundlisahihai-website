@@ -2,6 +2,7 @@
 // Note: Only put PUBLIC/PUBLISHABLE keys here. NEVER put Supabase service_role or secret keys here.
 window.KSH_CONFIG = {
   API_BASE_URL: "https://kundli-sahi-hai-api.onrender.com",
+  N8N_APPROVE_WEBHOOK_URL: "https://kundlisahihai.app.n8n.cloud/webhook/kundli-approve-deliver",
   SUPABASE_URL: "https://xkihqbgowbkddpfkpssu.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_mjMY8dCFZenG-w2DA8gMFg_aGSqGttS", // Supabase -> Project Settings -> API -> anon/publishable key यहाँ पेस्ट करें
   RAZORPAY_KEY_ID: "",
