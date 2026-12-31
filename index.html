@@ -8,6 +8,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <script src="/config.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <title>कुंडली सही है — Kundli Sahi Hai | वैदिक ज्योतिष एवं कुंडली परामर्श</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -78,6 +79,11 @@
     .spin-slow {
       animation: spinSlow 2.4s linear infinite;
     }
+  
+    body { font-size: 15.5px; line-height: 1.65; }
+    @media (min-width: 1024px) { body { font-size: 16px; } }
+    .ksh-editorial-card { background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%); }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col pb-20 md:pb-0">
@@ -88,7 +94,6 @@
       SUPABASE_URL: "https://xkihqbgowbkddpfkpssu.supabase.co",
       SUPABASE_ANON_KEY: "",
       RAZORPAY_KEY_ID: "",
-      RAZORPAY_PAYMENT_LINK: "https://rzp.io/rzp/TcqGo1fh",
       N8N_WEBHOOK_URL: "https://kundlisahihai.app.n8n.cloud/webhook/kundli-consultation",
       WHATSAPP_CHANNEL_URL: "https://whatsapp.com/channel/",
       FACE_TO_FACE_FEE: 1000,
@@ -111,7 +116,7 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-40 bg-maroon text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
         <div class="w-10 h-10 rounded-lg bg-ivory border border-gold/70 overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
           <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADAAMADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAEGBwIEBQMI/8QATRAAAQMDAgIGBQcFDwIHAAAAAQIDBAAFEQYhEjEHE0FRYYEiMkJxkQgUIzNyobFSV2Kz0RUWF0NTY2RzdIKSlcHC0jSyJCY2N1Si8P/EABkBAQADAQEAAAAAAAAAAAAAAAABAgMFBP/EADARAAIBAgMECQQDAQAAAAAAAAABAgMRBCExEiJR8BMjQXGBobHh8WGRwdEFFDIz/9oADAMBAAIRAxEAPwD69pU6K8xqKnRRQBRRRQBRRSoAoxTooBUU6KAVFOigEadLenQCop0UAvKinRQBSp0qAKRp0jQDop0UAqdFFAFKnRQBRRSJAoANFImsSahtCxlmjNYcQrm6k1BZtOWpy6X25R7fCbISp15WBk8gO0k9wqjmkWjBydkdXip5FcnTmoLNqO1N3SxXGPcIThKUusqyMjmD2gjuNdIKoppiUHF2Z6UGsM1kDV07lbGVKgEGnUgKKKKAKKKRoB0jTpGpA6KKKAKKKKAKKKxUeyoAKPYKxJxXOuN6gQXVNOuOLcSMqS02VlPvxy/GubK1baepSqHI+cuK24UoV9H9vb0fdzP315amKpxunJZGsaM3ojvPPIaQXHFpQgc1KOAK1fnTro/8NGUpPY46eBPkMcR+FeMAsSGm5vGt9as8KnE8PDvghKeSdx7/ABNbC3AAVEgAbkk8qydVvMuoWMOCUr6yWEeDTYH3qzVcfKA6Orjr/SkWJabjwToUnr20SnMNu5SUkEgeie44qwDPZUSGQ4//AFSMj48vvrH5zIPKGofadSPwzWPTR7Gb0ZTpTU46ogHyf+jm5aB0rKiXa5cU6bJ69xuK5ltrCQkAEj0j3nFWRwSkfVzAvweaB+9OK1/nUgc4aj9l1J/HFMT2k464OMf1qMD48vvoq0e1irKdWbnLVmz86da/6mMpKf5Ro8afMesPhWyy8h1sONLStB5KScivBDgICgQQeRBrzcYSpZdZUWHjzWkbK+0OSvx8a2jUa+pg4nQBrIHvriuXSSl1cVmIhyS2AXCXMNgEbEHmc92Nu3szqQNUp/ddq1XSOiK++SlhaVkpWr8kg7pPd2GrrGUtpQbzK9DNq6RJ6KxSayr1mIUUUVIFQadI1IHRRRQBRRRUAxUcbVpXO4MW9pCnQpxxxQQ00gZW4ruH7eQrbJ7a49/t8GWgPymnHFIHAhCXCnjJOyfM1hXlJRezqXppN5kSjXxli3vsS2uGT1q+uKt8LyeLJ5c60tDsG53eekqfEIhLjoQopQ4oH0R4+0c7cvOpPI0fYpEdpEqKS4jJK23VJySckc+XdUP6b5LmmujKU3px962SUvscL7CjxN8TgTlRO5JydvCuCsLONRSm8v2dWE41NyGTZYbr4bIixGkqWgAcI2Q2OzJ7PcN/xryLCVELkqMhYORxDCE+5PL45PjVU6T0RfLhLlWa5dJ2rbXfIv0kiICyUPIJ2fZUU+m2rv5pOyt+ci/glvv52tXn+6z+yvd0FWor28zOUaMHZz8mThS6x6yoT/BLfPzs6u/ws/8AGo5fNEahTe2dPWDpQ1TOuyglyVx9UGYLJP1jpCc5O/CgbqPcATVJYastbFoKjJ2U/JlsByskuffVR2LQ+ol3t7Tt/wClDVMG7JCnIvV9UWZzAP1jRKc5G3Eg7pPeCDUkHRLfPztau/ws/spHDVnpYTVGLs5+TJp1ASorjLLCzueEZQr3p5fDB8a948olwMvpDTx5b5Sv7J/05j76gn8E18/O1q//AAs/sqO6t0RfbfJjWi19J2rLnfZQ6yPEUWQhlAO77ygn0G09/NR2Tvyv0Famr/krGNGbsp+TJner0NO6gk/OULAlq61paneFChgAgeIxj4VHm5D2pdWQWoLXA2h9Lq1t9ySCSSd8AD41tdBE13UPRlDGoXVXWSt5/jdlpC+t4XCnIzyxge7NWAxbIcaP1dvjMRFpPEhTaAMKHLPaR2EdxrxrCOc9q+V9C86nQtwtmsrnYzkk95rNJrUhvh9lLnCUHcKSeaVDYjyNbIPbXehK6OVJWM6KKK1KhSNOkakDoooqAFJXKnWCjvQGKzWgv6af+hGHxWof6J/7q3V+Ow7a58AlUQPH1nyXT/eOR92BXjqyu7G0EOW8GWVuqBPCNgOZPIDzOBVYfKGbLXRPN6whTi5kVTqh2q65P3DkPAVY8pXWTWWvZbBdV7+Sf9T5VXPyjv8A2sm/2uL+uTXPqSvJd50MIrVY96LG1Tpxi/RYrzchcC6Qj1tvuDQy5GWRvt7SFclIOyh44NeWktRPXCQ/Zb1GRA1BCSFSY6Tlt5HIPsk+s2r4pPonxkLf1afsj8KgfSOo3u6wtP6dONTxVpkouCDtaWjzccPtcYyAyfX7cAZrrS3N5fJ4KfWbktOPD25X16mqb/NN0TpfTKW3r26gLefcTxM21o8nXe9R9hvmo77AE11NLWCDp23GJDLjrjrhelSnjxPSnj6zjiu1R+AGAMAVr6MtMOxW9dtaDiphWXpb7yuN2W4rm8pXtZ5fo+rgYFdl15DbbyuIEtJKlJB3G2RUxz35fBWcrLYjp689hzdVafg6ityYswutOtOB6LKZVwvRXh6rjauxQ+BGQcg1zdL3+aLmdMamS2ze2mytl5tPCzcmhzda7lD22+aTuMpINSVl5DjbS8gF1IUkE7nbNcTWloiX23JtrocTMCw/DfZXwOxHE8nkq9nH/wBt04OTSWW/H5EJJrYlp6c9p5au1E7b5MeyWWMi4agmoKo0dRIbZbBwX3iPVaT8VH0Rvy9dLacZsMSU87JXPus09ZcLg6MOSFgbbeyhPJKBskeOTUf6Nz+4l2nWHUW+qJS1SXLgs5F3aGwcbPshAwCyPU5jIOanrv1avsn8KiO9vP4L1Or3I6cePty/pTnyd2y50SwAghLiJUlTZ7ldcr7jyPgas+G8l9lDqQU8Q3SeaTyIPuORVZfJxOOiuD/aZP65VWLEPVzXmvZcAdT7+SvvwfOuTTlaT7z3YtXqy7zaR9DcP0JI+C0j/VP/AG1vprnTiRELqfWZUHR/dOT92RW+gjsOR2V0KLzsc+aPZPKnWKTvWVexGIUjTpGpA6KKKgBWCuZrOvNXbUPQI5WoLnFt8VaXnuF1xtXVISkqUrbGcDsz28qxtk6DOhJdgSEPNI+jJTsUkDkQdwfA1CekK6SrHqOQ88ysx5rKEsu8BKfRTgoz2EHJx45pdErExb1zubiFtxZAQlIPJSgTuO/A2z44rgPGTlinSccuc/E6qwsVh1VuTFHpTJSz2FCB5Jz/ALqrv5Rpz0WTP7XF/XJqxGvrpQ/nv9iarj5SIWeiieGyAsyYwSSMgHrU4J86P/S7/wAl8L/1j3onmpb/ADjPb0vplLb18daSt55aeJm2skfXO96j7DfNR32AJrraWsEHTtuMSGXXXHVl6VKeVxPSnT6zjiu1R+AGAMAVwuidy3M2d+2IjPw71Hd47wzLXxyVvq/jlL/jErHqrG2NgBjAmdduktpbb+Dm1XsdWtPXnsOde1xkobDj6o74OWHgk4Sruzy35FJ5io5IuciRIW6ENhRa6hw5ODgk7YyTjP38662ozNbYV18+3ojLyOrW2UqV4ZKjnyFROFdGoSmlOJHCprCcnOCCeIe/Jz5iuP8AyWIlCVllzzwPThqakuJ0ot4eZeSpRbWtsdUwSohDefygcEEgDyBwak1kdirbWGpXzqQcKkO88q7BnkPBPYKrdyWJk+Q4yklsNFKwO1RI4APHIz5Gp7p9VweituNzIZjg44OpJUMdmQoYPlUfxmInUdnnzzx4E4qkoo9tU2CDqK3CLLLrTrTgeiymVcL0V4eq42rsUPgRkHINcrTWoJwuDml9ToaZvjTSlsvITws3JkfxzXcoe23zSe8EGpZUL6WHLa9Z49sXHfl3uS7xWdmIsIkofSPrkr/i0oHrLO2Mg5zg9iotlbS+TzUnt9W9PTntIf8AJ126LYI/pMn9cqrEX6MyKsdqloPmnP4pFVx8m4LHRPbw4QpYkSeIgbE9arOKsZ766L/Xf7VVxY/6ff8Ak6OK/wCsu9m5IdZbZIeVgLBQAASVZHIAbmizzWZDCGkufTtNpDragQpJxjcHs8a5N8nOWqdHnKaUtjq1N8QTkIUTnfuyMb+Faem1SLhqQXFKFNtIQpKvEEcvjjbwqyxco4hU0ueJ5nRvTc2TRPMVnXmnsr0ruo8LCkadI8qkgdFFFAFYK5ms6wVzzUMI1Z7CZMR6OtKVJcQU4UMjJBArwjrDkNlaQAFNpIA7NuVbqhvtWhEHV9dG/knDw/ZV6Q/EjyrxVVmbweRqn0J76P5RCHB5ZSfwFV38ozbotmH+lxf1yasa5Dqy3K7GiQv7CtifI4PlVd/KOGOiyb/a4v65Nc+atLx/J0MI+th3onuqtNruiot4tMpNuv8ABRiJL4cpUk7qZeT7bSu0cwdxgivfSGo2743IiyYyrfeIKg3cIDisqZUeSkn221c0rGxHcQRXca+rR9kfhUC6TvSu9rRpv/1qPSglv1Ux+L6T51/RvfvxY4N67EtzeXPuc+n1m4/B8Pb0JfdSkkNsRmn5y0lLfEB6Cc7qUexOfidhUUudhcD0lDThX1TfWy1uNhSFqIJThJ2zgHfsBAzXY0Pe2boxJYksOQr5FUE3OG8oFxtZ9VQI2U0R6ihtjxzUgdbS6042obLSUq9xGKxq4eGIV3zz2/YRnKjK3PPyQe2WFZkxUKd6vrI5fj8KAlCFZGcAYBOCD34zvUqtIQFr6+K0xP4QHikD6UDksHmU+/ccjW8y2hpltpI9FtISnPcBio9rm9s2tiMxGYcm3yUsptkNlQDji/aUSdktAeuo7AeOKUsPDDq6559g5yrSseusNSN2JqPGjxV3C8TlFu329tWFvqHNRPsNp5qWdgPEgV46V04u1qlXi7Sk3DUE5GJcsJwhCRuGWQfUaT2DmT6RyTXF6MgEXm6J1If/ADsr0ppX6pjcX0fzX+jjw34s8e9T10fRr+yfwraO/vPn3FTq9xeL4+3qU78nPfosgn+lSf1yqsQjinMJ/IStw+eEj8TVe/JxGeiuDj/5Un9cqrEtw6wuSux04R9gbD4nJ8xXHgry8ToYp9bLvZtPrDcR5wgEJbUcd+1e8FkMRWWEgAIQE4AxuBitaWOPqY38q4OIfop9I/gB51voHaa6FJZnPm8j0TzFZ1ikb1lXtRgFI06R5VYDooooApK5U6KgHkoZFaE36F9uXyQB1b3gknZXkfuJrokb4rydQlSSlSQpJGCCNiK89WFzSDsaryAUlKgCCMEHtqqflEcTXRdNhrz6EqKWlH20dcn7xyPke2rGelPxXk21lsPPZT1a1q9EIJwOLG+Rg+8DNRfpy09dtS9Hsq02SM3InLfZW2hawhPorCiSTyG1c+dpO67D34V7NWLelySar1I9bnItlssVFw1BNbzGjKOG2UDYvvEeq0n4qPojfls6R04zYWX3nZC591mqDlwuDqcLkLHIY9lCeSUDZI8cmqn0tP6WNPfOArQVnm3SevrZc6ReD1spQ5AYTgJSNkoGyR5mu2dYdMn5ubD/AJyf+NeuOJp3vJlZ4SaWzBq3G6z89Cb6t06u5vMXe0yU2+/wUkRJZGUrSdyy6B67Su0cwdxgivXSGo274zIjyIq7fd4Kg3PgOKythR5KB9ttXNKxsR3EEVA/349MXb0c2H/OT/xrhain9LlzuEK6xdCWa3XWEcNS2bvkqbJ9JlxJThbau48juCDUPFU07xYjg5yjsya+jusvYtjV+pG7E1Hjx4q7jd5yi3b7e0rC31Dmon2G081LOwHiQK8tIabctj8i83eSm46hnJAlywnCEIG6WGQfUaT2Dmo+kcmqs07P6XLXcJt2laFstxu004dlvXbBQ2DlLLaQnCG09w5nckmu6NY9Mf5urB/nJ/40WKpt3kxLB1Ix2YtfV3WfnoT7VmnWL4yw83IXBusJRct89oZcjrPPb2kK5KQdlDxwa1dK6jeuK5VlvcVFvv8ACbzJjJOW3kcg+yT6zSvik+id+cM/fh0x/m5sP+cn/jXE1RP6V9QFhI0HZodzgr62JNj3g9bGUdiN04KVDZSDsoeRCWJp32ov3EMJNrZm1bvWXnobnyeMu9F0GI3n0pEkuqHsI65X3nkPM9lWs0gABKUgAbACoJ0LWW4aS6OItsv7KI01Eh5TjbausBK1lQ4cc9j91S9qbHuS1w4bqsp/6g4KVNpPZv2ncDwya8lPZTtfNlsVLaqya0ubUH6d9yXzQfo2fFIO6vM/cBW+kYrBpCUpCUpCUgYAHIV6gdldGlCx4JyGnlWVFFegzCkadI8qkDoooqAFKnRQCUMivNQzXrWJFQ1cJkVvkoWu7qffPA3ICFMuqHohaBjhPvH3Hwo/fTbXHGozDb70x0hLbCEg8R+1nGPHuqSSGGZLKmX2m3W1eshaQoHyNaTNntcZC0R7dFaSv1uBsAnz51zZYarGbcJZM9SqwcVdZhIYbebLbqErSew9/eP21qqZks/VqEhv8lZwsf3uR8/jW0USYw9HilNdxI61PmdleeD4mmy+w+ooQv0xzbUOFY/uneqzpp65MmMmjQVIZTs8FsH+dRgfHl99ZpUysZQ62r3LBrfKMbV4PsRQhTr7ccJSMqU4lIAHeSaydFl1NGupTKBlbrafesCsBIZVsyFvn+aQSPjy++tthiKUpcYajlKhlKkJSQR3givcIz40VFhzRoJZlPfWKEdv8ls5WferkPL41tx2G2Ww20hKEjfA7+/303X2GVBC15cPJtI4lnyG9INypHrcUVruBBcV58k+WT7q1hTSeWbKORydS/PyphyzsGVKiqUXGgQNiO87cW3LngmtbRdsuibtLvNzjmIp9oNJZKgVc85OP/29SlhltpsNtICEDkBXuBirxwcXVVV6+RDrtQ2EAGKzSMCkB2msq6KVjytip0UVIFQeVOkakDoooqAFFFFAKnRXMl361xdQwrA/JKLlOacejM9Wo9YhGONXEBwgDIzkjmKEpN6HRI7qxIrix9X6ekSLTHZnlTl4Lv7ngx3AJHVjKyklOMAb5OxG4yK95OpLHHluRJNxaYdalNQ1B0KQA86nibRxEYJUMY37QOZqGrk7El2HRKa8n47TyQl5pDgHLiGce7urQuGpLNAur1rlS1NzGYK7g411KyRHQcKcyBjAO2Oeeyte0ax03d5EFiFccuXFrroIeYcZEpGOLLRWkBe2+E5ON6zlTuXSna9jofMgn6mTIaHdx8Q+Cs1VHyn9L6v1FoONF0519wDMsOS4jKQlbzfCQMAH0sHfHn2VaNjv1pvkGTNtUpUliK+7HeUGlgpcbOFpwQCSDtt20rXqGx3PTKdSw7iyuzqZW+JiwpDfVpzxL9IAgDB38Kz6FdhtRrTo1FNLNFYfJh0tq/Tmg5EXUZegB6WXYkR5IU4yjhAOQT6OTvw+fbVrfMuP62RIdHaOPhHwTivOxXm33oLMBUjKUoWQ9FcZJSvJQoBaRkHB3FeL2pbC1pZ7VCrk0qzMoW45LQlS0pShRSo4SCcAgg7dlOh4itWnVqOTVmzosR2mE8LLSGwefCMZ9/fXqE1y3tR2ZmfaIDkpSZN5Spdvb6leXwlIWrG22EkE5xtXrYL5ar9bV3G0yTKjIdcZUtLS0+m2cLThQBJBBHLmK0jTsYNStdo6IHdWQFR0a40udNxNRpunFapj6Y8eSI7pDjillCUgcOd1ApBIxmuw/coMe5Rba/JbbmS0uLjsqPpOBsArI9wUM++tErFXGS1RuUVzId+tcvUE6wx5JXcYDTbslnq1Dq0OZ4DxEcJzg4wTyNdOpIaa1CkadKhAUjTpVIMqKKKgBRRRQGpcYz8lLIYnPRC28lxZbAPWJHNBz2Gqx6Y9Pag1BrmzNWL5xFV+4dyjmd83K2GnHC0UNuKxgJWEKSe3BPhVs0VCjZ3NaVV05bS5uVRKevdwuXR9qybpW4wFWh6XGu8BqOVriF1jqwttKfrGQpIwUZwkjbY1qdINhlakjPPLsc6Tb7hqm2OLjrjLC1xWUIQ66tHrIRsrng4Ge0VcNOpNFiXFppafu5UD+l9V27V14Etci8WtGkZkC2zsFchZU4lSWHces4M4Cx64GT6QNeUG0Xi76K6M9MsWm5Q5dkkW6ZcZMqMpluImO36aApQHGtRPAAnOxJJxVyUsUH9qVtCsuih6XZ7NdLbNsd5ZkStQXKQgKgOBCWHHVrS4VkYwUjYcySBjes+jS2PxPk+QLRfNPTpDqLY6xMtamyh5wFS+JsA43KVbd/ZVlU+yhWVdyvlq0/tf9lP2ZnV9ntt507Z5l7utoeRHi2Sbc4biJEJTpUl1K1FIUtppGFcagMEhOTXJmWHUNk0X0k6FYsMqRAlwnJVj+Yx3FsBbyMORkE75CwFAfpK7qvaihdYpp3tw+6tz4sqx2z3dnXfRpNWq8z40RqT87W7GTwQ+OKlCQooQkpyoFPpZ5V1+g6FNtehpDFyhS4bwu9wf6t9lSFltcha0KAIyQUkEVPKKFJ13KGzbm7f5Pn6JpjUjHQXpiCqPfjNj3qK69a1RE/QoRNLilkBHGAEelni7fKu90jW7VVzu72u7Pa3FytPXJoWyIWXBJkx0EpkJQnkUvdavftDaDVxUeFDT+3La2rdr89SA6RZlr6YtWXZVtnx4E2121MZ6RHU2lakBzjTkj1k8acj9lTS2xX4qHg/Oellx5TiS4AOrSeSBjsFbdKocU3c886jk/t5ZBTNLODTUc9lWMxUGnSNCR0UqdQAoopVAHRSzRmpA6KWaKAdFLNGaAdFFKgHRSooB0UUUAUUUqAdFLNGakDopUVAHSNFKgP/Z" alt="Kundli Sahi Hai Logo" class="w-full h-full object-cover" />
@@ -124,10 +129,10 @@
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-1.5" aria-label="Main navigation">
-        <button type="button" data-nav="preview" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-white/15 text-white">फ्री कुंडली</button>
-        <button type="button" data-nav="profiles" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10">मेरी कुंडलियाँ</button>
-        <button type="button" data-nav="consult" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10">परामर्श बुक करें</button>
-        <button type="button" data-nav="account" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10">अकाउंट</button>
+        <button type="button" data-nav="preview" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-white/15 text-white" data-i18n="navKundali">फ्री कुंडली</button>
+        <button type="button" data-nav="profiles" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10" data-i18n="navProfiles">मेरी कुंडलियाँ</button>
+        <button type="button" data-nav="consult" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10" data-i18n="navConsult">परामर्श बुक करें</button>
+        <button type="button" data-nav="account" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-white/85 hover:bg-white/10" data-i18n="navAccount">अकाउंट</button>
       </nav>
 
       <!-- Right Controls -->
@@ -142,7 +147,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
     <!-- VIEW 1: FREE KUNDALI PREVIEW -->
     <section id="view-preview" class="view-section space-y-6">
@@ -224,7 +229,7 @@
           <i data-lucide="sun" class="w-7 h-7 spin-slow"></i>
         </div>
         <p class="font-semibold text-maroon-dark" data-i18n="loadingTitle">आपकी वैदिक कुंडली तैयार हो रही है...</p>
-        <p class="text-xs text-stone-500 mt-1" data-i18n="loadingSub">पहली बार सर्वर शुरू होने में कुछ सेकंड लग सकते हैं</p>
+        <p class="text-xs text-stone-500 mt-1" data-i18n="loadingSub">वैदिक गणना तैयार हो रही है, कृपया कुछ क्षण प्रतीक्षा करें…</p>
       </div>
 
       <!-- Clean Initial Empty State (Shown until user enters birth details) -->
@@ -578,6 +583,39 @@
           </button>
         </div>
       </div>
+    
+      <!-- Editorial About Astrologer Section -->
+      <section class="ksh-editorial-card rounded-2xl border border-[#E8DDD0] p-6 sm:p-8 card-shadow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cream border border-[#DFD1C0] text-maroon-dark text-xs font-bold">
+              <i data-lucide="award" class="w-3.5 h-3.5 text-maroon"></i>
+              <span data-i18n="bioBadge">ज्योतिषी परिचय • वैदिक ज्योतिष उपाधि प्राप्त</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-maroon-dark" data-i18n="bioHeading">अंजूश्री बिरला — वैदिक ज्योतिष परामर्शदाता (अहमदाबाद)</h2>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed" data-i18n="bioBody">
+              अंजूश्री बिरला ने वैदिक ज्योतिष में विधिवत उपाधि (डिग्री) प्राप्त की है और वे पराशरी पद्धति, विंशोत्तरी दशा तथा प्रामाणिक शास्त्रीय ग्रंथों के आधार पर कुंडली विश्लेषण करती हैं। उनका मानना है कि ज्योतिष का उद्देश्य किसी को डराना या महँगे उपायों का दबाव डालना नहीं, बल्कि जीवन के निर्णयों के लिए स्पष्ट, संतुलित और व्यावहारिक मार्गदर्शन देना है। कुंडली सही है पर प्रत्येक प्रश्न की 2-स्तरीय शास्त्रीय जाँच के बाद वे स्वयं व्यक्तिगत रूप से सरल और सम्मानजनक उत्तर तैयार करती हैं।
+            </p>
+          </div>
+          <div class="lg:col-span-4 space-y-2.5 bg-ivory/80 rounded-xl p-4 sm:p-5 border border-[#E8DDD0]">
+            <div class="text-xs font-bold text-maroon uppercase tracking-wide" data-i18n="bioProcessTitle">हमारी समीक्षा प्रक्रिया</div>
+            <div class="flex items-start gap-2.5 text-sm text-stone-700">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-maroon mt-1 shrink-0"></i>
+              <span data-i18n="bioPoint1">2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत अंतिम समीक्षा</span>
+            </div>
+            <div class="flex items-start gap-2.5 text-sm text-stone-700">
+              <i data-lucide="shield-check" class="w-4 h-4 text-maroon mt-1 shrink-0"></i>
+              <span data-i18n="bioPoint2">भय-मुक्त, स्पष्ट और व्यावहारिक मार्गदर्शन — बिना किसी महँगे अनुष्ठान के दबाव के</span>
+            </div>
+            <div class="pt-2">
+              <button type="button" onclick="window.__kshGoConsult && window.__kshGoConsult()" class="w-full py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold transition-colors" data-i18n="bioCta">
+                व्यक्तिगत परामर्श बुक करें →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </section>
 
     <!-- VIEW 2: MY KUNDALIS (FAMILY MULTI-KUNDALI DASHBOARD) -->
@@ -596,107 +634,183 @@
       <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- VIEW 3: BOOK CONSULTATION -->
+        <!-- VIEW 3: BOOK CONSULTATION (2-Column Editorial + Live Pricing + Embedded Razorpay) -->
     <section id="view-consult" class="view-section hidden space-y-5">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-[#E8DDD0] p-5 sm:p-7 card-shadow space-y-5">
-        <div>
-          <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-cream text-maroon-dark border border-[#DFD1C0] mb-2">व्यक्तिगत वैदिक ज्योतिष परामर्श</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-maroon-dark" data-i18n="consultHeading">परामर्श बुक करें</h2>
-          <p class="text-xs sm:text-sm text-stone-600 mt-1" data-i18n="consultSub">ऑनलाइन WhatsApp परामर्श या प्रत्यक्ष भेंट (Face-to-Face) चुनें।</p>
+      <!-- First Order Free Promo Strip (auto-shown when eligible) -->
+      <div id="fof-banner" class="hidden rounded-2xl bg-gradient-to-r from-maroon to-maroon-dark text-white px-5 py-3.5 card-shadow flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-sm sm:text-base font-semibold">
+          <i data-lucide="gift" class="w-5 h-5 text-gold-light shrink-0"></i>
+          <span id="fof-banner-text">विशेष शुभारंभ उपहार: नए ग्राहकों के लिए पहला 1-प्रश्न परामर्श बिल्कुल निःशुल्क (₹0)!</span>
+        </div>
+        <span id="fof-banner-slots" class="text-xs font-bold px-3 py-1 rounded-full bg-white/15 border border-white/25">सीमित ऑफर</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT 8 COLS: Service Selection + Form -->
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-[#E8DDD0] p-5 sm:p-7 card-shadow space-y-6">
+          <div>
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-cream text-maroon-dark border border-[#DFD1C0] mb-2" data-i18n="consultTag">2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत समीक्षा</span>
+            <h2 class="text-xl sm:text-2xl font-serif font-bold text-maroon-dark" data-i18n="consultHeading">परामर्श बुक करें</h2>
+            <p class="text-sm text-stone-600 mt-1" data-i18n="consultSub">अपनी आवश्यकता के अनुसार ऑनलाइन परामर्श पैकेज या प्रत्यक्ष भेंट चुनें।</p>
+          </div>
+
+          <!-- Dynamic Service Cards (populated from /api/catalog) -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-bold text-maroon-dark" data-i18n="selectServiceLbl">1. सेवा चुनें</label>
+            <div id="service-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <form id="consult-form" class="space-y-5">
+            <!-- Face-to-Face Date/Slot Fields (Shown only when Face-to-Face selected) -->
+            <div id="opd-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-ivory border border-[#E8DDD0]">
+              <div>
+                <label for="opd-date" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="f2fDateLbl">पसंदीदा भेंट तिथि (DD.MM.YYYY)</label>
+                <input id="opd-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD.MM.YYYY (जैसे 15.01.2027)" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white font-mono tracking-wide" />
+              </div>
+              <div>
+                <label for="opd-slot" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="f2fSlotLbl">पसंदीदा 30-मिनट समय स्लॉट</label>
+                <select id="opd-slot" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white"></select>
+              </div>
+              <p class="sm:col-span-2 text-xs sm:text-sm text-stone-600">
+                <span data-i18n="f2fNote">प्रत्यक्ष भेंट की अवधि 30 मिनट (थलतेज, अहमदाबाद) है। कोई अग्रिम ऑनलाइन भुगतान आवश्यक नहीं — समय की पुष्टि WhatsApp पर भेजी जाएगी तथा भुगतान भेंट के समय किया जाएगा।</span>
+              </p>
+            </div>
+
+            <!-- Profile Selector or Quick Birth Details -->
+            <div class="space-y-3">
+              <label for="consult-profile-select" class="block text-sm font-bold text-maroon-dark" data-i18n="whoKundaliLbl">2. किसकी कुंडली के लिए परामर्श है?</label>
+              <select id="consult-profile-select" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40"></select>
+
+              <!-- Quick Inline Birth Details (shown automatically if user hasn't saved a profile yet) -->
+              <div id="guest-birth-box" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-ivory/70 border border-[#E8DDD0]">
+                <div class="sm:col-span-2 text-xs font-bold text-maroon-dark" data-i18n="guestBirthTitle">जन्म विवरण दर्ज करें</div>
+                <input id="gb-name" type="text" placeholder="पूरा नाम / Full Name" class="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white" />
+                <input id="gb-dob" type="text" inputmode="numeric" maxlength="10" placeholder="जन्म तिथि DD.MM.YYYY" class="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white font-mono" />
+                <input id="gb-tob" type="text" placeholder="जन्म समय (जैसे 08:30 या 14:15)" class="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white" />
+                <input id="gb-place" type="text" placeholder="जन्म स्थान (शहर, राज्य)" class="px-3 py-2 rounded-lg border border-stone-300 text-sm bg-white" />
+              </div>
+            </div>
+
+            <!-- Contact Details (Prefilled if logged in — Zero Double Entry in Razorpay!) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="consult-email" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="consultEmailLbl">ईमेल पता (रिपोर्ट व रसीद के लिए)</label>
+                <input id="consult-email" type="email" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+              </div>
+              <div>
+                <label for="consult-whatsapp" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="consultWaLbl">10-अंकीय WhatsApp नंबर</label>
+                <input id="consult-whatsapp" type="tel" inputmode="numeric" maxlength="14" required placeholder="98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+                <p id="wa-error-msg" class="hidden text-xs text-red-700 mt-1"></p>
+              </div>
+              <div>
+                <label for="consult-lang" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="consultLangLbl">उत्तर की भाषा</label>
+                <select id="consult-lang" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40">
+                  <option value="Hindi">हिंदी (Hindi)</option>
+                  <option value="English">English</option>
+                  <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Topic Pills -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-stone-700 mb-2" data-i18n="topicLbl">मुख्य विषय चुनें</label>
+              <div id="topic-pills" class="flex flex-wrap gap-2">
+                <button type="button" data-topic="करियर व व्यापार" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-maroon text-white">करियर व व्यापार</button>
+                <button type="button" data-topic="विवाह व संबंध" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">विवाह व संबंध</button>
+                <button type="button" data-topic="वित्त व संपत्ति" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">वित्त व संपत्ति</button>
+                <button type="button" data-topic="शिक्षा व संतान" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">शिक्षा व संतान</button>
+                <button type="button" data-topic="स्वास्थ्य व शांति" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">स्वास्थ्य व शांति</button>
+                <button type="button" data-topic="सामान्य विश्लेषण" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">सामान्य विश्लेषण</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Numbered Questions Container (1 / 5 / 10 boxes) -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label id="consult-question-label" class="block text-sm font-bold text-maroon-dark" data-i18n="questionsLbl">3. अपना प्रश्न लिखें</label>
+                <span id="questions-count-hint" class="text-xs text-stone-500">1 प्रश्न</span>
+              </div>
+              <div id="dynamic-questions-wrap" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Consent Checkboxes -->
+            <div class="space-y-2.5 pt-2 border-t border-[#EFE6D8]">
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-stone-700 cursor-pointer">
+                <input id="consult-consent" type="checkbox" required class="mt-1 w-4 h-4 rounded accent-maroon shrink-0" />
+                <span data-i18n="consentText">मैं Privacy Policy, Terms और Astrology Disclaimer से सहमत हूँ। मैं समझता/समझती हूँ कि ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है (चिकित्सा या निवेश सलाह नहीं)।</span>
+              </label>
+              <label class="flex items-start gap-2.5 text-xs sm:text-sm text-stone-600 cursor-pointer">
+                <input id="consult-wa-optin" type="checkbox" checked class="mt-1 w-4 h-4 rounded accent-maroon shrink-0" />
+                <span data-i18n="waOptinText">मुझे WhatsApp और ईमेल पर परामर्श उत्तर व अपॉइंटमेंट अपडेट प्राप्त करने की अनुमति है।</span>
+              </label>
+            </div>
+
+            <button id="consult-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm sm:text-base shadow-md transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+              <span id="consult-submit-label">सुरक्षित भुगतान करें और परामर्श बुक करें</span>
+            </button>
+          </form>
         </div>
 
-        <!-- Consultation Mode Toggle -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button id="mode-online-btn" type="button" class="p-3 rounded-xl border-2 border-maroon bg-maroon-soft text-left transition-all">
-            <div class="font-bold text-maroon-dark text-sm">ऑनलाइन / WhatsApp परामर्श</div>
-            <div class="text-[11px] text-stone-600 mt-0.5">ऑनलाइन भुगतान • WhatsApp पर विस्तृत उत्तर</div>
-          </button>
-          <button id="mode-opd-btn" type="button" class="p-3 rounded-xl border border-[#E8DDD0] bg-ivory/50 hover:bg-ivory text-left transition-all">
-            <div class="font-bold text-maroon-dark text-sm">प्रत्यक्ष भेंट (Face-to-Face)</div>
-            <div class="text-[11px] text-stone-600 mt-0.5"><span id="f2f-card-meta">30 मिनट स्लॉट • ₹1,000 (भेंट के समय भुगतान)</span></div>
-          </button>
-        </div>
+        <!-- RIGHT 4 COLS: Sticky Order Summary, Coupon, Tara/Nakshatra Loyalty & Trust -->
+        <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+          <!-- Price & Coupon Summary Card -->
+          <div class="bg-white rounded-2xl border border-[#E8DDD0] p-5 card-shadow space-y-4">
+            <h3 class="text-base font-bold text-maroon-dark border-b border-[#EFE6D8] pb-2.5" data-i18n="summaryHeading">शुल्क सारांश (Order Summary)</h3>
 
-        <form id="consult-form" class="space-y-4">
-          <!-- OPD Date/Slot Fields (Hidden in Online Mode) -->
-          <div id="opd-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-ivory border border-[#E8DDD0]">
-            <div>
-              <label for="opd-date" class="block text-xs font-semibold text-stone-700 mb-1">पसंदीदा भेंट तिथि (DD.MM.YYYY)</label>
-              <input id="opd-date" type="text" inputmode="numeric" maxlength="10" placeholder="DD.MM.YYYY (जैसे 15.01.2027)" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white font-mono tracking-wide" />
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between gap-2">
+                <span class="text-stone-600" data-i18n="sumService">चुनी गई सेवा</span>
+                <span id="sum-service-name" class="font-bold text-maroon-dark text-right">—</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-stone-600" data-i18n="sumMrp">अधिकतम मूल्य (MRP)</span>
+                <span id="sum-mrp" class="text-stone-500 line-through">₹500</span>
+              </div>
+              <div id="sum-offer-row" class="flex justify-between gap-2 text-emerald-800">
+                <span id="sum-offer-label">विशेष छूट</span>
+                <span id="sum-offer-amt" class="font-semibold">-₹250</span>
+              </div>
+              <div id="sum-loyalty-row" class="hidden flex justify-between gap-2 text-maroon">
+                <span id="sum-loyalty-label">सदस्यता अतिरिक्त छूट</span>
+                <span id="sum-loyalty-amt" class="font-semibold">-₹0</span>
+              </div>
+              <div id="sum-fof-row" class="hidden flex justify-between gap-2 text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1.5 rounded-lg border border-emerald-200">
+                <span>पहला ऑर्डर निःशुल्क</span>
+                <span>₹0</span>
+              </div>
+              <div class="flex justify-between items-center pt-2.5 border-t border-[#EFE6D8]">
+                <span class="font-bold text-stone-800" data-i18n="sumPayable">देय राशि</span>
+                <span id="sum-final" class="text-xl font-bold text-maroon-dark">₹250</span>
+              </div>
             </div>
-            <div>
-              <label for="opd-slot" class="block text-xs font-semibold text-stone-700 mb-1">पसंदीदा 30-मिनट समय स्लॉट</label>
-              <select id="opd-slot" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-white">
-                <option value="सुबह 10:00 – 12:00">सुबह 10:00 – 12:00</option>
-                <option value="दोपहर 12:00 – 02:00">दोपहर 12:00 – 02:00</option>
-                <option value="शाम 04:00 – 06:00">शाम 04:00 – 06:00</option>
-                <option value="शाम 06:00 – 08:00">शाम 06:00 – 08:00</option>
-              </select>
-            </div>
-            <p class="sm:col-span-2 text-xs text-stone-600">नोट: प्रत्यक्ष भेंट की अवधि <b id="f2f-note-dur">30 मिनट</b> और शुल्क <b id="f2f-note-fee">₹1,000</b> है। कोई अग्रिम ऑनलाइन भुगतान आवश्यक नहीं है — समय व शुल्क की पुष्टि WhatsApp पर भेजी जाएगी तथा भुगतान भेंट के समय किया जाएगा।</p>
-          </div>
-          <div>
-            <label for="consult-profile-select" class="block text-xs font-semibold text-stone-700 mb-1">किसकी कुंडली के लिए प्रश्न है?</label>
-            <select id="consult-profile-select" required class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40"></select>
-          </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-2">विषय चुनें</label>
-            <div id="topic-pills" class="flex flex-wrap gap-2">
-              <button type="button" data-topic="करियर व व्यापार" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-maroon text-white">करियर व व्यापार</button>
-              <button type="button" data-topic="विवाह व संबंध" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-stone-700 border border-stone-300">विवाह व संबंध</button>
-              <button type="button" data-topic="वित्त व संपत्ति" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-stone-700 border border-stone-300">वित्त व संपत्ति</button>
-              <button type="button" data-topic="शिक्षा व संतान" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-stone-700 border border-stone-300">शिक्षा व संतान</button>
-              <button type="button" data-topic="स्वास्थ्य व शांति" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-stone-700 border border-stone-300">स्वास्थ्य व शांति</button>
-              <button type="button" data-topic="सामान्य विश्लेषण" class="topic-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-ivory text-stone-700 border border-stone-300">सामान्य विश्लेषण</button>
+            <!-- Coupon Box -->
+            <div class="pt-2 border-t border-[#EFE6D8] space-y-2">
+              <label for="coupon-input" class="block text-xs font-semibold text-stone-700" data-i18n="couponLbl">कूपन कोड है? (वैकल्पिक)</label>
+              <div class="flex gap-2">
+                <input id="coupon-input" type="text" placeholder="जैसे: WELCOME50" class="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm uppercase bg-ivory/40" />
+                <button id="apply-coupon-btn" type="button" class="px-3.5 py-2 rounded-lg bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs font-bold" data-i18n="applyBtn">लागू करें</button>
+              </div>
+              <div id="coupon-feedback" class="text-xs hidden"></div>
             </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="consult-lang" class="block text-xs font-semibold text-stone-700 mb-1">रिपोर्ट की भाषा</label>
-              <select id="consult-lang" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40">
-                <option value="Hindi">हिंदी (Hindi)</option>
-                <option value="English">English</option>
-                <option value="Hinglish">Hinglish</option>
-              </select>
-            </div>
-            <div>
-              <label for="consult-whatsapp" class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp नंबर (रिपोर्ट डिलीवरी के लिए)</label>
-              <input id="consult-whatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+            <!-- Member Tier Hint -->
+            <div id="consult-loyalty-hint" class="rounded-xl bg-ivory border border-[#E8DDD0] p-3 text-xs text-stone-700 space-y-1">
+              <div class="font-bold text-maroon-dark" data-i18n="loyaltyCardTitle">तारा व नक्षत्र सदस्यता लाभ</div>
+              <div id="consult-loyalty-text">वार्षिक ₹500+ पर <b>तारा सदस्य (+10% अतिरिक्त छूट)</b> और ₹2,000+ पर <b>नक्षत्र सदस्य (+20% अतिरिक्त छूट)</b> स्वतः लागू होती है।</div>
             </div>
           </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label id="consult-question-label" for="consult-question" class="block text-xs font-semibold text-stone-700">अपना प्रश्न विस्तार से लिखें</label>
-              <span id="question-char-count" class="text-[11px] text-stone-400">0 / 600</span>
-            </div>
-            <textarea id="consult-question" rows="4" maxlength="600" required placeholder="उदाहरण: अगले 2 वर्षों में मेरे व्यवसाय में विस्तार या नौकरी बदलने का सही समय कब है?" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40"></textarea>
+          <!-- Trust & Process Card -->
+          <div class="bg-white rounded-2xl border border-[#E8DDD0] p-5 card-shadow space-y-3 text-xs sm:text-sm text-stone-700">
+            <div class="font-bold text-maroon-dark" data-i18n="trustTitle">कुंडली सही है का विश्वास</div>
+            <div class="flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-maroon mt-0.5 shrink-0"></i><span data-i18n="trust1">2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत अंतिम समीक्षा</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="lock" class="w-4 h-4 text-maroon mt-0.5 shrink-0"></i><span data-i18n="trust2">Razorpay द्वारा 100% सुरक्षित भुगतान (UPI / कार्ड / नेटबैंकिंग) — सफल भुगतान के बाद तुरंत ऑर्डर ID</span></div>
+            <div class="flex items-start gap-2"><i data-lucide="mail" class="w-4 h-4 text-maroon mt-0.5 shrink-0"></i><span data-i18n="trust3">उत्तर आपके WhatsApp और ईमेल दोनों पर सुरक्षित भेजा जाता है</span></div>
           </div>
-
-          <div class="rounded-xl bg-ivory border border-[#E8DDD0] p-3.5 text-xs text-stone-600 grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-maroon shrink-0"></i><span>शुद्ध वैदिक पंचांग गणना</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-maroon shrink-0"></i><span>शास्त्रीय ग्रंथ व ज्योतिषी समीक्षा</span></div>
-            <div class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-maroon shrink-0"></i><span>WhatsApp पर व्यक्तिगत उत्तर</span></div>
-          </div>
-
-          <div class="space-y-2 pt-1">
-            <label class="flex items-start gap-2 text-xs text-stone-700 cursor-pointer">
-              <input id="consult-consent" type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-maroon shrink-0" />
-              <span>मैं <b>Privacy Policy</b>, <b>Terms</b> और <b>Astrology Disclaimer</b> से सहमत हूँ। मैं समझता/समझती हूँ कि ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है (चिकित्सा या निवेश सलाह नहीं)।</span>
-            </label>
-            <label class="flex items-start gap-2 text-xs text-stone-600 cursor-pointer">
-              <input id="consult-wa-optin" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-maroon shrink-0" />
-              <span>(वैकल्पिक) मुझे WhatsApp पर अपॉइंटमेंट अपडेट व दैनिक ज्योतिषीय सूचनाएँ प्राप्त करने की अनुमति है।</span>
-            </label>
-          </div>
-
-          <button id="consult-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm sm:text-base shadow-sm transition-colors flex items-center justify-center gap-2">
-            <i data-lucide="shield-check" class="w-5 h-5"></i>
-            <span id="consult-submit-label">परामर्श सबमिट करें और भुगतान के लिए आगे बढ़ें</span>
-          </button>
-        </form>
+        </aside>
       </div>
     </section>
 
@@ -706,7 +820,7 @@
         <div class="bg-white rounded-2xl border border-[#E8DDD0] p-5 card-shadow space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-lg font-bold text-maroon-dark">मेरा अकाउंट</h2>
-            <span id="supabase-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">प्रीव्यू मोड</span>
+            <span id="supabase-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivory text-maroon-dark border border-[#DFD1C0]">सुरक्षित खाता</span>
           </div>
 
           <div id="auth-logged-out" class="space-y-3">
@@ -769,7 +883,7 @@
           <div class="pt-3 border-t border-stone-100 space-y-2">
             <div class="text-xs font-bold text-maroon-dark">मेरे डेटा अधिकार (Privacy &amp; Data Control)</div>
             <div class="flex gap-2">
-              <button id="export-data-btn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-ivory hover:bg-cream border border-[#DFD1C0] text-maroon-dark text-xs font-semibold transition-colors">डेटा डाउनलोड (JSON)</button>
+              <button id="export-data-btn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-ivory hover:bg-cream border border-[#DFD1C0] text-maroon-dark text-xs font-semibold transition-colors">मेरा डेटा डाउनलोड करें</button>
               <button id="delete-all-data-btn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 text-xs font-semibold transition-colors">सारा डेटा हटाएँ</button>
             </div>
           </div>
@@ -780,6 +894,22 @@
             <h2 class="text-lg font-bold text-maroon-dark">मेरे परामर्श (Consultations)</h2>
             <span id="consult-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream text-maroon">0 टिकट</span>
           </div>
+          
+          <!-- Tara & Nakshatra Loyalty Progress Card -->
+          <div id="account-loyalty-card" class="rounded-xl bg-gradient-to-br from-ivory to-cream/70 border border-[#DFD1C0] p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-maroon"></i>
+                <span class="text-sm font-bold text-maroon-dark" id="acc-tier-name">सामान्य सदस्य</span>
+              </div>
+              <span id="acc-tier-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white text-maroon border border-[#DFD1C0]">वार्षिक खर्च: ₹0</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-[#E8DDD0]">
+              <div id="acc-tier-bar" class="h-full bg-maroon rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <div id="acc-tier-msg" class="text-xs text-stone-700">₹500 वार्षिक परामर्श पर <b>तारा सदस्य (+10% अतिरिक्त छूट)</b> और ₹2,000 पर <b>नक्षत्र सदस्य (+20% अतिरिक्त छूट)</b> प्राप्त करें।</div>
+          </div>
+
           <div id="consultations-list" class="space-y-3"></div>
         </div>
       </div>
@@ -789,7 +919,7 @@
 
   <!-- Compliance & Legal Footer -->
   <footer class="bg-white border-t border-[#E8DDD0] mt-8">
-    <div class="max-w-6xl mx-auto px-4 py-6 space-y-3 text-center sm:text-left">
+    <div class="max-w-7xl mx-auto px-4 py-6 space-y-3 text-center sm:text-left">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <img src="data:image/jpeg;base64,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" alt="Kundli Sahi Hai" class="w-7 h-7 rounded-md object-cover border border-gold/50" />
@@ -800,7 +930,7 @@
           <button type="button" data-legal="terms" class="legal-btn hover:underline">Terms &amp; Conditions</button>
           <button type="button" data-legal="refund" class="legal-btn hover:underline">Refund &amp; Cancellation</button>
           <button type="button" data-legal="disclaimer" class="legal-btn hover:underline">Astrology Disclaimer</button>
-          <button type="button" data-legal="grievance" class="legal-btn hover:underline">Grievance Contact</button>
+          <button type="button" data-legal="grievance" class="legal-btn hover:underline">Contact Us &amp; Grievance</button>
         </div>
       </div>
       <p class="text-[11px] text-stone-500 leading-relaxed">
@@ -829,26 +959,23 @@
     </button>
   </nav>
 
-  <!-- Modal: Consultation Confirmation / Razorpay Handoff -->
+    <!-- Modal: Verified Order Confirmation Receipt -->
   <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-[#E8DDD0]">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">टिकट तैयार है</span>
-          <h3 class="text-lg font-bold text-maroon-dark mt-1.5">परामर्श अनुरोध दर्ज हुआ</h3>
+          <span id="receipt-badge" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">पुष्टि पूर्ण</span>
+          <h3 id="receipt-title" class="text-lg font-bold text-maroon-dark mt-1.5">आपका परामर्श दर्ज हो गया!</h3>
         </div>
         <button id="close-checkout-modal" type="button" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <div id="checkout-summary-box" class="rounded-xl bg-ivory p-3.5 text-xs sm:text-sm space-y-1.5 border border-[#E8DDD0]"></div>
-      <p class="text-xs text-stone-600">भुगतान पूरा होने के बाद आपकी कुंडली विश्लेषण प्रक्रिया शुरू हो जाएगी और उत्तर आपके WhatsApp नंबर पर भेजा जाएगा।</p>
-      <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <a id="razorpay-pay-link" href="https://rzp.io/rzp/TcqGo1fh" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-center font-semibold text-sm transition-colors">
-          Razorpay से भुगतान करें
-        </a>
-        <button id="done-checkout-modal" type="button" class="py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition-colors">
-          बाद में करें
+      <div id="checkout-summary-box" class="rounded-xl bg-ivory p-4 text-sm space-y-1.5 border border-[#E8DDD0]"></div>
+      <p id="receipt-note" class="text-xs sm:text-sm text-stone-600">आपकी कुंडली की 2-स्तरीय शास्त्रीय जाँच और ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत समीक्षा शुरू हो गई है। उत्तर आपके WhatsApp और ईमेल पर भेजा जाएगा।</p>
+      <div class="flex gap-2 pt-1">
+        <button id="done-checkout-modal" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">
+          मेरे अकाउंट में देखें
         </button>
       </div>
     </div>
@@ -937,7 +1064,7 @@
 
   <!-- Modal: Legal & Compliance Viewer -->
   <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[82vh] flex flex-col shadow-xl border border-[#E8DDD0]">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-xl border border-[#E8DDD0]">
       <div class="flex items-center justify-between p-4 border-b border-stone-100">
         <h3 id="legal-modal-title" class="text-base font-bold text-maroon-dark">—</h3>
         <button id="close-legal-modal" type="button" class="p-1 rounded-lg hover:bg-stone-100 text-stone-500"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -983,6 +1110,38 @@
       const I18N = {
         hi: {
           brandName: "कुंडली सही है",
+          navKundali: "फ्री कुंडली",
+          navProfiles: "मेरी कुंडलियाँ",
+          navConsult: "परामर्श बुक करें",
+          navAccount: "अकाउंट",
+          bioBadge: "ज्योतिषी परिचय • वैदिक ज्योतिष उपाधि प्राप्त",
+          bioHeading: "अंजूश्री बिरला — वैदिक ज्योतिष परामर्शदाता (अहमदाबाद)",
+          bioBody: "अंजूश्री बिरला ने वैदिक ज्योतिष में विधिवत उपाधि (डिग्री) प्राप्त की है और वे पराशरी पद्धति, विंशोत्तरी दशा तथा प्रामाणिक शास्त्रीय ग्रंथों के आधार पर कुंडली विश्लेषण करती हैं। उनका मानना है कि ज्योतिष का उद्देश्य किसी को डराना या महँगे उपायों का दबाव डालना नहीं, बल्कि जीवन के निर्णयों के लिए स्पष्ट, संतुलित और व्यावहारिक मार्गदर्शन देना है। कुंडली सही है पर प्रत्येक प्रश्न की 2-स्तरीय शास्त्रीय जाँच के बाद वे स्वयं व्यक्तिगत रूप से सरल और सम्मानजनक उत्तर तैयार करती हैं।",
+          bioProcessTitle: "हमारी समीक्षा प्रक्रिया",
+          bioPoint1: "2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत अंतिम समीक्षा",
+          bioPoint2: "भय-मुक्त, स्पष्ट और व्यावहारिक मार्गदर्शन — बिना किसी महँगे अनुष्ठान के दबाव के",
+          bioCta: "व्यक्तिगत परामर्श बुक करें →",
+          consultTag: "2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत समीक्षा",
+          selectServiceLbl: "1. सेवा चुनें",
+          whoKundaliLbl: "2. किसकी कुंडली के लिए परामर्श है?",
+          guestBirthTitle: "जन्म विवरण दर्ज करें",
+          consultEmailLbl: "ईमेल पता (रिपोर्ट व रसीद के लिए)",
+          consultWaLbl: "10-अंकीय WhatsApp नंबर",
+          consultLangLbl: "उत्तर की भाषा",
+          topicLbl: "मुख्य विषय चुनें",
+          questionsLbl: "3. अपना प्रश्न लिखें",
+          summaryHeading: "शुल्क सारांश (Order Summary)",
+          sumService: "चुनी गई सेवा",
+          sumMrp: "अधिकतम मूल्य (MRP)",
+          sumPayable: "देय राशि",
+          couponLbl: "कूपन कोड है? (वैकल्पिक)",
+          applyBtn: "लागू करें",
+          loyaltyCardTitle: "तारा व नक्षत्र सदस्यता लाभ",
+          trustTitle: "कुंडली सही है का विश्वास",
+          trust1: "2-स्तरीय शास्त्रीय जाँच + ज्योतिषी अंजूश्री बिरला द्वारा व्यक्तिगत अंतिम समीक्षा",
+          trust2: "Razorpay द्वारा 100% सुरक्षित भुगतान (UPI / कार्ड / नेटबैंकिंग) — सफल भुगतान के बाद तुरंत ऑर्डर ID",
+          trust3: "उत्तर आपके WhatsApp और ईमेल दोनों पर सुरक्षित भेजा जाता है",
+
           brandTag: "वैदिक ज्योतिष • सटीक गणना • सरल मार्गदर्शन",
           heroBadge: "शुद्ध वैदिक पंचांग एवं लाहिड़ी अयनांश आधारित गणना",
           heroTitle: "अपनी और परिवार की सटीक वैदिक कुंडली तुरंत देखें",
@@ -998,7 +1157,7 @@
           saveCheck: "इसे \"मेरी कुंडलियाँ\" में सेव करें",
           submitBtn: "कुंडली देखें (फ्री)",
           loadingTitle: "आपकी वैदिक कुंडली तैयार हो रही है...",
-          loadingSub: "पहली बार सर्वर शुरू होने में कुछ सेकंड लग सकते हैं",
+          loadingSub: "वैदिक गणना तैयार हो रही है, कृपया कुछ क्षण प्रतीक्षा करें…",
           sumLagna: "लग्न (Ascendant)",
           sumMoon: "चंद्र राशि (Moon Sign)",
           sumNak: "जन्म नक्षत्र",
@@ -1016,6 +1175,38 @@
         },
         en: {
           brandName: "Kundli Sahi Hai",
+          navKundali: "Free Kundali",
+          navProfiles: "My Kundalis",
+          navConsult: "Book Consultation",
+          navAccount: "Account",
+          bioBadge: "About the Astrologer • Formally Qualified in Vedic Jyotish",
+          bioHeading: "Anjushree Birla — Vedic Jyotish Consultant (Ahmedabad)",
+          bioBody: "Formally qualified with a degree in Vedic Jyotish, Anjushree Birla practices classical Parashari astrology grounded in precise planetary calculations, Vimshottari Dasha, and traditional Jyotish texts. She believes Jyotish should bring clarity and balanced direction—never fear-based predictions or pressure for expensive rituals. At Kundli Sahi Hai, every question undergoes a 2-Stage Classical Verification before she personally reviews and finalizes a clear, practical response.",
+          bioProcessTitle: "Our Review Process",
+          bioPoint1: "2-Stage Classical Verification + Personal Final Review by Astrologer Anjushree Birla",
+          bioPoint2: "Clear, balanced, fear-free guidance — never pushing expensive rituals",
+          bioCta: "Book Personal Consultation →",
+          consultTag: "2-Stage Classical Verification + Personal Review by Astrologer Anjushree Birla",
+          selectServiceLbl: "1. Choose a Service",
+          whoKundaliLbl: "2. Select Birth Chart for Consultation",
+          guestBirthTitle: "Enter Birth Details",
+          consultEmailLbl: "Email Address (for report & receipt)",
+          consultWaLbl: "10-Digit WhatsApp Number",
+          consultLangLbl: "Preferred Language",
+          topicLbl: "Select Topic",
+          questionsLbl: "3. Enter Your Question",
+          summaryHeading: "Order Summary",
+          sumService: "Selected Service",
+          sumMrp: "MRP",
+          sumPayable: "Total Payable",
+          couponLbl: "Have a Coupon Code? (Optional)",
+          applyBtn: "Apply",
+          loyaltyCardTitle: "Tara & Nakshatra Membership Benefits",
+          trustTitle: "Why Trust Kundli Sahi Hai",
+          trust1: "2-Stage Classical Verification + Personal Final Review by Astrologer Anjushree Birla",
+          trust2: "100% Secure Razorpay Checkout (UPI / Cards / Netbanking) — Instant Order ID after payment",
+          trust3: "Answers delivered securely on both WhatsApp and Email",
+
           brandTag: "Vedic Jyotish • Precision Ephemeris • Clear Guidance",
           heroBadge: "Classical Vedic Panchang & Sidereal Lahiri",
           heroTitle: "Instant Free Vedic Kundali for You & Your Family",
@@ -1031,7 +1222,7 @@
           saveCheck: "Save to \"My Kundalis\"",
           submitBtn: "Generate Free Kundali",
           loadingTitle: "Calculating your Vedic Kundali...",
-          loadingSub: "First request may take a few seconds while the server wakes up",
+          loadingSub: "Preparing your Vedic chart calculation, please wait a moment…",
           sumLagna: "Ascendant (Lagna)",
           sumMoon: "Moon Sign (Rashi)",
           sumNak: "Birth Nakshatra",
@@ -1797,7 +1988,7 @@
           if (!fEmail) return;
           const cfg = getSupabaseCfg();
           if (!cfg.enabled) {
-            showToast("अभी वेबसाइट प्रीव्यू मोड में है — असली रीसेट ईमेल भेजने के लिए config.js में Supabase Public (anon) Key जोड़ें।", "error");
+            showToast("पासवर्ड रीसेट सेवा अभी सक्रिय नहीं है — सहायता के लिए kundlisahihai@gmail.com पर संपर्क करें।", "error");
             return;
           }
           try {
@@ -1831,7 +2022,7 @@
           a.click();
           a.remove();
           URL.revokeObjectURL(url);
-          showToast("आपका डेटा JSON फ़ाइल में डाउनलोड हो गया।", "success");
+          showToast("आपका डेटा सफलतापूर्वक डाउनलोड हो गया।", "success");
         });
         document.getElementById("delete-all-data-btn").addEventListener("click", function () {
           document.getElementById("delete-all-modal").classList.remove("hidden");
@@ -1855,27 +2046,110 @@
           showToast("इस डिवाइस से आपका सारा डेटा हटा दिया गया है।", "info");
         });
 
-        // Legal & Compliance Modals
+        // Comprehensive Legal & Compliance Documents (DPDP Act 2023, IT Rules 2021, Consumer Protection E-Commerce Rules 2020 & Razorpay Compliance)
         const LEGAL_CONTENT = {
           privacy: {
-            title: "Privacy Policy (गोपनीयता नीति — DPDP Act, 2023)",
-            body: "<p><b>गोपनीयता का सम्मान:</b> Kundli Sahi Hai आपके जन्म विवरण (तिथि, समय, स्थान), पारिवारिक कुंडली और व्यक्तिगत प्रश्नों को पूर्णतः गोपनीय रखता है।</p><p><b>उपयोग का उद्देश्य:</b> आपका डेटा केवल आपकी कुंडली गणना, आपके अनुरोधित ज्योतिष परामर्श और अपॉइंटमेंट पुष्टि के लिए उपयोग होता है। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते।</p><p><b>बच्चों का डेटा:</b> 18 वर्ष से कम उम्र के बच्चों का जन्म विवरण केवल माता-पिता या अभिभावक की सहमति से ही दर्ज किया जाना चाहिए।</p><p><b>आपके अधिकार:</b> आप कभी भी अकाउंट सेक्शन से अपना डेटा डाउनलोड (Export) या हटाने (Delete) का अनुरोध कर सकते हैं, या सहमति वापस ले सकते हैं।</p>"
+            title: "Privacy Policy — Kundli Sahi Hai (गोपनीयता नीति)",
+            body: `
+              <p class="text-xs text-stone-500"><b>Effective Date:</b> 31 December 2026 &nbsp;|&nbsp; <b>Entity:</b> Kundli Sahi Hai (Operated by Anjushree Birla, Thaltej, Ahmedabad, Gujarat, India)</p>
+              <p>This Privacy Policy explains how <b>Kundli Sahi Hai</b> ("we", "us", "our") collects, uses, stores, and protects your personal data when you visit <b>https://kundlisahihai.com</b> or purchase our Vedic Jyotish consultation services, in accordance with India's <b>Digital Personal Data Protection Act, 2023 (DPDP Act)</b> and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">1. Personal Data We Collect</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><b>Identity &amp; Contact Information:</b> Full name, email address, and 10-digit Indian mobile / WhatsApp number.</li>
+                <li><b>Birth &amp; Consultation Details:</b> Date of birth, exact time of birth, place of birth, preferred language, saved family birth profiles, and the specific questions you submit.</li>
+                <li><b>Transaction Metadata:</b> Order/Ticket ID, selected service package, coupon/membership discount applied, and Razorpay Payment/Order reference IDs. <b>We never collect, view, or store your credit/debit card numbers, CVV, UPI PIN, or net-banking passwords</b> — all payments are processed securely on Razorpay's PCI-DSS compliant servers.</li>
+              </ul>
+              <h4 class="font-bold text-maroon-dark pt-2">2. Purpose of Collection &amp; Lawful Use</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Generating accurate Vedic planetary charts (Kundali), Dasha timelines, and personalized consultation responses.</li>
+                <li>Delivering your consultation answers, appointment confirmations, and receipts via WhatsApp and Email.</li>
+                <li>Applying eligible offers (First Order Free, Coupons) and computing annual <b>Tara / Nakshatra Membership</b> loyalty discounts.</li>
+                <li>Responding to support, refund, or grievance requests and complying with applicable Indian laws.</li>
+              </ul>
+              <h4 class="font-bold text-maroon-dark pt-2">3. Confidentiality &amp; No Sale of Data</h4>
+              <p>Your birth details and personal questions are treated as strictly confidential. <b>We never sell, rent, or trade your personal data to third-party marketers or brokers.</b> Data is shared only with essential service providers strictly required to fulfill your order (secure cloud hosting, Razorpay payment processing, and WhatsApp/Email delivery partners) under confidentiality obligations.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">4. Children's Data</h4>
+              <p>In compliance with Section 9 of the DPDP Act, 2023, birth details of individuals under 18 years of age may only be submitted by a parent or lawful guardian with verifiable consent.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">5. Data Retention &amp; Security</h4>
+              <p>We use HTTPS encryption, role-based access controls, and restricted astrologer review access. Consultation records are retained only as long as necessary to provide ongoing access in your account, track annual loyalty eligibility, or satisfy Indian tax/accounting requirements.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">6. Your Rights as a Data Principal</h4>
+              <p>You have the right to: (a) access and download a copy of your stored data from the <b>Account</b> section, (b) request correction of inaccurate details, (c) withdraw optional marketing/WhatsApp consent at any time, (d) request permanent erasure of your account and personal records, and (e) raise a grievance with our Grievance Officer at <b>kundlisahihai@gmail.com</b>.</p>
+            `
           },
           terms: {
-            title: "Terms & Conditions (नियम एवं शर्तें)",
-            body: "<p>इस वेबसाइट का उपयोग करके आप सहमत होते हैं कि आप सटीक जन्म विवरण प्रदान करेंगे और सेवाओं का उपयोग केवल वैध व्यक्तिगत मार्गदर्शन के लिए करेंगे।</p><p>अकाउंट की सुरक्षा के लिए अपना पासवर्ड गोपनीय रखें। प्रत्यक्ष भेंट अपॉइंटमेंट उपलब्धता और WhatsApp पुष्टि के अधीन हैं।</p>"
+            title: "Terms & Conditions — Kundli Sahi Hai (नियम एवं शर्तें)",
+            body: `
+              <p class="text-xs text-stone-500"><b>Effective Date:</b> 31 December 2026 &nbsp;|&nbsp; <b>Website:</b> https://kundlisahihai.com</p>
+              <p>By accessing or using <b>Kundli Sahi Hai</b>, you agree to be bound by these Terms &amp; Conditions. If you do not agree, please do not use this website or its services.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">1. Scope of Services</h4>
+              <p>Kundli Sahi Hai provides automated free Vedic birth-chart previews and paid personalized Vedic Jyotish consultations (1-Question, 5-Question, 10-Question online consultations, Face-to-Face 30-minute appointments in Thaltej, Ahmedabad, and future detailed life reports) personally reviewed and finalized by Vedic Jyotish Consultant <b>Anjushree Birla</b>.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">2. Accuracy of User-Provided Details</h4>
+              <p>Vedic astrology calculations depend heavily on exact birth date, time, and place. You are solely responsible for providing accurate birth details and a valid 10-digit WhatsApp number and email address. We are not responsible for variations in analysis caused by incorrect birth inputs.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">3. Pricing, Offers, Coupons &amp; Membership</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>All prices are listed in Indian Rupees (INR / ₹) and are subject to change without prior notice (changes do not affect already paid orders).</li>
+                <li><b>First Order Free (₹0):</b> Limited promotional offer strictly restricted to one 1-Question online consultation per unique individual (verified by email and mobile number). Abuse via fake or duplicate accounts is prohibited.</li>
+                <li><b>Tara (+10%) &amp; Nakshatra (+20%) Membership:</b> Calculated automatically on rolling 12-month paid consultation spend (₹500+ for Tara, ₹2,000+ for Nakshatra) and applied on the net post-offer price of eligible online services.</li>
+              </ul>
+              <h4 class="font-bold text-maroon-dark pt-2">4. Delivery Timeline &amp; Appointments</h4>
+              <p>Online consultation responses undergo a 2-Stage Classical Verification followed by personal final review by Astrologer Anjushree Birla, and are typically delivered within <b>24 to 72 working hours</b> via WhatsApp and Email. Face-to-Face appointments are subject to mutual slot confirmation on WhatsApp.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">5. Intellectual Property &amp; Acceptable Use</h4>
+              <p>All website design, chart layouts, consultation drafts, and reports are the intellectual property of Kundli Sahi Hai and are licensed strictly for your personal, non-commercial use. Automated scraping, abusive language, or fraudulent transactions will result in account termination.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">6. Limitation of Liability &amp; Governing Law</h4>
+              <p>To the maximum extent permitted by law, our aggregate liability for any paid order shall not exceed the actual consultation fee paid for that specific order. These Terms are governed by the laws of <b>India</b>, and any disputes shall be subject to the exclusive jurisdiction of the competent courts in <b>Ahmedabad, Gujarat</b>.</p>
+            `
           },
           refund: {
-            title: "Refund & Cancellation Policy (रिफंड व रद्दीकरण)",
-            body: "<p><b>ऑनलाइन परामर्श:</b> ज्योतिषीय विश्लेषण शुरू होने से पहले रद्दीकरण अनुरोध करने पर पूर्ण रिफंड किया जाएगा। व्यक्तिगत रिपोर्ट तैयार या डिलीवर हो जाने के बाद रिफंड लागू नहीं होगा।</p><p><b>प्रत्यक्ष भेंट (Face-to-Face):</b> इसमें कोई अग्रिम ऑनलाइन भुगतान नहीं लिया जाता; अपॉइंटमेंट बदलने या रद्द करने के लिए WhatsApp पर पहले सूचित करें।</p>"
+            title: "Refund & Cancellation Policy (रिफंड एवं रद्दीकरण नीति)",
+            body: `
+              <p class="text-xs text-stone-500"><b>Effective Date:</b> 31 December 2026 &nbsp;|&nbsp; <b>Applies to:</b> All Online &amp; Face-to-Face Bookings on kundlisahihai.com</p>
+              <h4 class="font-bold text-maroon-dark pt-2">1. Online Consultations (1 / 5 / 10 Questions &amp; Digital Reports)</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><b>Cancellation Before Review Begins:</b> You may request a full 100% cancellation and refund within <b>2 hours of payment</b>, provided our astrologer has not yet commenced manual chart review or prepared your personalized response.</li>
+                <li><b>After Preparation / Delivery:</b> Because every consultation involves dedicated human astrologer time and customized digital interpretation, <b>no refund is applicable once the consultation response or PDF report has been prepared or delivered</b> to your WhatsApp/Email.</li>
+              </ul>
+              <h4 class="font-bold text-maroon-dark pt-2">2. Duplicate Payment or Technical Failure</h4>
+              <p>If your account is debited twice for the same order, or if payment is deducted without generating a confirmed Order ID due to a network/gateway error, we will verify the transaction with Razorpay and initiate a <b>100% refund of the excess/failed amount</b>.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">3. Face-to-Face Appointments (30 Minutes — Ahmedabad)</h4>
+              <p>No advance online payment is collected for Face-to-Face appointments; fees are payable at the time of the visit. If you need to reschedule or cancel your confirmed slot, please inform us on WhatsApp or email at least <b>4 hours prior</b> to the appointment.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">4. Refund Processing Timeline</h4>
+              <p>To request an eligible cancellation or refund, email <b>kundlisahihai@gmail.com</b> with your <b>Order/Ticket ID</b>, registered mobile number, and Razorpay Payment ID. Approved refunds are processed within <b>2–3 working days</b> and credited back to your <b>original payment method (UPI / Card / Netbanking) within 5–7 business days</b>, depending on your bank.</p>
+            `
           },
           disclaimer: {
-            title: "Astrology Disclaimer (ज्योतिषीय अस्वीकरण)",
-            body: "<p>वैदिक ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है। इस वेबसाइट पर दिए गए चार्ट, दशाएँ और परामर्श केवल सामान्य मार्गदर्शन के लिए हैं और किसी भी परिणाम की गारंटी नहीं देते।</p><p><b>स्वास्थ्य, वित्त, विवाह व करियर:</b> यह सेवा किसी चिकित्सक, वित्तीय सलाहकार या कानूनी विशेषज्ञ का विकल्प नहीं है। हम किसी भी प्रकार की भय-आधारित बिक्री या किसी संकट से बचने के लिए अनिवार्य महँगे अनुष्ठान का दावा नहीं करते।</p>"
+            title: "Astrology & Ethical Consultation Disclaimer (ज्योतिषीय अस्वीकरण)",
+            body: `
+              <p class="text-xs text-stone-500"><b>Effective Date:</b> 31 December 2026 &nbsp;|&nbsp; <b>Kundli Sahi Hai Ethical Standard</b></p>
+              <p>Vedic Jyotish (Parashari astrology) is a traditional, interpretive discipline based on classical texts and astronomical calculations. All birth charts, Dasha timelines, planetary tables, and written or in-person consultations on <b>Kundli Sahi Hai</b> are provided strictly for <b>personal reflection, cultural insight, and general guidance</b>.</p>
+              <h4 class="font-bold text-maroon-dark pt-2">Our 5 Mandatory Ethical Commitments</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><b>1. No Guaranteed Outcomes:</b> Astrology highlights planetary tendencies and favorable/challenging periods—it never guarantees specific future events, exam results, promotions, marriage outcomes, or business profits.</li>
+                <li><b>2. Not Medical Advice:</b> Our consultations are never a substitute for qualified medical doctors, clinical diagnosis, mental health therapy, or prescribed treatment. Always consult a licensed healthcare professional for medical concerns.</li>
+                <li><b>3. Not Financial or Legal Advice:</b> We do not provide SEBI-registered investment advice, stock tips, tax consulting, or legal representation. Make financial, property, and legal decisions in consultation with certified professionals.</li>
+                <li><b>4. Strictly Fear-Free Guidance:</b> We never use fear-based language, curses, or alarming predictions about death, severe misfortune, or incurable doshas.</li>
+                <li><b>5. No Pressure for Expensive Rituals:</b> We never claim that paying for expensive pujas, gemstones, or rituals will prevent disaster or guarantee success.</li>
+              </ul>
+              <p class="pt-1">Any decisions you take based on our consultations remain solely your personal responsibility and free will.</p>
+            `
           },
           grievance: {
-            title: "Grievance & Data Protection Contact",
-            body: "<p>डेटा गोपनीयता, सहमति वापस लेने, डेटा हटाने या किसी भी शिकायत के लिए कृपया हमसे संपर्क करें:</p><p><b>ईमेल:</b> kundlisahihai@gmail.com<br/><b>स्थान:</b> Ahmedabad, Gujarat, India</p><p>हम सामान्यतः 7 कार्यदिवसों के भीतर उत्तर देने का प्रयास करते हैं।</p>"
+            title: "Contact Us & Grievance Redressal (संपर्क एवं शिकायत निवारण)",
+            body: `
+              <p class="text-xs text-stone-500">In compliance with the Information Technology (Intermediary Guidelines) Rules, 2021, Consumer Protection (E-Commerce) Rules, 2020, and DPDP Act, 2023.</p>
+              <div class="rounded-xl bg-ivory border border-[#E8DDD0] p-4 space-y-1.5">
+                <div><b>Brand / Platform:</b> Kundli Sahi Hai (https://kundlisahihai.com)</div>
+                <div><b>Proprietor &amp; Grievance Officer:</b> Anjushree Birla</div>
+                <div><b>Official Email:</b> <a href="mailto:kundlisahihai@gmail.com" class="text-maroon underline font-semibold">kundlisahihai@gmail.com</a></div>
+                <div><b>Location:</b> Thaltej, Ahmedabad, Gujarat, India</div>
+                <div><b>Support Hours:</b> Monday to Saturday, 10:00 AM – 06:30 PM IST (excluding public holidays)</div>
+              </div>
+              <h4 class="font-bold text-maroon-dark pt-2">Grievance &amp; Data Request Resolution Timeline</h4>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><b>Acknowledgement:</b> Within <b>48 hours</b> of receiving your email.</li>
+                <li><b>Resolution:</b> We strive to resolve all payment, refund, service quality, or data-privacy (DPDP) requests within <b>7 working days</b> (and in all cases within statutory timelines).</li>
+                <li>Please mention your <b>Order/Ticket ID</b> and registered email/WhatsApp number in the subject line for fastest assistance.</li>
+              </ul>
+            `
           }
         };
         document.querySelectorAll(".legal-btn").forEach(function (btn) {
@@ -1922,8 +2196,14 @@
         }).join("");
       }
 
-      function switchView(viewName) {
+      const VIEW_HASH_MAP = { preview: "kundali", profiles: "profiles", consult: "consult", account: "account" };
+      const HASH_VIEW_MAP = { kundali: "preview", preview: "preview", profiles: "profiles", consult: "consult", account: "account" };
+
+      function switchView(viewName, skipHash) {
         state.currentView = viewName;
+        if (!skipHash && VIEW_HASH_MAP[viewName]) {
+          try { history.replaceState(null, "", "#" + VIEW_HASH_MAP[viewName]); } catch (e) {}
+        }
         document.querySelectorAll(".view-section").forEach(function (el) { el.classList.add("hidden"); });
         const active = document.getElementById("view-" + viewName);
         if (active) active.classList.remove("hidden");
@@ -1967,35 +2247,96 @@
           if (dict[key]) el.textContent = dict[key];
         });
         document.getElementById("lang-toggle-btn").textContent = state.lang === "hi" ? "EN" : "हिंदी";
+        if (typeof window.__kshRefreshCommerceLang === "function") window.__kshRefreshCommerceLang();
         if (!document.getElementById("preview-results").classList.contains("hidden")) renderPreview(state.currentPreview, state.currentPreviewLive);
       }
+
+      // Automatic retry helper for transient / server wake-up responses (no manual refresh needed)
+      async function fetchWithAutoRetry(url, options, cfg) {
+        const maxAttempts = (cfg && cfg.maxAttempts) || 4;
+        const timeoutMs = (cfg && cfg.timeoutMs) || 35000;
+        const baseDelayMs = (cfg && cfg.baseDelayMs) || 3500;
+        const onRetry = cfg && cfg.onRetry;
+        let lastErr = null;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+          try {
+            const opts = Object.assign({}, options || {}, { signal: controller.signal });
+            const res = await fetch(url, opts);
+            clearTimeout(timer);
+            if (res.ok) return res;
+            if ((res.status === 502 || res.status === 503 || res.status === 504 || res.status === 429 || res.status >= 500) && attempt < maxAttempts) {
+              lastErr = new Error("API status " + res.status);
+              if (typeof onRetry === "function") onRetry(attempt, maxAttempts);
+              await new Promise(function (r) { setTimeout(r, baseDelayMs * attempt); });
+              continue;
+            }
+            return res;
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err;
+            if (attempt < maxAttempts) {
+              if (typeof onRetry === "function") onRetry(attempt, maxAttempts);
+              await new Promise(function (r) { setTimeout(r, baseDelayMs * attempt); });
+              continue;
+            }
+          }
+        }
+        throw lastErr || new Error("Network error");
+      }
+      window.__kshFetchAutoRetry = fetchWithAutoRetry;
+
+      // Silent background pre-warm as soon as site opens (so backend is awake before user clicks Kundli Dekhe)
+      (function prewarmBackendSilently() {
+        try {
+          const apiBase = ((window.KSH_CONFIG && window.KSH_CONFIG.API_BASE_URL) || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
+          fetchWithAutoRetry(apiBase + "/health", { method: "GET", cache: "no-store" }, { maxAttempts: 3, timeoutMs: 30000, baseDelayMs: 4000 }).catch(function () {});
+        } catch (e) {}
+      })();
 
       async function fetchKundaliPreview(payload) {
         const loader = document.getElementById("preview-loader");
         const results = document.getElementById("preview-results");
+        const loaderSub = loader ? loader.querySelector("[data-i18n='loadingSub']") : null;
+        const origSubText = loaderSub ? loaderSub.textContent : "";
         loader.classList.remove("hidden");
         results.classList.add("opacity-40");
 
         const apiUrl = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "") + "/api/preview";
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(function () { controller.abort(); }, 60000);
-          const res = await fetch(apiUrl, {
+          const res = await fetchWithAutoRetry(apiUrl, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            signal: controller.signal
+            body: JSON.stringify(payload)
+          }, {
+            maxAttempts: 4,
+            timeoutMs: 35000,
+            baseDelayMs: 3500,
+            onRetry: function () {
+              if (loaderSub) {
+                loaderSub.textContent = state.lang === "en"
+                  ? "Connecting automatically, please wait a moment…"
+                  : "सिस्टम स्वतः जुड़ रहा है, कृपया कुछ क्षण प्रतीक्षा करें…";
+              }
+            }
           });
-          clearTimeout(timer);
           if (!res.ok) throw new Error("API status " + res.status);
           const data = await res.json();
+          if (loaderSub && origSubText) loaderSub.textContent = origSubText;
           loader.classList.add("hidden");
           results.classList.remove("opacity-40");
           return { data: data, isLive: true };
         } catch (err) {
+          if (loaderSub && origSubText) loaderSub.textContent = origSubText;
           loader.classList.add("hidden");
           results.classList.remove("opacity-40");
-          showToast("सर्वर से संपर्क नहीं हो पाया। कृपया 15–20 सेकंड बाद दोबारा 'कुंडली देखें (फ्री)' दबाएँ।", "error");
+          showToast(
+            state.lang === "en"
+              ? "Unable to connect right now. Please check your internet connection."
+              : "अभी संपर्क नहीं हो पाया। कृपया अपना इंटरनेट कनेक्शन जाँचें।",
+            "error"
+          );
           return null;
         }
       }
@@ -2007,7 +2348,7 @@
         const statusPill = document.getElementById("supabase-status-pill");
 
         if (window.KSH_CONFIG.SUPABASE_ANON_KEY) {
-          statusPill.textContent = "Supabase कनेक्टेड";
+          statusPill.textContent = state.lang === "hi" ? "सुरक्षित खाता" : "Secure Account";
           statusPill.className = "text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
         }
         if (state.user && state.user.email) {
@@ -2333,128 +2674,467 @@
           document.getElementById("question-char-count").textContent = e.target.value.length + " / 600";
         });
 
-        // Consultation Mode Toggle (Online vs Face-to-Face OPD)
-        document.getElementById("mode-online-btn").addEventListener("click", function () {
-          state.consultMode = "online";
-          this.className = "p-3 rounded-xl border-2 border-maroon bg-maroon-soft text-left transition-all";
-          document.getElementById("mode-opd-btn").className = "p-3 rounded-xl border border-[#E8DDD0] bg-ivory/50 hover:bg-ivory text-left transition-all";
-          document.getElementById("opd-fields").classList.add("hidden");
-          document.getElementById("consult-submit-label").textContent = "परामर्श सबमिट करें और भुगतान के लिए आगे बढ़ें";
-          document.getElementById("consult-question").required = true;
-          document.getElementById("consult-question-label").textContent = "अपना प्रश्न विस्तार से लिखें";
-        });
-        document.getElementById("mode-opd-btn").addEventListener("click", function () {
-          state.consultMode = "opd";
-          this.className = "p-3 rounded-xl border-2 border-maroon bg-maroon-soft text-left transition-all";
-          document.getElementById("mode-online-btn").className = "p-3 rounded-xl border border-[#E8DDD0] bg-ivory/50 hover:bg-ivory text-left transition-all";
-          document.getElementById("opd-fields").classList.remove("hidden");
-          document.getElementById("consult-submit-label").textContent = "प्रत्यक्ष भेंट अपॉइंटमेंट बुक करें";
-          document.getElementById("consult-question").required = false;
-          document.getElementById("consult-question-label").textContent = "अपना प्रश्न लिखें (वैकल्पिक — आप भेंट के समय भी पूछ सकते हैं)";
+        
+        // ════════════════════════════════════════════════════════════════
+        // PHASE 4: DYNAMIC CATALOG, 1/5/10 QUESTIONS, COUPON, LOYALTY & EMBEDDED RAZORPAY
+        // ════════════════════════════════════════════════════════════════
+        const FALLBACK_PRODUCTS = [
+          { code: "online_q1", name_hi: "1 प्रश्न परामर्श", name_en: "1 Question Consultation", mrp_inr: 500, discount_pct: 50, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: false, form_type: "questions" },
+          { code: "online_q5", name_hi: "5 प्रश्न विस्तृत परामर्श", name_en: "5 Questions Consultation", mrp_inr: 1500, discount_pct: 50, max_questions: 5, is_active: true, is_popular: true, pay_at_visit: false, form_type: "questions" },
+          { code: "online_q10", name_hi: "10 प्रश्न संपूर्ण परामर्श", name_en: "10 Questions Consultation", mrp_inr: 2500, discount_pct: 50, max_questions: 10, is_active: true, is_popular: false, pay_at_visit: false, form_type: "questions" },
+          { code: "face_to_face", name_hi: "प्रत्यक्ष भेंट (30 मिनट)", name_en: "Face-to-Face (30 Min)", mrp_inr: 1000, discount_pct: 0, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: true, form_type: "face_to_face" }
+        ];
+        const commerce = {
+          products: FALLBACK_PRODUCTS.slice(),
+          settings: {
+            first_order_free_enabled: true, first_order_free_limit: 30, first_order_free_used: 0,
+            loyalty_enabled: true, silver_name_hi: "तारा सदस्य", silver_name_en: "Tara Member",
+            silver_min_inr: 500, silver_extra_pct: 10,
+            gold_name_hi: "नक्षत्र सदस्य", gold_name_en: "Nakshatra Member",
+            gold_min_inr: 2000, gold_extra_pct: 20
+          },
+          selectedCode: "online_q1",
+          couponCode: "",
+          quote: null,
+          razorpayKeyId: ""
+        };
+        const FAKE_MOBILES = { "6666666666":1,"7777777777":1,"8888888888":1,"9999999999":1,"9876543210":1,"9123456789":1,"9000000000":1,"8000000000":1,"7000000000":1,"6000000000":1 };
+
+        function validateIndianMobile(raw) {
+          let d = String(raw || "").replace(/\D+/g, "");
+          if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+          else if (d.length === 11 && d.indexOf("0") === 0) d = d.slice(1);
+          if (d.length !== 10 || "6789".indexOf(d[0]) === -1) return { ok: false, msg: state.lang === "hi" ? "कृपया मान्य 10-अंकीय भारतीय मोबाइल नंबर दर्ज करें (6, 7, 8 या 9 से शुरू)।" : "Please enter a valid 10-digit Indian mobile number starting with 6–9." };
+          if (FAKE_MOBILES[d] || (new Set(d.split(""))).size <= 2) return { ok: false, msg: state.lang === "hi" ? "कृपया अपना वास्तविक WhatsApp मोबाइल नंबर दर्ज करें।" : "Please enter your genuine WhatsApp mobile number." };
+          return { ok: true, digits: d };
+        }
+
+        function getSelectedProduct() {
+          return commerce.products.find(function (p) { return p.code === commerce.selectedCode; }) || commerce.products[0];
+        }
+
+        function renderServiceCards() {
+          const grid = document.getElementById("service-cards-grid");
+          if (!grid) return;
+          const isEn = state.lang === "en";
+          grid.innerHTML = commerce.products.map(function (p) {
+            const sel = p.code === commerce.selectedCode;
+            const mrp = Number(p.mrp_inr || 0);
+            const disc = Number(p.discount_pct || 0);
+            const offer = Math.round(mrp * (100 - disc) / 100);
+            const title = isEn ? (p.name_en || p.name_hi) : p.name_hi;
+            const badge = p.is_popular ? ('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon text-white">' + (isEn ? "Popular" : "लोकप्रिय") + '</span>') : "";
+            const discTag = disc > 0 ? ('<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">' + disc + '% ' + (isEn ? "OFF" : "छूट") + '</span>') : "";
+            const sub = p.pay_at_visit
+              ? (isEn ? "30 Min • Pay at visit (Thaltej, Ahmedabad)" : "30 मिनट • भेंट के समय भुगतान")
+              : (isEn ? (p.max_questions + " Question" + (p.max_questions > 1 ? "s" : "") + " • WhatsApp & Email") : (p.max_questions + " प्रश्न • WhatsApp व ईमेल पर उत्तर"));
+            return (
+              '<button type="button" data-prod-code="' + p.code + '" class="service-card-btn p-4 rounded-xl text-left transition-all border-2 ' +
+                (sel ? 'border-maroon bg-maroon-soft shadow-sm' : 'border-[#E8DDD0] bg-ivory/40 hover:bg-ivory') + '">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="font-bold text-maroon-dark text-sm sm:text-base">' + title + '</div>' + badge +
+                '</div>' +
+                '<div class="text-xs text-stone-600 mt-1">' + sub + '</div>' +
+                '<div class="flex items-center gap-2 mt-2.5">' +
+                  (disc > 0 ? ('<span class="text-xs text-stone-400 line-through">₹' + mrp.toLocaleString("en-IN") + '</span>') : '') +
+                  '<span class="text-base font-bold text-maroon-dark">₹' + offer.toLocaleString("en-IN") + '</span>' +
+                  discTag +
+                '</div>' +
+              '</button>'
+            );
+          }).join("");
+        }
+
+        function renderQuestionInputs() {
+          const wrap = document.getElementById("dynamic-questions-wrap");
+          const hint = document.getElementById("questions-count-hint");
+          const lbl = document.getElementById("consult-question-label");
+          const opdBox = document.getElementById("opd-fields");
+          const p = getSelectedProduct();
+          if (!wrap || !p) return;
+          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+          const isEn = state.lang === "en";
+          if (opdBox) opdBox.classList.toggle("hidden", !isF2f);
+
+          const existing = Array.from(wrap.querySelectorAll(".dyn-q-input")).map(function (el) { return el.value; });
+          const count = isF2f ? 1 : Math.min(10, Math.max(1, Number(p.max_questions || 1)));
+          if (hint) hint.textContent = isF2f ? (isEn ? "Optional" : "वैकल्पिक") : (count + (isEn ? (count > 1 ? " Questions" : " Question") : " प्रश्न"));
+          if (lbl) lbl.textContent = isF2f
+            ? (isEn ? "3. Your Question (Optional — can also ask during visit)" : "3. अपना प्रश्न लिखें (वैकल्पिक — भेंट के समय भी पूछ सकते हैं)")
+            : (isEn ? ("3. Enter Your Question" + (count > 1 ? "s" : "")) : (count > 1 ? ("3. अपने " + count + " प्रश्न क्रम से लिखें") : "3. अपना प्रश्न विस्तार से लिखें"));
+
+          let htmlQs = "";
+          for (let i = 0; i < count; i++) {
+            const val = existing[i] || "";
+            const reqAttr = (!isF2f && i === 0) ? "required" : "";
+            const ph = isF2f
+              ? (isEn ? "Optional brief topic for our 30-min discussion..." : "भेंट के लिए संक्षिप्त विषय (वैकल्पिक)...")
+              : (isEn ? ("Question " + (i + 1) + (i === 0 ? " (Required)" : " (Optional)")) : ("प्रश्न " + (i + 1) + (i === 0 ? " (आवश्यक)" : " (वैकल्पिक)")));
+            if (count === 1) {
+              htmlQs += '<textarea rows="4" maxlength="600" ' + reqAttr + ' placeholder="' + ph + '" class="dyn-q-input w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40">' + val + '</textarea>';
+            } else {
+              htmlQs += '<div class="flex items-start gap-2"><span class="mt-2.5 w-6 h-6 rounded-full bg-cream text-maroon-dark text-xs font-bold flex items-center justify-center shrink-0">' + (i + 1) + '</span>' +
+                '<textarea rows="2" maxlength="400" ' + reqAttr + ' placeholder="' + ph + '" class="dyn-q-input flex-1 px-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm bg-ivory/40">' + val + '</textarea></div>';
+            }
+          }
+          wrap.innerHTML = htmlQs;
+        }
+
+        function updateGuestBirthVisibility() {
+          const sel = document.getElementById("consult-profile-select");
+          const gb = document.getElementById("guest-birth-box");
+          if (!sel || !gb) return;
+          const noProfile = !state.profiles || state.profiles.length === 0 || !sel.value;
+          gb.classList.toggle("hidden", !noProfile);
+          ["gb-name", "gb-dob", "gb-tob", "gb-place"].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) el.required = noProfile;
+          });
+        }
+
+        function updateSummaryUI(q) {
+          const p = getSelectedProduct();
+          if (!p) return;
+          const isEn = state.lang === "en";
+          const mrp = q ? q.mrp_inr : Number(p.mrp_inr || 0);
+          const baseDisc = q ? q.base_discount_pct : Number(p.discount_pct || 0);
+          const afterOffer = q ? q.after_offer_inr : Math.round(mrp * (100 - baseDisc) / 100);
+          const loyPct = q ? Number(q.loyalty_extra_pct || 0) : 0;
+          const loySav = q ? Number(q.loyalty_savings_inr || 0) : 0;
+          const isFof = q ? !!q.is_first_order_free : false;
+          const finalInr = q ? Number(q.final_inr) : afterOffer;
+          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+
+          document.getElementById("sum-service-name").textContent = isEn ? (p.name_en || p.name_hi) : p.name_hi;
+          document.getElementById("sum-mrp").textContent = "₹" + mrp.toLocaleString("en-IN");
+          const offerSav = Math.max(0, mrp - afterOffer);
+          document.getElementById("sum-offer-row").classList.toggle("hidden", offerSav <= 0 || isFof);
+          document.getElementById("sum-offer-label").textContent = (q && q.coupon_code) ? ("कूपन " + q.coupon_code + " (" + baseDisc + "%)") : ((isEn ? "Launch Offer (" : "विशेष छूट (") + baseDisc + "%)");
+          document.getElementById("sum-offer-amt").textContent = "-₹" + offerSav.toLocaleString("en-IN");
+
+          const loyRow = document.getElementById("sum-loyalty-row");
+          loyRow.classList.toggle("hidden", loySav <= 0 || isFof);
+          if (loySav > 0) {
+            document.getElementById("sum-loyalty-label").textContent = (isEn ? q.membership_name_en : q.membership_name_hi) + " (+" + loyPct + "%)";
+            document.getElementById("sum-loyalty-amt").textContent = "-₹" + loySav.toLocaleString("en-IN");
+          }
+          document.getElementById("sum-fof-row").classList.toggle("hidden", !isFof);
+          document.getElementById("sum-final").textContent = isFof ? "₹0" : ("₹" + finalInr.toLocaleString("en-IN"));
+
+          const submitLbl = document.getElementById("consult-submit-label");
+          if (isF2f) {
+            submitLbl.textContent = isEn ? "Book Face-to-Face Appointment (Pay at Visit)" : "प्रत्यक्ष भेंट अपॉइंटमेंट बुक करें (भेंट पर भुगतान)";
+          } else if (finalInr === 0) {
+            submitLbl.textContent = isEn ? "Confirm Free First Consultation (₹0)" : "निःशुल्क पहला परामर्श कन्फर्म करें (₹0)";
+          } else {
+            submitLbl.textContent = isEn ? ("Pay ₹" + finalInr.toLocaleString("en-IN") + " Securely & Confirm") : ("₹" + finalInr.toLocaleString("en-IN") + " सुरक्षित भुगतान करें और बुक करें");
+          }
+
+          // Update Account Loyalty Progress Card too
+          if (q) updateAccountLoyaltyCard(q);
+        }
+
+        function updateAccountLoyaltyCard(q) {
+          const card = document.getElementById("account-loyalty-card");
+          if (!card || !q) return;
+          const isEn = state.lang === "en";
+          const spend = Number(q.annual_spend_inr || 0);
+          const s = commerce.settings;
+          const t1Min = Number(s.silver_min_inr || 500);
+          const t2Min = Number(s.gold_min_inr || 2000);
+          const pct = Math.min(100, Math.round(spend * 100 / Math.max(1, t2Min)));
+          document.getElementById("acc-tier-name").textContent = (isEn ? q.membership_name_en : q.membership_name_hi) + (q.loyalty_extra_pct ? (" (+" + q.loyalty_extra_pct + "% " + (isEn ? "Extra Off" : "अतिरिक्त छूट") + ")") : "");
+          document.getElementById("acc-tier-badge").textContent = (isEn ? "12-Month Spend: ₹" : "वार्षिक खर्च: ₹") + spend.toLocaleString("en-IN");
+          document.getElementById("acc-tier-bar").style.width = pct + "%";
+          const msgEl = document.getElementById("acc-tier-msg");
+          if (q.remaining_for_next_inr > 0 && q.next_tier_name_hi) {
+            msgEl.innerHTML = isEn
+              ? ("Spend ₹" + q.remaining_for_next_inr + " more to unlock <b>" + q.next_tier_name_en + "</b>!")
+              : ("<b>" + q.next_tier_name_hi + "</b> बनने के लिए केवल ₹" + q.remaining_for_next_inr + " और शेष हैं।");
+          } else if (q.membership_tier === "gold") {
+            msgEl.innerHTML = isEn
+              ? "You are at our highest <b>Nakshatra Member (+20% extra discount)</b> tier!"
+              : "बधाई हो! आप हमारे सर्वोच्च <b>नक्षत्र सदस्य (+20% अतिरिक्त छूट)</b> स्तर पर हैं।";
+          } else {
+            msgEl.innerHTML = isEn
+              ? ("Unlock <b>Tara Member (+10%)</b> at ₹" + t1Min + "/yr and <b>Nakshatra Member (+20%)</b> at ₹" + t2Min + "/yr.")
+              : ("₹" + t1Min + " वार्षिक पर <b>तारा सदस्य (+10%)</b> और ₹" + t2Min + " पर <b>नक्षत्र सदस्य (+20%)</b> प्राप्त करें।");
+          }
+        }
+
+        async function refreshServerQuote() {
+          const apiBase = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
+          const email = (document.getElementById("consult-email") && document.getElementById("consult-email").value.trim()) || (state.user && state.user.email) || "";
+          const wa = (document.getElementById("consult-whatsapp") && document.getElementById("consult-whatsapp").value.trim()) || "";
+          try {
+            const resp = await (window.__kshFetchAutoRetry || fetch)(apiBase + "/api/pricing/quote", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                product_code: commerce.selectedCode,
+                user_email: email,
+                whatsapp: wa,
+                coupon_code: commerce.couponCode
+              })
+            });
+            if (!resp.ok) throw new Error("quote");
+            const data = await resp.json();
+            if (data && data.quote) {
+              commerce.quote = data.quote;
+              updateSummaryUI(data.quote);
+              const fb = document.getElementById("coupon-feedback");
+              if (commerce.couponCode && fb) {
+                fb.classList.remove("hidden");
+                fb.textContent = data.quote.coupon_message || "";
+                fb.className = "text-xs font-semibold " + (data.quote.coupon_valid ? "text-emerald-700" : "text-red-700");
+              }
+            }
+          } catch (e) {
+            updateSummaryUI(null);
+          }
+        }
+
+        async function loadCatalog() {
+          const apiBase = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
+          try {
+            const resp = await (window.__kshFetchAutoRetry
+              ? window.__kshFetchAutoRetry(apiBase + "/api/catalog", { method: "GET" }, { maxAttempts: 4, timeoutMs: 30000, baseDelayMs: 3500 })
+              : fetch(apiBase + "/api/catalog"));
+            if (resp.ok) {
+              const data = await resp.json();
+              if (data.products && data.products.length) commerce.products = data.products;
+              if (data.settings) commerce.settings = Object.assign({}, commerce.settings, data.settings);
+              if (data.razorpay_key_id) commerce.razorpayKeyId = data.razorpay_key_id;
+            }
+          } catch (e) {}
+
+          // Show First Order Free banner if enabled & remaining slots
+          const s = commerce.settings;
+          const banner = document.getElementById("fof-banner");
+          if (banner && s.first_order_free_enabled && (Number(s.first_order_free_limit || 0) === 0 || Number(s.first_order_free_used || 0) < Number(s.first_order_free_limit || 0))) {
+            banner.classList.remove("hidden");
+            const rem = Math.max(0, Number(s.first_order_free_limit || 30) - Number(s.first_order_free_used || 0));
+            const sl = document.getElementById("fof-banner-slots");
+            if (sl && Number(s.first_order_free_limit || 0) > 0) sl.textContent = rem + " स्थान शेष";
+          }
+          renderServiceCards();
+          renderQuestionInputs();
+          updateGuestBirthVisibility();
+          if (state.user && state.user.email) {
+            const em = document.getElementById("consult-email");
+            if (em && !em.value) em.value = state.user.email;
+          }
+          refreshServerQuote();
+          if (window.lucide) window.lucide.createIcons();
+        }
+
+        function showVerifiedReceipt(ticketId, prodName, clientName, whatsapp, email, amountInr, payStatus) {
+          const statusHi = payStatus === "paid" ? ("भुगतान पूर्ण (₹" + amountInr + ")") : (payStatus === "free_first_order" ? "पहला ऑर्डर निःशुल्क (₹0)" : "भेंट पर भुगतान");
+          const rec = {
+            ticketId: ticketId,
+            mode: prodName,
+            profileName: clientName,
+            topic: state.selectedTopic,
+            language: document.getElementById("consult-lang").value,
+            whatsapp: whatsapp,
+            question: "दर्ज",
+            status: statusHi
+          };
+          state.consultations.unshift(rec);
+          safeSet(STORAGE_CONSULTS_KEY, state.consultations);
+          renderConsultations();
+
+          document.getElementById("checkout-summary-box").innerHTML =
+            "<div><b>ऑर्डर / टिकट ID:</b> <span class='font-mono text-maroon-dark font-bold'>" + ticketId + "</span></div>" +
+            "<div><b>सेवा:</b> " + prodName + "</div>" +
+            "<div><b>नाम:</b> " + clientName + "</div>" +
+            "<div><b>स्थिति:</b> <span class='text-emerald-700 font-bold'>" + statusHi + "</span></div>" +
+            "<div><b>WhatsApp / ईमेल:</b> " + whatsapp + " • " + email + "</div>";
+          document.getElementById("checkout-modal").classList.remove("hidden");
+          if (window.lucide) window.lucide.createIcons();
+        }
+
+        // Service card click
+        document.getElementById("service-cards-grid").addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-prod-code]");
+          if (!btn) return;
+          commerce.selectedCode = btn.getAttribute("data-prod-code");
+          renderServiceCards();
+          renderQuestionInputs();
+          refreshServerQuote();
         });
 
-        document.getElementById("consult-form").addEventListener("submit", function (e) {
+        // Coupon apply
+        document.getElementById("apply-coupon-btn").addEventListener("click", function () {
+          commerce.couponCode = (document.getElementById("coupon-input").value || "").trim().toUpperCase();
+          if (!commerce.couponCode) {
+            document.getElementById("coupon-feedback").classList.add("hidden");
+          }
+          refreshServerQuote();
+        });
+
+        // Re-check quote when email/whatsapp blurred
+        ["consult-email", "consult-whatsapp"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("blur", function () {
+            if (id === "consult-whatsapp" && el.value.trim()) {
+              const v = validateIndianMobile(el.value);
+              const errEl = document.getElementById("wa-error-msg");
+              if (!v.ok) { errEl.textContent = v.msg; errEl.classList.remove("hidden"); }
+              else { errEl.classList.add("hidden"); el.value = v.digits; }
+            }
+            refreshServerQuote();
+          });
+        });
+
+        // Form Submit -> Server Create Order -> Embedded Razorpay Popup (or Instant ₹0 / F2F Confirmation)
+        document.getElementById("consult-form").addEventListener("submit", async function (e) {
           e.preventDefault();
-          const formEl = this;
-          if (!state.user || !state.user.email) {
-            openSoftGate(
-              "परामर्श बुक करने के लिए लॉगिन करें",
-              "आपकी बुकिंग और WhatsApp फ़ॉलो-अप को सुरक्षित रखने के लिए कृपया लॉगिन या नया अकाउंट बनाएँ। लॉगिन के बाद आपका अनुरोध अपने आप आगे बढ़ जाएगा।",
-              function () {
-                if (typeof formEl.requestSubmit === "function") formEl.requestSubmit();
-                else formEl.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-              }
-            );
+          const btn = document.getElementById("consult-submit-btn");
+          const p = getSelectedProduct();
+          if (!p) return;
+
+          const waRaw = document.getElementById("consult-whatsapp").value.trim();
+          const vMob = validateIndianMobile(waRaw);
+          const errEl = document.getElementById("wa-error-msg");
+          if (!vMob.ok) {
+            errEl.textContent = vMob.msg;
+            errEl.classList.remove("hidden");
+            document.getElementById("consult-whatsapp").focus();
+            showToast(vMob.msg, "error");
             return;
           }
-          const profId = document.getElementById("consult-profile-select").value;
-          const prof = state.profiles.find(function (p) { return p.id === profId; });
-          const lang = document.getElementById("consult-lang").value;
-          const whatsapp = document.getElementById("consult-whatsapp").value.trim();
-          const question = document.getElementById("consult-question").value.trim();
-          const opdDate = document.getElementById("opd-date").value;
+          errEl.classList.add("hidden");
+
+          const email = document.getElementById("consult-email").value.trim().toLowerCase();
+          if (!email) { showToast("कृपया मान्य ईमेल दर्ज करें।", "error"); return; }
+
+          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+          const opdDate = document.getElementById("opd-date").value.trim();
           const opdSlot = document.getElementById("opd-slot").value;
-          if (!whatsapp) return;
-          if (state.consultMode === "online" && !question) return;
-          if (state.consultMode === "opd" && !parseDobToIso(opdDate)) {
-            showToast("कृपया प्रत्यक्ष भेंट के लिए पसंदीदा तिथि सही प्रारूप DD.MM.YYYY में दर्ज करें।", "error");
+          if (isF2f && !parseDobToIso(opdDate)) {
+            showToast("कृपया प्रत्यक्ष भेंट के लिए तिथि DD.MM.YYYY में दर्ज करें।", "error");
             document.getElementById("opd-date").focus();
             return;
           }
 
-          const isOpd = state.consultMode === "opd";
-          const prefix = isOpd ? "F2F-" : "KSH-";
-          const ticketId = prefix + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
-          const record = {
-            ticketId: ticketId,
-            mode: isOpd ? "प्रत्यक्ष भेंट (30 मिनट)" : "ऑनलाइन / WhatsApp",
-            profileName: prof ? prof.name : (state.currentPreview && state.currentPreview.meta ? state.currentPreview.meta.name : "आवेदक"),
-            topic: state.selectedTopic,
-            language: lang,
-            whatsapp: whatsapp,
-            question: question || "प्रत्यक्ष भेंट के समय चर्चा की जाएगी",
-            opdSlot: isOpd ? (opdDate + " • " + opdSlot) : "",
-            status: isOpd ? "WhatsApp पुष्टि प्रतीक्षित" : "भुगतान प्रतीक्षित"
-          };
-          state.consultations.unshift(record);
-          safeSet(STORAGE_CONSULTS_KEY, state.consultations);
-          renderConsultations();
+          const profId = document.getElementById("consult-profile-select").value;
+          const prof = state.profiles.find(function (x) { return x.id === profId; });
+          const clientName = prof ? prof.name : document.getElementById("gb-name").value.trim();
+          const dobRaw = prof ? prof.dob : document.getElementById("gb-dob").value.trim();
+          const dobIso = parseDobToIso(dobRaw) || dobRaw;
+          const tobRaw = prof ? prof.tob : document.getElementById("gb-tob").value.trim();
+          const placeRaw = prof ? prof.place : document.getElementById("gb-place").value.trim();
+          if (!clientName || !dobIso || !tobRaw || !placeRaw) {
+            showToast("कृपया पूरा जन्म विवरण (नाम, तिथि, समय, स्थान) दर्ज करें।", "error");
+            return;
+          }
 
-          // Live n8n Workflow A dispatch (saves to Supabase + admin.html + 5-tab Excel + 3 Experts)
-          const webhookUrl = (window.KSH_CONFIG && window.KSH_CONFIG.N8N_WEBHOOK_URL) || "https://kundlisahihai.app.n8n.cloud/webhook/kundli-consultation";
-          const birthDobRaw = prof ? (prof.dob || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.dob || "") : "");
-          const birthDobIso = (typeof parseDobToIso === "function" && parseDobToIso(birthDobRaw)) ? parseDobToIso(birthDobRaw) : birthDobRaw;
-          const birthTobRaw = prof ? (prof.tob || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.tob || "") : "");
-          const birthTobShort = String(birthTobRaw || "").slice(0, 5);
-          const birthPlaceRaw = prof ? (prof.place || "") : (state.currentPreview && state.currentPreview.meta ? (state.currentPreview.meta.place || "") : "");
-          const n8nPayload = {
-            Ticket_ID: record.ticketId,
-            Client_Name: record.profileName,
-            Birth_Date: birthDobIso,
-            Birth_Time: birthTobShort,
-            Birth_Place: birthPlaceRaw,
-            Client_Phone: record.whatsapp,
-            Preferred_Language: record.language === "हिंदी" ? "Hindi" : (record.language === "ગુજરાતી" ? "Gujarati" : record.language),
-            Client_Question: isOpd ? (record.question + " (प्रत्यक्ष भेंट स्लॉट: " + record.opdSlot + ")") : record.question,
-            Mode: record.mode,
-            Topic: record.topic,
-            Source: "website"
-          };
-          if (webhookUrl) {
-            fetch(webhookUrl, {
+          const questions = Array.from(document.querySelectorAll(".dyn-q-input"))
+            .map(function (el) { return el.value.trim(); })
+            .filter(Boolean);
+          if (!isF2f && !questions.length) {
+            showToast("कृपया कम से कम 1 प्रश्न लिखें।", "error");
+            return;
+          }
+
+          const apiBase = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
+          btn.disabled = true;
+          btn.classList.add("opacity-60");
+          try {
+            const resp = await fetch(apiBase + "/api/orders/create", {
               method: "POST",
-              keepalive: true,
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(n8nPayload)
-            }).then(function (r) {
-              if (r.ok) showToast("आपका परामर्श अनुरोध सफलतापूर्वक दर्ज हो गया!", "success");
-            }).catch(function () {});
-          }
+              body: JSON.stringify({
+                product_code: p.code,
+                user_email: email,
+                client_name: clientName,
+                dob: dobIso,
+                tob: tobRaw,
+                place: placeRaw,
+                whatsapp: vMob.digits,
+                preferred_language: document.getElementById("consult-lang").value,
+                topic: state.selectedTopic,
+                questions: questions,
+                opd_slot: isF2f ? (opdDate + " • " + opdSlot) : "",
+                coupon_code: commerce.couponCode
+              })
+            });
+            const data = await resp.json();
+            if (!resp.ok) throw new Error(data.detail || ("HTTP " + resp.status));
 
-          let sumHtml =
-            "<div><b>टिकट आईडी:</b> " + record.ticketId + "</div>" +
-            "<div><b>परामर्श प्रकार:</b> " + record.mode + "</div>" +
-            "<div><b>कुंडली:</b> " + record.profileName + "</div>" +
-            "<div><b>विषय:</b> " + record.topic + " (" + record.language + ")</div>" +
-            "<div><b>WhatsApp:</b> " + record.whatsapp + "</div>";
-          if (isOpd) {
-            sumHtml += "<div><b>पसंदीदा समय:</b> " + record.opdSlot + " (" + (window.KSH_CONFIG.FACE_TO_FACE_DURATION || "30 मिनट") + ")</div><div><b>परामर्श शुल्क:</b> ₹" + Number(window.KSH_CONFIG.FACE_TO_FACE_FEE || 1000).toLocaleString("en-IN") + " (भेंट के समय भुगतान)</div>";
-            sumHtml += '<div class="pt-1 text-xs text-maroon-dark font-medium">शुल्क व समय की पुष्टि WhatsApp पर भेजी जाएगी; भुगतान भेंट के समय किया जाएगा।</div>';
+            // Branch A: ₹0 (First Order Free / 100% Coupon) OR Face-to-Face (Pay at Visit)
+            if (!data.requires_payment) {
+              showVerifiedReceipt(data.ticket_id, p.name_hi, clientName, "+91" + vMob.digits, email, data.amount_inr || 0, data.payment_status);
+              showToast("आपका परामर्श सफलतापूर्वक दर्ज हो गया!", "success");
+              renderQuestionInputs();
+              return;
+            }
+
+            // Branch B: Paid Online -> Open Embedded Razorpay Popup on Same Page
+            if (typeof window.Razorpay !== "function") {
+              throw new Error("Razorpay चेकआउट लोड नहीं हो पाया। कृपया पेज रिफ्रेश करके पुनः प्रयास करें।");
+            }
+            const rzp = new window.Razorpay({
+              key: data.razorpay_key_id,
+              amount: data.amount_paise,
+              currency: "INR",
+              name: "Kundli Sahi Hai",
+              description: p.name_hi,
+              order_id: data.razorpay_order_id,
+              prefill: data.prefill || { name: clientName, email: email, contact: "+91" + vMob.digits },
+              theme: { color: "#7C1D1D" },
+              handler: async function (rzpResp) {
+                try {
+                  const vResp = await fetch(apiBase + "/api/orders/verify-payment", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      checkout_token: data.checkout_token,
+                      razorpay_order_id: rzpResp.razorpay_order_id,
+                      razorpay_payment_id: rzpResp.razorpay_payment_id,
+                      razorpay_signature: rzpResp.razorpay_signature
+                    })
+                  });
+                  const vData = await vResp.json();
+                  if (!vResp.ok) throw new Error(vData.detail || "Payment verification failed");
+                  showVerifiedReceipt(vData.ticket_id, p.name_hi, clientName, "+91" + vMob.digits, email, vData.amount_paid_inr, "paid");
+                  showToast("भुगतान सफल! आपका ऑर्डर ID तैयार है।", "success");
+                  renderQuestionInputs();
+                } catch (verr) {
+                  showToast("भुगतान सत्यापन में त्रुटि: " + verr.message, "error");
+                }
+              }
+            });
+            rzp.open();
+          } catch (err) {
+            showToast(err.message || "ऑर्डर बनाने में समस्या आई। कृपया पुनः प्रयास करें।", "error");
+          } finally {
+            btn.disabled = false;
+            btn.classList.remove("opacity-60");
           }
-          document.getElementById("checkout-summary-box").innerHTML = sumHtml;
-          const rzpLink = document.getElementById("razorpay-pay-link");
-          if (isOpd) {
-            rzpLink.classList.add("hidden");
-            document.getElementById("done-checkout-modal").textContent = "ठीक है (इतिहास देखें)";
-          } else {
-            rzpLink.classList.remove("hidden");
-            rzpLink.href = window.KSH_CONFIG.RAZORPAY_PAYMENT_LINK || "https://rzp.io/rzp/TcqGo1fh";
-            document.getElementById("done-checkout-modal").textContent = "बाद में करें";
-          }
-          document.getElementById("checkout-modal").classList.remove("hidden");
-          document.getElementById("consult-question").value = "";
-          document.getElementById("question-char-count").textContent = "0 / 600";
         });
+
+        window.__kshGoConsult = function () { switchView("consult"); };
+        window.__kshValidateMobile = validateIndianMobile;
+        window.__kshRefreshCommerceLang = function () {
+          renderServiceCards();
+          renderQuestionInputs();
+          updateSummaryUI(commerce.quote);
+          updateGuestBirthVisibility();
+        };
+        const profSelEl = document.getElementById("consult-profile-select");
+        if (profSelEl) profSelEl.addEventListener("change", updateGuestBirthVisibility);
+        loadCatalog();
+
+        // Same-Page Refresh via URL hash (#kundali, #profiles, #consult, #account)
+        function syncViewFromHash() {
+          const h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+          if (HASH_VIEW_MAP[h]) switchView(HASH_VIEW_MAP[h], true);
+        }
+        window.addEventListener("hashchange", syncViewFromHash);
+        syncViewFromHash();
+
 
         document.getElementById("close-checkout-modal").addEventListener("click", function () {
           document.getElementById("checkout-modal").classList.add("hidden");
@@ -2574,8 +3254,19 @@
             showToast("कृपया सही ईमेल और कम से कम 6 अक्षरों का पासवर्ड डालें।", "error");
             return;
           }
+          let cleanMob = mobile;
+          if (mode === "signup" || mobile.trim()) {
+            const vm = window.__kshValidateMobile ? window.__kshValidateMobile(mobile) : { ok: true, digits: mobile };
+            if (!vm.ok) {
+              showToast(vm.msg, "error");
+              const mEl = document.getElementById("auth-mobile");
+              if (mEl) mEl.focus();
+              return;
+            }
+            cleanMob = "+91" + vm.digits;
+          }
           try {
-            await performAuth(email, pass, mode, mobile, mkt);
+            await performAuth(email, pass, mode, cleanMob, mkt);
           } catch (err) {
             showToast(err.message, "error");
           }
@@ -2656,7 +3347,17 @@
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/sw.js").catch(function () {});
+        navigator.serviceWorker.register("/sw.js?v=4", { updateViaCache: "none" })
+          .then(function (reg) {
+            reg.update();
+          })
+          .catch(function () {});
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!sessionStorage.getItem("ksh_sw_reloaded_v4")) {
+            sessionStorage.setItem("ksh_sw_reloaded_v4", "1");
+            window.location.reload();
+          }
+        });
       });
     }
   </script>
