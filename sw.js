@@ -1,4 +1,4 @@
-const CACHE_NAME = "ksh-pwa-v9";
+const CACHE_NAME = "ksh-pwa-v11";
 const ASSETS = ["/manifest.json", "/icon.svg", "/icon-192.png", "/icon-512.png", "/logo.jpg"];
 
 self.addEventListener("install", (event) => {
@@ -19,7 +19,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = event.request.url;
   if (url.includes("onrender.com") || url.includes("supabase.co") || url.includes("n8n.cloud")) return;
-  const isHtmlOrJs = event.request.mode === "navigate" || url.endsWith(".html") || url.endsWith(".js") || url.endsWith("/");
+  const isHtmlOrJs = event.request.mode === "navigate" || url.endsWith(".html") || url.endsWith(".js") || url.endsWith(".pdf") || url.endsWith("/");
   if (isHtmlOrJs) {
     event.respondWith(
       fetch(event.request).catch(() => caches.match(event.request))

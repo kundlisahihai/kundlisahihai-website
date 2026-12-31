@@ -749,7 +749,7 @@
           tob: row.tob || (row.kundali_profiles && row.kundali_profiles.tob) || "",
           place: row.place || (row.kundali_profiles && row.kundali_profiles.place) || "",
           whatsapp: row.whatsapp || row.whatsapp_number || "",
-          user_email: row.user_email || "",
+          user_email: (row.user_email || row.client_email || "").trim(),
           mode: row.mode || row.consultation_mode || "ऑनलाइन / WhatsApp",
           topic: row.topic || row.category || "सामान्य परामर्श",
           preferred_language: row.preferred_language || row.language || "हिंदी",
@@ -1230,10 +1230,73 @@
         }).join("");
       }
 
-      // ── WORKSPACE ENTRY & AUTH ──────────────────────────────────────
+      // ── WORKSPACE ENTRY & AUTH (WITH AUTO-REFRESH — NO 1-HOUR LOGOUT) ──
+      let _adminRefreshTimer = null;
+
+      function saveAdminSession(sess) {
+        try { localStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify(sess)); } catch (e) {}
+        try { sessionStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify(sess)); } catch (e) {}
+      }
+
+      function loadAdminSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_ADMIN_SESSION) || sessionStorage.getItem(STORAGE_ADMIN_SESSION);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function clearAdminSession() {
+        try { localStorage.removeItem(STORAGE_ADMIN_SESSION); } catch (e) {}
+        try { sessionStorage.removeItem(STORAGE_ADMIN_SESSION); } catch (e) {}
+      }
+
+      async function refreshAdminSession(force) {
+        if (!state.session || !state.session.refresh_token || !SUPABASE_URL || !SUPABASE_ANON_KEY) return false;
+        const expiresAt = Number(state.session.expires_at || 0);
+        // Refresh automatically if expired or within 15 minutes of expiry
+        if (!force && expiresAt && (expiresAt - Date.now() > 15 * 60 * 1000)) return true;
+        try {
+          const resp = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY },
+            body: JSON.stringify({ refresh_token: state.session.refresh_token })
+          });
+          if (!resp.ok) return false;
+          const data = await resp.json();
+          if (!data || !data.access_token) return false;
+          state.session = {
+            email: state.session.email,
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || state.session.refresh_token,
+            expires_at: Date.now() + ((data.expires_in || 3600) * 1000)
+          };
+          saveAdminSession(state.session);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function startAdminAutoRefresh() {
+        if (_adminRefreshTimer) clearInterval(_adminRefreshTimer);
+        _adminRefreshTimer = setInterval(function () {
+          if (state.isLiveSupabase && state.session) refreshAdminSession(false);
+        }, 10 * 60 * 1000); // Check every 10 minutes
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && state.isLiveSupabase && state.session) {
+          refreshAdminSession(false);
+        }
+      });
+
       async function enterWorkspace(session, isLive) {
         state.session = session;
         state.isLiveSupabase = isLive;
+        if (isLive && session && session.refresh_token) {
+          await refreshAdminSession(false);
+          startAdminAutoRefresh();
+        }
         document.getElementById("admin-login-view").classList.add("hidden");
         document.getElementById("admin-workspace").classList.remove("hidden");
         document.getElementById("admin-logout-btn").classList.remove("hidden");
@@ -1260,8 +1323,13 @@
             });
             const data = await resp.json();
             if (!resp.ok) throw new Error(data.error_description || data.msg || "गलत पासवर्ड या ईमेल");
-            const sess = { email: email, access_token: data.access_token };
-            try { sessionStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify(sess)); } catch (er) {}
+            const sess = {
+              email: email,
+              access_token: data.access_token,
+              refresh_token: data.refresh_token || null,
+              expires_at: Date.now() + ((data.expires_in || 3600) * 1000)
+            };
+            saveAdminSession(sess);
             showToast("ज्योतिषी डैशबोर्ड में स्वागत है!", "success");
             enterWorkspace(sess, true);
           } catch (err) {
@@ -1278,7 +1346,8 @@
       });
 
       document.getElementById("admin-logout-btn").addEventListener("click", function () {
-        try { sessionStorage.removeItem(STORAGE_ADMIN_SESSION); } catch (e) {}
+        if (_adminRefreshTimer) { clearInterval(_adminRefreshTimer); _adminRefreshTimer = null; }
+        clearAdminSession();
         state.session = null;
         document.getElementById("admin-workspace").classList.add("hidden");
         document.getElementById("admin-login-view").classList.remove("hidden");
@@ -1532,13 +1601,25 @@
         }
       });
 
-      // Auto-restore session if already logged in this tab
-      try {
-        const savedSess = JSON.parse(sessionStorage.getItem(STORAGE_ADMIN_SESSION) || "null");
-        if (savedSess && savedSess.email && savedSess.access_token && SUPABASE_ANON_KEY) {
-          enterWorkspace(savedSess, true);
-        }
-      } catch (e) {}
+      // Auto-restore persistent session (silently refreshes token if expired)
+      (async function () {
+        try {
+          const savedSess = loadAdminSession();
+          if (savedSess && savedSess.email && (savedSess.access_token || savedSess.refresh_token) && SUPABASE_ANON_KEY) {
+            state.session = savedSess;
+            state.isLiveSupabase = true;
+            if (savedSess.refresh_token) {
+              const ok = await refreshAdminSession(false);
+              if (!ok && savedSess.expires_at && Date.now() >= savedSess.expires_at) {
+                clearAdminSession();
+                state.session = null;
+                return;
+              }
+            }
+            enterWorkspace(state.session, true);
+          }
+        } catch (e) {}
+      })();
 
       if (window.lucide) window.lucide.createIcons();
     })();
