@@ -170,7 +170,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-bold text-maroon-dark" data-i18n="formHeading">जन्म विवरण दर्ज करें</h2>
-            <p class="text-xs text-stone-500" data-i18n="formSub">सटीक लग्न और दशा के लिए सही जन्म समय व शहर चुनें</p>
+            <p class="text-sm text-stone-700 font-medium mt-0.5" data-i18n="formSub">सटीक लग्न और दशा के लिए सही जन्म समय व शहर चुनें</p>
           </div>
 
         </div>
@@ -178,7 +178,7 @@
         <form id="kundali-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div class="lg:col-span-1">
             <label for="input-name" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblName">पूरा नाम</label>
-            <input id="input-name" type="text" required placeholder="जैसे: राहुल शर्मा" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+            <input id="input-name" type="text" required placeholder="जैसे: राहुल शर्मा" data-i18n-placeholder="phName" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
           </div>
 
           <div class="lg:col-span-1">
@@ -194,7 +194,7 @@
 
           <div class="lg:col-span-1">
             <label for="input-dob" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblDob">जन्म तिथि (DD.MM.YYYY)</label>
-            <input id="input-dob" type="text" inputmode="numeric" maxlength="10" required placeholder="DD.MM.YYYY (जैसे 14.02.1980)" autocomplete="bday" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40 font-mono tracking-wide" />
+            <input id="input-dob" type="text" inputmode="numeric" maxlength="10" required placeholder="DD.MM.YYYY" data-i18n-placeholder="phDob" autocomplete="bday" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40 font-mono tracking-wide" />
           </div>
 
           <div class="lg:col-span-1">
@@ -204,7 +204,7 @@
 
           <div class="lg:col-span-1 relative" id="place-autocomplete-wrap">
             <label for="input-place" class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="lblPlace">जन्म स्थान (गाँव / शहर / देश)</label>
-            <input id="input-place" type="text" required autocomplete="off" placeholder="कोई भी गाँव या शहर टाइप करें..." class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+            <input id="input-place" type="text" required autocomplete="off" placeholder="गाँव या शहर टाइप करें..." data-i18n-placeholder="phPlace" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
             <div id="place-selected-hint" class="hidden text-[11px] text-maroon-dark mt-1 font-mono"></div>
             <div id="place-suggestions" class="hidden absolute z-40 left-0 right-0 mt-1 bg-white border border-[#DFD1C0] rounded-xl shadow-lg max-h-60 overflow-y-auto divide-y divide-stone-100"></div>
           </div>
@@ -237,9 +237,9 @@
         <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden border border-gold/50 shadow-xs bg-ivory">
           <img src="data:image/jpeg;base64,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" alt="Kundli Sahi Hai" class="w-full h-full object-cover" />
         </div>
-        <h3 class="font-bold text-maroon-dark text-base sm:text-lg">जन्म विवरण भरें और तुरंत अपनी कुंडली देखें</h3>
-        <p class="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto">आपका जन्म विवरण दर्ज करने के बाद ही यहाँ लग्न (D1), नवांश (D9), गोचर, वर्षफल (मुंथा सहित), षड्बल रैंकिंग, अष्टकवर्ग, मैत्री चक्र और विंशोत्तरी दशा प्रदर्शित होगी।</p>
-        <p class="text-[11px] text-stone-500">यदि आप 18 वर्ष से कम उम्र के बच्चे की कुंडली बना रहे हैं, तो कृपया माता-पिता / अभिभावक की सहमति से विवरण दर्ज करें।</p>
+        <h3 class="font-bold text-maroon-dark text-base sm:text-lg" data-i18n="emptyTitle">जन्म विवरण भरें और तुरंत अपनी कुंडली देखें</h3>
+        <p class="text-xs sm:text-sm text-stone-600 max-w-xl mx-auto" data-i18n="emptyDesc">आपका जन्म विवरण दर्ज करने के बाद ही यहाँ लग्न (D1), नवांश (D9), गोचर, वर्षफल (मुंथा सहित), षड्बल रैंकिंग, अष्टकवर्ग, मैत्री चक्र और विंशोत्तरी दशा प्रदर्शित होगी।</p>
+        <p class="text-[11px] text-stone-500" data-i18n="emptyMinor">यदि आप 18 वर्ष से कम उम्र के बच्चे की कुंडली बना रहे हैं, तो कृपया माता-पिता / अभिभावक की सहमति से विवरण दर्ज करें।</p>
       </div>
 
       <!-- Free Daily Prediction WhatsApp Channel Card (₹0 cost) -->
@@ -249,12 +249,12 @@
             <i data-lucide="calendar-heart" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="font-bold text-maroon-dark text-sm sm:text-base">दैनिक संक्षिप्त राशिफल व पंचांग (निःशुल्क WhatsApp Channel)</h3>
-            <p class="text-xs text-stone-600 mt-0.5">रोज़ सुबह छोटा दैनिक ज्योतिषीय अपडेट बिना किसी शुल्क के पाने के लिए हमारे आधिकारिक WhatsApp Channel से जुड़ें।</p>
+            <h3 class="font-bold text-maroon-dark text-sm sm:text-base" data-i18n="waChanTitle">दैनिक संक्षिप्त राशिफल व पंचांग (निःशुल्क WhatsApp Channel)</h3>
+            <p class="text-xs text-stone-600 mt-0.5" data-i18n="waChanSub">रोज़ सुबह छोटा दैनिक ज्योतिषीय अपडेट बिना किसी शुल्क के पाने के लिए हमारे आधिकारिक WhatsApp Channel से जुड़ें।</p>
           </div>
         </div>
         <a id="wa-channel-link" href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs sm:text-sm font-semibold transition-colors">
-          WhatsApp Channel से जुड़ें
+          <span data-i18n="waChanBtn">WhatsApp Channel से जुड़ें</span>
         </a>
       </div>
 
@@ -699,7 +699,7 @@
               </div>
               <div>
                 <label for="consult-whatsapp" class="block text-xs sm:text-sm font-semibold text-stone-700 mb-1" data-i18n="consultWaLbl">10-अंकीय WhatsApp नंबर</label>
-                <input id="consult-whatsapp" type="tel" inputmode="numeric" maxlength="14" required placeholder="98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+                <div class="flex items-stretch rounded-lg border border-stone-300 focus-within:border-maroon focus-within:ring-2 focus-within:ring-maroon/20 bg-ivory/40 overflow-hidden"><span class="px-3 flex items-center text-sm font-semibold text-stone-600 bg-stone-100 border-r border-stone-200 select-none">+91</span><input id="consult-whatsapp" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="98XXXXXXXX" class="w-full px-3 py-2.5 outline-none text-sm bg-transparent" /></div>
                 <p id="wa-error-msg" class="hidden text-xs text-red-700 mt-1"></p>
               </div>
               <div>
@@ -716,12 +716,12 @@
             <div>
               <label class="block text-xs sm:text-sm font-semibold text-stone-700 mb-2" data-i18n="topicLbl">मुख्य विषय चुनें</label>
               <div id="topic-pills" class="flex flex-wrap gap-2">
-                <button type="button" data-topic="करियर व व्यापार" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-maroon text-white">करियर व व्यापार</button>
-                <button type="button" data-topic="विवाह व संबंध" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">विवाह व संबंध</button>
-                <button type="button" data-topic="वित्त व संपत्ति" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">वित्त व संपत्ति</button>
-                <button type="button" data-topic="शिक्षा व संतान" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">शिक्षा व संतान</button>
-                <button type="button" data-topic="स्वास्थ्य व शांति" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">स्वास्थ्य व शांति</button>
-                <button type="button" data-topic="सामान्य विश्लेषण" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">सामान्य विश्लेषण</button>
+                <button type="button" data-topic="करियर व व्यापार" data-i18n="topicCareer" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-maroon text-white">करियर व व्यापार</button>
+                <button type="button" data-topic="विवाह व संबंध" data-i18n="topicMarriage" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">विवाह व संबंध</button>
+                <button type="button" data-topic="वित्त व संपत्ति" data-i18n="topicFinance" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">वित्त व संपत्ति</button>
+                <button type="button" data-topic="शिक्षा व संतान" data-i18n="topicEdu" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">शिक्षा व संतान</button>
+                <button type="button" data-topic="स्वास्थ्य व शांति" data-i18n="topicHealth" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">स्वास्थ्य व शांति</button>
+                <button type="button" data-topic="सामान्य विश्लेषण" data-i18n="topicGeneral" class="topic-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ivory text-stone-700 border border-stone-300">सामान्य विश्लेषण</button>
               </div>
             </div>
 
@@ -790,7 +790,7 @@
             <div class="pt-2 border-t border-[#EFE6D8] space-y-2">
               <label for="coupon-input" class="block text-xs font-semibold text-stone-700" data-i18n="couponLbl">कूपन कोड है? (वैकल्पिक)</label>
               <div class="flex gap-2">
-                <input id="coupon-input" type="text" placeholder="जैसे: WELCOME50" class="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm uppercase bg-ivory/40" />
+                <input id="coupon-input" type="text" placeholder="जैसे: WELCOME50" data-i18n-placeholder="phCoupon" class="flex-1 px-3 py-2 rounded-lg border border-stone-300 text-xs sm:text-sm uppercase bg-ivory/40" />
                 <button id="apply-coupon-btn" type="button" class="px-3.5 py-2 rounded-lg bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs font-bold" data-i18n="applyBtn">लागू करें</button>
               </div>
               <div id="coupon-feedback" class="text-xs hidden"></div>
@@ -819,7 +819,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="bg-white rounded-2xl border border-[#E8DDD0] p-5 card-shadow space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-maroon-dark">मेरा अकाउंट</h2>
+            <h2 class="text-lg font-bold text-maroon-dark" data-i18n="accHeading">मेरा अकाउंट</h2>
             <span id="supabase-status-pill" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ivory text-maroon-dark border border-[#DFD1C0]">सुरक्षित खाता</span>
           </div>
 
@@ -832,12 +832,12 @@
               </div>
               <div>
                 <label for="auth-mobile" class="block text-xs font-semibold text-stone-700 mb-1">मोबाइल / WhatsApp नंबर <span class="text-[11px] font-normal text-stone-500">(नए अकाउंट के लिए आवश्यक)</span></label>
-                <input id="auth-mobile" type="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm" />
+                <div class="flex items-stretch rounded-lg border border-stone-300 focus-within:border-maroon bg-white overflow-hidden"><span class="px-3 flex items-center text-sm font-semibold text-stone-600 bg-stone-100 border-r border-stone-200 select-none">+91</span><input id="auth-mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" class="w-full px-3 py-2 outline-none text-sm bg-transparent" /></div>
               </div>
               <div>
                 <div class="flex items-center justify-between mb-1">
                   <label for="auth-password" class="block text-xs font-semibold text-stone-700">पासवर्ड (Password)</label>
-                  <button id="show-forgot-btn" type="button" class="text-[11px] font-semibold text-maroon hover:underline">पासवर्ड भूल गए?</button>
+                  <button id="show-forgot-btn" type="button" class="text-[11px] font-semibold text-maroon hover:underline" data-i18n="accForgotBtn">पासवर्ड भूल गए?</button>
                 </div>
                 <input id="auth-password" type="password" minlength="6" required placeholder="कम से कम 6 अक्षर" class="w-full px-3 py-2 rounded-lg border border-stone-300 focus:border-maroon outline-none text-sm" />
               </div>
@@ -850,8 +850,8 @@
                 <span>मैं WhatsApp / SMS पर मुफ्त दैनिक राशिफल, शुभ मुहूर्त व नए अपडेट प्राप्त करने की सहमति देता/देती हूँ (वैकल्पिक — कभी भी बंद कर सकते हैं)।</span>
               </label>
               <div class="flex gap-2">
-                <button id="auth-signin-btn" type="submit" class="flex-1 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold transition-colors">लॉगिन करें</button>
-                <button id="auth-signup-btn" type="button" class="flex-1 py-2 rounded-lg bg-ivory hover:bg-cream text-maroon-dark border border-maroon/25 text-sm font-semibold transition-colors">नया अकाउंट</button>
+                <button id="auth-signin-btn" type="submit" class="flex-1 py-2 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold transition-colors" data-i18n="accSignInBtn">लॉगिन करें</button>
+                <button id="auth-signup-btn" type="button" class="flex-1 py-2 rounded-lg bg-ivory hover:bg-cream text-maroon-dark border border-maroon/25 text-sm font-semibold transition-colors" data-i18n="accSignUpBtn">नया अकाउंट</button>
               </div>
             </form>
           </div>
@@ -873,25 +873,24 @@
 
           <div id="auth-logged-in" class="hidden space-y-3">
             <div class="p-3 rounded-xl bg-ivory border border-[#E8DDD0] text-sm">
-              <div class="text-xs text-stone-500">लॉगिन ईमेल (इस डिवाइस पर सुरक्षित सेशन)</div>
+              <div class="text-xs text-stone-500" data-i18n="accLoggedInLbl">लॉगिन ईमेल (इस डिवाइस पर सुरक्षित सेशन)</div>
               <div id="logged-in-email" class="font-bold text-maroon-dark break-all mt-0.5">—</div>
             </div>
-            <button id="auth-logout-btn" type="button" class="w-full py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition-colors">लॉगआउट करें</button>
+            <button id="auth-logout-btn" type="button" class="w-full py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-semibold transition-colors" data-i18n="accLogoutBtn">लॉगआउट करें</button>
           </div>
 
           <!-- DPDP Data Rights Controls -->
           <div class="pt-3 border-t border-stone-100 space-y-2">
-            <div class="text-xs font-bold text-maroon-dark">मेरे डेटा अधिकार (Privacy &amp; Data Control)</div>
+            <div class="text-xs font-bold text-maroon-dark" data-i18n="accDataTitle">मेरे डेटा अधिकार (Privacy &amp; Data Control)</div>
             <div class="flex gap-2">
-              <button id="export-data-btn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-ivory hover:bg-cream border border-[#DFD1C0] text-maroon-dark text-xs font-semibold transition-colors">मेरा डेटा डाउनलोड करें</button>
-              <button id="delete-all-data-btn" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 text-xs font-semibold transition-colors">सारा डेटा हटाएँ</button>
+              <button id="delete-all-data-btn" type="button" class="w-full py-2 px-3 rounded-lg bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 text-xs font-semibold transition-colors" data-i18n="accDeleteBtn">सारा डेटा हटाएँ</button>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E8DDD0] p-5 card-shadow space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-bold text-maroon-dark">मेरे परामर्श (Consultations)</h2>
+            <h2 class="text-lg font-bold text-maroon-dark" data-i18n="accConsultsHeading">मेरे परामर्श (Consultations)</h2>
             <span id="consult-count-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream text-maroon">0 टिकट</span>
           </div>
           
@@ -923,7 +922,7 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="flex items-center gap-2">
           <img src="data:image/jpeg;base64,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" alt="Kundli Sahi Hai" class="w-7 h-7 rounded-md object-cover border border-gold/50" />
-          <span class="font-bold text-maroon-dark text-sm">कुंडली सही है (Kundli Sahi Hai)</span>
+          <span class="font-bold text-maroon-dark text-sm" data-i18n="footerBrand">कुंडली सही है (Kundli Sahi Hai)</span>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-medium text-maroon-dark">
           <button type="button" data-legal="privacy" class="legal-btn hover:underline">Privacy Policy</button>
@@ -933,7 +932,7 @@
           <button type="button" data-legal="grievance" class="legal-btn hover:underline">Contact Us &amp; Grievance</button>
         </div>
       </div>
-      <p class="text-[11px] text-stone-500 leading-relaxed">
+      <p class="text-[11px] text-stone-600 leading-relaxed" data-i18n="footerDisclaimer">
         अस्वीकरण: ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है। यह वेबसाइट किसी भी परिणाम की गारंटी, चिकित्सा निदान या वित्तीय/निवेश सलाह का दावा नहीं करती, और न ही किसी भय-आधारित अनुष्ठान को बढ़ावा देती है।
       </p>
     </div>
@@ -1001,7 +1000,7 @@
         </div>
         <div>
           <label for="sg-mobile" class="block text-xs font-semibold text-stone-700 mb-1">मोबाइल / WhatsApp नंबर <span class="text-[11px] font-normal text-stone-500">(नए अकाउंट के लिए आवश्यक)</span></label>
-          <input id="sg-mobile" type="tel" inputmode="tel" placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40" />
+          <div class="flex items-stretch rounded-lg border border-stone-300 focus-within:border-maroon focus-within:ring-2 focus-within:ring-maroon/20 bg-ivory/40 overflow-hidden"><span class="px-3 flex items-center text-sm font-semibold text-stone-600 bg-stone-100 border-r border-stone-200 select-none">+91</span><input id="sg-mobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="98XXXXXXXX" class="w-full px-3 py-2.5 outline-none text-sm bg-transparent" /></div>
         </div>
         <div>
           <label for="sg-password" class="block text-xs font-semibold text-stone-700 mb-1">पासवर्ड (कम से कम 6 अक्षर)</label>
@@ -1171,7 +1170,36 @@
           profilesSub: "एक ही अकाउंट में स्वयं और पूरे परिवार की कुंडलियाँ सुरक्षित रखें",
           addProfileBtn: "नई कुंडली जोड़ें",
           consultHeading: "अपना प्रश्न पूछें",
-          consultSub: "अपनी सेव की हुई कुंडली चुनें, विषय चुनें और अपना प्रश्न विस्तार से लिखें।"
+          consultSub: "अपनी सेव की हुई कुंडली चुनें, विषय चुनें और अपना प्रश्न विस्तार से लिखें।",
+          phName: "जैसे: राहुल शर्मा",
+          phDob: "DD.MM.YYYY",
+          phPlace: "गाँव या शहर टाइप करें...",
+          phCoupon: "जैसे: WELCOME50",
+          emptyTitle: "जन्म विवरण भरें और तुरंत अपनी कुंडली देखें",
+          emptyDesc: "आपका जन्म विवरण दर्ज करने के बाद ही यहाँ लग्न (D1), नवांश (D9), गोचर, वर्षफल (मुंथा सहित), षड्बल रैंकिंग, अष्टकवर्ग, मैत्री चक्र और विंशोत्तरी दशा प्रदर्शित होगी।",
+          emptyMinor: "यदि आप 18 वर्ष से कम उम्र के बच्चे की कुंडली बना रहे हैं, तो कृपया माता-पिता / अभिभावक की सहमति से विवरण दर्ज करें।",
+          waChanTitle: "दैनिक संक्षिप्त राशिफल व पंचांग (निःशुल्क WhatsApp Channel)",
+          waChanSub: "रोज़ सुबह छोटा दैनिक ज्योतिषीय अपडेट बिना किसी शुल्क के पाने के लिए हमारे आधिकारिक WhatsApp Channel से जुड़ें।",
+          waChanBtn: "WhatsApp Channel से जुड़ें",
+          topicCareer: "करियर व व्यापार",
+          topicMarriage: "विवाह व संबंध",
+          topicFinance: "वित्त व संपत्ति",
+          topicEdu: "शिक्षा व संतान",
+          topicHealth: "स्वास्थ्य व शांति",
+          topicGeneral: "सामान्य विश्लेषण",
+          consentText: "मैं Privacy Policy, Terms और Astrology Disclaimer से सहमत हूँ। मैं समझता/समझती हूँ कि ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है (चिकित्सा या निवेश सलाह नहीं)।",
+          waOptinText: "मुझे WhatsApp और ईमेल पर परामर्श उत्तर व अपॉइंटमेंट अपडेट प्राप्त करने की अनुमति है।",
+          accHeading: "मेरा अकाउंट",
+          accLoggedInLbl: "लॉगिन ईमेल (इस डिवाइस पर सुरक्षित सेशन)",
+          accLogoutBtn: "लॉगआउट करें",
+          accDataTitle: "मेरे डेटा अधिकार (Privacy & Data Control)",
+          accDeleteBtn: "सारा डेटा हटाएँ",
+          accConsultsHeading: "मेरे परामर्श (Consultations)",
+          accSignInBtn: "लॉगिन करें",
+          accSignUpBtn: "नया अकाउंट",
+          accForgotBtn: "पासवर्ड भूल गए?",
+          footerBrand: "कुंडली सही है (Kundli Sahi Hai)",
+          footerDisclaimer: "अस्वीकरण: ज्योतिष एक पारंपरिक व्याख्यात्मक विद्या है। यह वेबसाइट किसी भी परिणाम की गारंटी, चिकित्सा निदान या वित्तीय/निवेश सलाह का दावा नहीं करती, और न ही किसी भय-आधारित अनुष्ठान को बढ़ावा देती है।"
         },
         en: {
           brandName: "Kundli Sahi Hai",
@@ -1236,7 +1264,36 @@
           profilesSub: "Save and switch between family birth charts under one account",
           addProfileBtn: "Add New Kundali",
           consultHeading: "Book Your Consultation",
-          consultSub: "Select a saved Kundali, pick a life topic, and share your question."
+          consultSub: "Select a saved Kundali, pick a life topic, and share your question.",
+          phName: "e.g. Rahul Sharma",
+          phDob: "DD.MM.YYYY",
+          phPlace: "Type any village or city...",
+          phCoupon: "e.g. WELCOME50",
+          emptyTitle: "Enter Birth Details to View Your Kundali Instantly",
+          emptyDesc: "Once you enter your birth details above, your Lagna (D1), Navamsa (D9), Live Transit, Varshaphal (with Muntha), Shadbala Ranking, Ashtakavarga, Friendship Table, and Vimshottari Dasha will appear here.",
+          emptyMinor: "If you are generating a chart for a child under 18, please enter details with parent/guardian consent.",
+          waChanTitle: "Daily Brief Horoscope & Panchang (Free WhatsApp Channel)",
+          waChanSub: "Join our official WhatsApp Channel to receive a short daily Vedic astrology update every morning for free.",
+          waChanBtn: "Join WhatsApp Channel",
+          topicCareer: "Career & Business",
+          topicMarriage: "Marriage & Relationships",
+          topicFinance: "Finance & Property",
+          topicEdu: "Education & Children",
+          topicHealth: "Health & Peace",
+          topicGeneral: "General Reading",
+          consentText: "I agree to the Privacy Policy, Terms & Conditions, and Astrology Disclaimer. I understand Vedic astrology is a traditional interpretive discipline (not medical, legal, or financial advice).",
+          waOptinText: "I consent to receive consultation responses and appointment updates via WhatsApp and Email.",
+          accHeading: "My Account",
+          accLoggedInLbl: "Signed-in Email (Secure session on this device)",
+          accLogoutBtn: "Sign Out",
+          accDataTitle: "My Data Rights (Privacy & Data Control)",
+          accDeleteBtn: "Delete All Data",
+          accConsultsHeading: "My Consultations",
+          accSignInBtn: "Sign In",
+          accSignUpBtn: "Create Account",
+          accForgotBtn: "Forgot password?",
+          footerBrand: "Kundli Sahi Hai",
+          footerDisclaimer: "Disclaimer: Vedic astrology is a traditional interpretive discipline. This website does not guarantee outcomes, offer medical diagnosis or financial/investment advice, or promote fear-based rituals."
         }
       };
 
@@ -1907,9 +1964,15 @@
         return out;
       }
 
+      const REL_EN_MAP = { "स्वयं": "Self", "जीवनसाथी": "Spouse", "संतान": "Child", "माता-पिता": "Parent", "अन्य": "Other" };
+      const TOPIC_EN_MAP = { "करियर व व्यापार": "Career & Business", "विवाह व संबंध": "Marriage & Relationships", "वित्त व संपत्ति": "Finance & Property", "शिक्षा व संतान": "Education & Children", "स्वास्थ्य व शांति": "Health & Peace", "सामान्य विश्लेषण": "General Reading" };
+      function trRelation(r) { return state.lang === "en" ? (REL_EN_MAP[r] || r) : r; }
+      function trTopic(t) { return state.lang === "en" ? (TOPIC_EN_MAP[t] || t) : t; }
+
       function renderProfiles() {
         const grid = document.getElementById("profiles-grid");
         const select = document.getElementById("consult-profile-select");
+        const isEn = state.lang === "en";
 
         // Privacy Gate: Hide saved family kundalis until user logs in
         if (!state.user || !state.user.email) {
@@ -1917,17 +1980,17 @@
             '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center space-y-3 card-shadow">' +
             '<div class="w-12 h-12 mx-auto rounded-full bg-ivory border border-[#DFD1C0] flex items-center justify-center text-maroon">' +
             '<i data-lucide="lock" class="w-5 h-5"></i></div>' +
-            '<h3 class="text-base sm:text-lg font-bold text-maroon-dark">परिवार की सेव की गई कुंडलियाँ सुरक्षित हैं</h3>' +
-            '<p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">अपनी और परिवार की सेव की गई कुंडलियाँ देखने के लिए कृपया अपने अकाउंट में लॉगिन करें।</p>' +
-            '<button type="button" id="unlock-profiles-btn" class="px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">लॉगिन / साइन अप करें</button>' +
+            '<h3 class="text-base sm:text-lg font-bold text-maroon-dark">' + (isEn ? "Saved Family Kundalis Are Protected" : "परिवार की सेव की गई कुंडलियाँ सुरक्षित हैं") + '</h3>' +
+            '<p class="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">' + (isEn ? "Please sign in to your account to view your saved personal and family Kundalis." : "अपनी और परिवार की सेव की गई कुंडलियाँ देखने के लिए कृपया अपने अकाउंट में लॉगिन करें।") + '</p>' +
+            '<button type="button" id="unlock-profiles-btn" class="px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm transition-colors">' + (isEn ? "Sign In / Sign Up" : "लॉगिन / साइन अप करें") + '</button>' +
             '</div>';
-          select.innerHTML = '<option value="">लॉगिन करने के बाद सेव की गई कुंडली चुनें</option>';
+          select.innerHTML = '<option value="">' + (isEn ? "Sign in to choose a saved Kundali (or enter details below)" : "लॉगिन करने के बाद सेव की गई कुंडली चुनें") + '</option>';
           const unlockBtn = document.getElementById("unlock-profiles-btn");
           if (unlockBtn) {
             unlockBtn.addEventListener("click", function () {
               openSoftGate(
-                "मेरी कुंडलियाँ देखने के लिए लॉगिन करें",
-                "लॉगिन करते ही आपकी और परिवार की सभी सेव की गई कुंडलियाँ यहाँ दिखने लगेंगी।",
+                isEn ? "Sign In to View My Kundalis" : "मेरी कुंडलियाँ देखने के लिए लॉगिन करें",
+                isEn ? "All your saved family birth charts will appear right here once signed in." : "लॉगिन करते ही आपकी और परिवार की सभी सेव की गई कुंडलियाँ यहाँ दिखने लगेंगी।",
                 function () { renderProfiles(); }
               );
             });
@@ -1937,36 +2000,36 @@
         }
 
         if (state.profiles.length === 0) {
-          grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center text-stone-500 text-sm">अभी कोई कुंडली सेव नहीं है। "नई कुंडली जोड़ें" पर क्लिक करें।</div>';
-          select.innerHTML = '<option value="">पहले एक कुंडली बनाएँ</option>';
+          grid.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center text-stone-500 text-sm">' + (isEn ? 'No Kundalis saved yet. Click "Add New Kundali" to create one.' : 'अभी कोई कुंडली सेव नहीं है। "नई कुंडली जोड़ें" पर क्लिक करें।') + '</div>';
+          select.innerHTML = '<option value="">' + (isEn ? "Create a Kundali first (or enter details below)" : "पहले एक कुंडली बनाएँ") + '</option>';
           return;
         }
 
         grid.innerHTML = state.profiles.map(function (prof) {
-          const lagnaTxt = prof.preview && prof.preview.summary ? prof.preview.summary.lagna.sign_hi : "—";
-          const moonTxt = prof.preview && prof.preview.summary ? prof.preview.summary.moon_sign.sign_hi : "—";
+          const lagnaTxt = prof.preview && prof.preview.summary ? (isEn ? (prof.preview.summary.lagna.sign_en || prof.preview.summary.lagna.sign_hi) : prof.preview.summary.lagna.sign_hi) : "—";
+          const moonTxt = prof.preview && prof.preview.summary ? (isEn ? (prof.preview.summary.moon_sign.sign_en || prof.preview.summary.moon_sign.sign_hi) : prof.preview.summary.moon_sign.sign_hi) : "—";
           return (
             '<div class="bg-white rounded-2xl border border-[#E8DDD0] p-4 card-shadow flex flex-col justify-between gap-3">' +
             '<div>' +
             '<div class="flex items-start justify-between gap-2">' +
             '<h3 class="font-bold text-maroon-dark text-base">' + prof.name + "</h3>" +
-            '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-maroon shrink-0">' + prof.relation + "</span>" +
+            '<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream text-maroon shrink-0">' + trRelation(prof.relation) + "</span>" +
             "</div>" +
             '<div class="text-xs text-stone-500 mt-1 space-y-0.5"><div>' + fmtDDMMYYYY(prof.dob) + " • " + prof.tob + "</div><div>" + prof.place + "</div></div>" +
             '<div class="flex gap-2 mt-3 text-xs">' +
-            '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">लग्न: <b>' + lagnaTxt + "</b></span>" +
-            '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">राशि: <b>' + moonTxt + "</b></span>" +
+            '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">' + (isEn ? "Ascendant: " : "लग्न: ") + '<b>' + lagnaTxt + "</b></span>" +
+            '<span class="px-2 py-1 rounded-md bg-ivory border border-[#E8DDD0]">' + (isEn ? "Moon Sign: " : "राशि: ") + '<b>' + moonTxt + "</b></span>" +
             "</div></div>" +
             '<div class="flex items-center gap-2 pt-2 border-t border-stone-100">' +
-            '<button type="button" data-open-profile="' + prof.id + '" class="flex-1 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-xs font-semibold transition-colors">चार्ट खोलें</button>' +
-            '<button type="button" data-ask-profile="' + prof.id + '" class="flex-1 py-1.5 rounded-lg bg-gold-light/60 hover:bg-gold-light text-maroon-dark text-xs font-semibold transition-colors">प्रश्न पूछें</button>' +
-            '<button type="button" data-del-profile="' + prof.id + '" class="p-1.5 rounded-lg text-stone-400 hover:text-red-700 hover:bg-red-50 transition-colors" title="हटाएँ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
+            '<button type="button" data-open-profile="' + prof.id + '" class="flex-1 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-xs font-semibold transition-colors">' + (isEn ? "Open Chart" : "चार्ट खोलें") + '</button>' +
+            '<button type="button" data-ask-profile="' + prof.id + '" class="flex-1 py-1.5 rounded-lg bg-gold-light/60 hover:bg-gold-light text-maroon-dark text-xs font-semibold transition-colors">' + (isEn ? "Ask Question" : "प्रश्न पूछें") + '</button>' +
+            '<button type="button" data-del-profile="' + prof.id + '" class="p-1.5 rounded-lg text-stone-400 hover:text-red-700 hover:bg-red-50 transition-colors" title="' + (isEn ? "Delete" : "हटाएँ") + '"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
             "</div></div>"
           );
         }).join("");
 
         select.innerHTML = state.profiles.map(function (prof) {
-          return '<option value="' + prof.id + '">' + prof.name + " (" + prof.relation + " • " + fmtDDMMYYYY(prof.dob) + ")</option>";
+          return '<option value="' + prof.id + '">' + prof.name + " (" + trRelation(prof.relation) + " • " + fmtDDMMYYYY(prof.dob) + ")</option>";
         }).join("");
 
         if (window.lucide) window.lucide.createIcons();
@@ -2004,7 +2067,7 @@
         });
 
         // Data Export (JSON) & Delete All Data
-        document.getElementById("export-data-btn").addEventListener("click", function () {
+        const _expBtn = document.getElementById("export-data-btn"); if (_expBtn) _expBtn.addEventListener("click", function () {
           const payload = {
             exported_at: new Date().toISOString(),
             user: state.user,
@@ -2171,26 +2234,27 @@
 
       function renderConsultations() {
         const list = document.getElementById("consultations-list");
+        const isEn = state.lang === "en";
         if (!state.user || !state.user.email) {
-          document.getElementById("consult-count-badge").textContent = "लॉगिन आवश्यक";
-          list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">अपने पिछले परामर्श देखने के लिए कृपया लॉगिन करें।</div>';
+          document.getElementById("consult-count-badge").textContent = isEn ? "Sign in required" : "लॉगिन आवश्यक";
+          list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">' + (isEn ? "Please sign in to view your past consultations." : "अपने पिछले परामर्श देखने के लिए कृपया लॉगिन करें।") + '</div>';
           return;
         }
-        document.getElementById("consult-count-badge").textContent = state.consultations.length + " टिकट";
+        document.getElementById("consult-count-badge").textContent = state.consultations.length + (isEn ? (state.consultations.length === 1 ? " Ticket" : " Tickets") : " टिकट");
         if (state.consultations.length === 0) {
-          list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">अभी तक कोई परामर्श बुक नहीं हुआ है।</div>';
+          list.innerHTML = '<div class="p-6 rounded-xl bg-ivory border border-[#E8DDD0] text-center text-xs sm:text-sm text-stone-500">' + (isEn ? "No consultations booked yet." : "अभी तक कोई परामर्श बुक नहीं हुआ है।") + '</div>';
           return;
         }
         list.innerHTML = state.consultations.map(function (c) {
           return (
             '<div class="p-4 rounded-xl bg-ivory/60 border border-[#E8DDD0] space-y-1.5">' +
             '<div class="flex flex-wrap items-center justify-between gap-2">' +
-            '<span class="font-bold text-maroon-dark text-sm">' + c.profileName + " • " + c.topic + "</span>" +
+            '<span class="font-bold text-maroon-dark text-sm">' + c.profileName + " • " + trTopic(c.topic) + "</span>" +
             '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">' + c.status + "</span>" +
             "</div>" +
             '<p class="text-xs text-stone-700">' + c.question + "</p>" +
-            '<div class="text-[11px] text-stone-400 flex flex-wrap gap-3 pt-1">' +
-            "<span>टिकट: " + c.ticketId + "</span><span>भाषा: " + c.language + "</span><span>WhatsApp: " + c.whatsapp + "</span>" +
+            '<div class="text-[11px] text-stone-500 flex flex-wrap gap-3 pt-1">' +
+            "<span>" + (isEn ? "Ticket: " : "टिकट: ") + c.ticketId + "</span><span>" + (isEn ? "Language: " : "भाषा: ") + c.language + "</span><span>WhatsApp: " + c.whatsapp + "</span>" +
             "</div></div>"
           );
         }).join("");
@@ -2242,11 +2306,46 @@
 
       function applyLanguage() {
         const dict = I18N[state.lang];
+        const isEn = state.lang === "en";
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           const key = el.getAttribute("data-i18n");
           if (dict[key]) el.textContent = dict[key];
         });
-        document.getElementById("lang-toggle-btn").textContent = state.lang === "hi" ? "EN" : "हिंदी";
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (dict[key]) el.setAttribute("placeholder", dict[key]);
+        });
+        const relSel = document.getElementById("input-relation");
+        if (relSel) {
+          Array.from(relSel.options).forEach(function (opt) {
+            opt.textContent = isEn ? (REL_EN_MAP[opt.value] || opt.value) : opt.value;
+          });
+        }
+        const tierName = document.getElementById("acc-tier-name");
+        const tierBadge = document.getElementById("acc-tier-badge");
+        const tierMsg = document.getElementById("acc-tier-msg");
+        const loyaltyHint = document.getElementById("consult-loyalty-text");
+        if (tierName && (tierName.textContent === "सामान्य सदस्य" || tierName.textContent === "Standard Member")) {
+          tierName.textContent = isEn ? "Standard Member" : "सामान्य सदस्य";
+        }
+        if (tierBadge && (tierBadge.textContent.indexOf("वार्षिक खर्च:") === 0 || tierBadge.textContent.indexOf("12-Month Spend:") === 0)) {
+          const amt = tierBadge.textContent.split("₹")[1] || "0";
+          tierBadge.textContent = (isEn ? "12-Month Spend: ₹" : "वार्षिक खर्च: ₹") + amt;
+        }
+        if (tierMsg && tierMsg.textContent.indexOf("500") !== -1 && tierMsg.textContent.indexOf("2,000") !== -1) {
+          tierMsg.innerHTML = isEn
+            ? "Unlock <b>Tara Member (+10% extra off)</b> at ₹500/yr and <b>Nakshatra Member (+20% extra off)</b> at ₹2,000/yr."
+            : "₹500 वार्षिक परामर्श पर <b>तारा सदस्य (+10% अतिरिक्त छूट)</b> और ₹2,000 पर <b>नक्षत्र सदस्य (+20% अतिरिक्त छूट)</b> प्राप्त करें।";
+        }
+        if (loyaltyHint) {
+          loyaltyHint.innerHTML = isEn
+            ? "<b>Tara Member (+10% extra off)</b> unlocks at ₹500+/yr and <b>Nakshatra Member (+20% extra off)</b> at ₹2,000+/yr automatically."
+            : "वार्षिक ₹500+ पर <b>तारा सदस्य (+10% अतिरिक्त छूट)</b> और ₹2,000+ पर <b>नक्षत्र सदस्य (+20% अतिरिक्त छूट)</b> स्वतः लागू होती है।";
+        }
+        document.getElementById("lang-toggle-btn").textContent = isEn ? "हिंदी" : "EN";
+        renderProfiles();
+        renderConsultations();
+        updateAuthUI();
         if (typeof window.__kshRefreshCommerceLang === "function") window.__kshRefreshCommerceLang();
         if (!document.getElementById("preview-results").classList.contains("hidden")) renderPreview(state.currentPreview, state.currentPreviewLive);
       }
@@ -2895,6 +2994,12 @@
         }
 
         async function loadCatalog() {
+          // Render built-in default catalog immediately so Service Cards & Question boxes are NEVER blank
+          renderServiceCards();
+          renderQuestionInputs();
+          updateSummaryUI(null);
+          updateGuestBirthVisibility();
+
           const apiBase = (window.KSH_CONFIG.API_BASE_URL || "https://kundli-sahi-hai-api.onrender.com").replace(/\/$/, "");
           try {
             const resp = await (window.__kshFetchAutoRetry
@@ -3117,6 +3222,40 @@
 
         window.__kshGoConsult = function () { switchView("consult"); };
         window.__kshValidateMobile = validateIndianMobile;
+
+        function sanitizeTenDigitInput(el) {
+          if (!el) return;
+          let d = String(el.value || "").replace(/\D+/g, "");
+          if (d.length > 10 && d.indexOf("91") === 0) d = d.slice(2);
+          else if (d.length > 10 && d.indexOf("0") === 0) d = d.slice(1);
+          d = d.slice(0, 10);
+          if (el.value !== d) el.value = d;
+          if (el.id === "consult-whatsapp") {
+            const errEl = document.getElementById("wa-error-msg");
+            if (errEl) {
+              if (!d) {
+                errEl.classList.add("hidden");
+              } else if ("6789".indexOf(d[0]) === -1) {
+                errEl.textContent = state.lang === "en" ? "Indian mobile numbers must start with 6, 7, 8, or 9." : "भारतीय मोबाइल नंबर 6, 7, 8 या 9 से शुरू होना चाहिए।";
+                errEl.classList.remove("hidden");
+              } else if (d.length === 10) {
+                const v = validateIndianMobile(d);
+                if (!v.ok) { errEl.textContent = v.msg; errEl.classList.remove("hidden"); }
+                else { errEl.classList.add("hidden"); }
+              } else {
+                errEl.classList.add("hidden");
+              }
+            }
+          }
+        }
+        ["consult-whatsapp", "auth-mobile", "sg-mobile"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          sanitizeTenDigitInput(el);
+          el.addEventListener("input", function () { sanitizeTenDigitInput(el); });
+          el.addEventListener("change", function () { sanitizeTenDigitInput(el); });
+          el.addEventListener("blur", function () { sanitizeTenDigitInput(el); });
+        });
         window.__kshRefreshCommerceLang = function () {
           renderServiceCards();
           renderQuestionInputs();
