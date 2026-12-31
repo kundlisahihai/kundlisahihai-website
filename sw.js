@@ -1,4 +1,4 @@
-const CACHE_NAME = "ksh-pwa-v13";
+const CACHE_NAME = "ksh-pwa-v14";
 const ASSETS = ["/manifest.json", "/icon.svg", "/icon-192.png", "/icon-512.png", "/logo.jpg"];
 
 self.addEventListener("install", (event) => {

@@ -199,7 +199,7 @@
                 </a>
                 <a id="btn-open-report" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-semibold transition-colors">
                   <i data-lucide="file-text" class="w-4 h-4"></i>
-                  रिपोर्ट PDF खोलें
+                  Word / PDF रिपोर्ट खोलें खोलें
                 </a>
                 <button id="btn-live-summary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ivory hover:bg-cream text-maroon-dark border border-[#DFD1C0] text-xs font-semibold transition-colors">
                   <i data-lucide="compass" class="w-4 h-4"></i>
@@ -667,6 +667,39 @@
         return h;
       }
 
+      async function sbFetch(url, opts) {
+        opts = opts || {};
+        // Proactively refresh if token is expired or within 5 minutes of expiry
+        if (state.isLiveSupabase && state.session && state.session.refresh_token) {
+          const exp = Number(state.session.expires_at || 0);
+          if (!exp || (exp - Date.now() < 5 * 60 * 1000)) {
+            await refreshAdminSession(false);
+          }
+        }
+        const extraHeaders = opts.extraHeaders || {};
+        const reqOpts = Object.assign({}, opts);
+        delete reqOpts.extraHeaders;
+        reqOpts.headers = sbHeaders(extraHeaders);
+        let resp = await fetch(url, reqOpts);
+        if (resp.status === 401 && state.isLiveSupabase && state.session) {
+          const ok = await refreshAdminSession(true);
+          if (ok) {
+            reqOpts.headers = sbHeaders(extraHeaders);
+            resp = await fetch(url, reqOpts);
+          } else {
+            // Session cannot be refreshed (e.g. legacy pre-v5 login without refresh_token)
+            if (_adminRefreshTimer) { clearInterval(_adminRefreshTimer); _adminRefreshTimer = null; }
+            clearAdminSession();
+            state.session = null;
+            document.getElementById("admin-workspace").classList.add("hidden");
+            document.getElementById("admin-login-view").classList.remove("hidden");
+            document.getElementById("admin-logout-btn").classList.add("hidden");
+            showToast("सेशन की अवधि समाप्त हो गई — कृपया एक बार पुनः लॉगिन करें (इसके बाद ऑटो-रिफ्रेश सक्रिय रहेगा)।", "error");
+          }
+        }
+        return resp;
+      }
+
       function showToast(msg, type) {
         const wrap = document.getElementById("toast-wrap");
         const el = document.createElement("div");
@@ -713,7 +746,7 @@
           btn.className = "main-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors " +
             (on ? "bg-maroon text-white shadow-sm" : "bg-white text-stone-700 border border-[#DFD1C0] hover:bg-ivory");
         });
-        if (tab === "products" && state.products.length === 0) loadProducts();
+        if (tab === "products") loadProducts();
         if (tab === "offers") { loadSettings(); loadCoupons(); }
         if (window.lucide) window.lucide.createIcons();
       }
@@ -732,7 +765,7 @@
         const mailLink = document.getElementById("btn-email-direct");
         if (!c) return;
         const rawMsg = document.getElementById("final-reply-editor").value.trim();
-        const reportNote = c.report_pdf_url ? ("\n\nआपकी विस्तृत रिपोर्ट PDF डाउनलोड लिंक:\n" + c.report_pdf_url) : "";
+        const reportNote = c.report_pdf_url ? ("\n\nआपकी विस्तृत Word / PDF रिपोर्ट खोलें डाउनलोड लिंक:\n" + c.report_pdf_url) : "";
         const fullMsg = (rawMsg || ("नमस्ते " + c.client_name + " जी, Kundli Sahi Hai से आपका परामर्श उत्तर तैयार है।")) + reportNote;
         if (link) {
           const phone = String(c.whatsapp || "").replace(/\D/g, "");
@@ -782,9 +815,7 @@
       async function loadCases() {
         if (state.isLiveSupabase && state.session && state.session.access_token) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/consultations?select=*&order=created_at.desc&limit=100", {
-              headers: sbHeaders()
-            });
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/consultations?select=*&order=created_at.desc&limit=100");
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const rows = await resp.json();
             state.cases = rows.map(normalizeRow);
@@ -976,10 +1007,16 @@
       async function saveCaseUpdate(newStatus) {
         const c = state.cases.find(function (x) { return x.id === state.selectedId; });
         if (!c) return;
-        const replyText = document.getElementById("final-reply-editor").value.trim();
+        let replyText = document.getElementById("final-reply-editor").value.trim();
+        const isReportCase = String(c.product_code || "").toLowerCase().indexOf("report") !== -1 || !!c.report_pdf_url;
         if (newStatus === "approved" && !replyText) {
-          showToast("कृपया Approve करने से पहले अंतिम उत्तर लिखें।", "error");
-          return;
+          if (isReportCase) {
+            replyText = "नमस्ते " + (c.client_name || "") + " जी, आपकी संपूर्ण वैदिक जीवन रिपोर्ट (Sampurna Vedic Life Report) सत्यापित होकर संलग्न PDF के रूप में भेजी जा रही है। — अंजूश्री बिरला, कुंडली सही है";
+            document.getElementById("final-reply-editor").value = replyText;
+          } else {
+            showToast("कृपया Approve करने से पहले अंतिम उत्तर लिखें।", "error");
+            return;
+          }
         }
         const wasAlreadyApproved = (c.status === "approved" || c.status === "sent" || c.status === "completed");
         c.final_reply = replyText;
@@ -987,9 +1024,9 @@
 
         if (state.isLiveSupabase && state.session && state.session.access_token) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/consultations?id=eq." + encodeURIComponent(c.id), {
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/consultations?id=eq." + encodeURIComponent(c.id), {
               method: "PATCH",
-              headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+              extraHeaders: { "Content-Type": "application/json", "Prefer": "return=minimal" },
               body: JSON.stringify({ final_reply: c.final_reply, status: c.status })
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1014,6 +1051,7 @@
                 product_code: c.product_code,
                 question_count: c.question_count,
                 report_pdf_url: c.report_pdf_url,
+                drive_file_id: (String(c.report_pdf_url || "").match(/\/d\/([a-zA-Z0-9_-]+)/) || ["", ""])[1],
                 final_reply: c.final_reply,
                 preferred_language: c.preferred_language,
                 is_resend: wasAlreadyApproved
@@ -1036,7 +1074,7 @@
       async function loadProducts() {
         if (state.isLiveSupabase && state.session && state.session.access_token) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/products?select=*&order=sort_order.asc", { headers: sbHeaders() });
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/products?select=*&order=sort_order.asc");
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             state.products = await resp.json();
           } catch (err) {
@@ -1115,9 +1153,9 @@
         };
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/products?code=eq." + encodeURIComponent(code), {
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/products?code=eq." + encodeURIComponent(code), {
               method: "PATCH",
-              headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+              extraHeaders: { "Content-Type": "application/json", "Prefer": "return=minimal" },
               body: JSON.stringify(payload)
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1166,7 +1204,7 @@
       async function loadSettings() {
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.1&limit=1", { headers: sbHeaders() });
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.1&limit=1");
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             const rows = await resp.json();
             if (rows && rows.length) state.settings = Object.assign({}, SAMPLE_SETTINGS, rows[0]);
@@ -1180,9 +1218,9 @@
       async function saveSettingsPayload(patchObj, successMsg) {
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.1", {
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/site_settings?id=eq.1", {
               method: "PATCH",
-              headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+              extraHeaders: { "Content-Type": "application/json", "Prefer": "return=minimal" },
               body: JSON.stringify(patchObj)
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1200,7 +1238,7 @@
       async function loadCoupons() {
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/coupons?select=*&order=created_at.desc", { headers: sbHeaders() });
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/coupons?select=*&order=created_at.desc");
             if (!resp.ok) throw new Error("HTTP " + resp.status);
             state.coupons = await resp.json();
           } catch (err) {
@@ -1388,7 +1426,7 @@
         const btn = e.target.closest("[data-case-id]");
         if (btn) selectCase(btn.getAttribute("data-case-id"));
       });
-      document.getElementById("refresh-cases-btn").addEventListener("click", loadCases);
+      document.getElementById("refresh-cases-btn").addEventListener("click", async function () { await loadCases(); showToast("परामर्श सूची ताज़ा हो गई!", "info"); });
 
       document.querySelectorAll(".ai-tab-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1454,7 +1492,7 @@
       });
 
       // Products Events
-      document.getElementById("refresh-products-btn").addEventListener("click", loadProducts);
+      document.getElementById("refresh-products-btn").addEventListener("click", async function () { await loadProducts(); showToast("सेवाएँ ताज़ा हो गईं!", "info"); });
       const qaComboBtn = document.getElementById("quick-add-report-f2f-btn");
       if (qaComboBtn) {
         qaComboBtn.addEventListener("click", async function () {
@@ -1469,24 +1507,28 @@
             is_active: true,
             is_popular: false,
             pay_at_visit: false,
-            form_type: "report_face_to_face",
+            form_type: "questions",
             sort_order: state.products.length + 1
           };
           qaComboBtn.disabled = true;
           if (state.isLiveSupabase && state.session) {
             try {
-              const resp = await fetch(SUPABASE_URL + "/rest/v1/products", {
+              const resp = await sbFetch(SUPABASE_URL + "/rest/v1/products", {
                 method: "POST",
-                headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+                extraHeaders: { "Content-Type": "application/json", "Prefer": "return=representation" },
                 body: JSON.stringify(payload)
               });
-              if (!resp.ok) throw new Error("HTTP " + resp.status);
+              if (!resp.ok) {
+                const errTxt = await resp.text().catch(function () { return ""; });
+                throw new Error("HTTP " + resp.status + (errTxt ? (" — " + errTxt.slice(0, 120)) : ""));
+              }
             } catch (err) {
               qaComboBtn.disabled = false;
               showToast("सेवा जुड़ नहीं पाई: " + err.message, "error");
               return;
             }
           }
+          qaComboBtn.disabled = false;
           state.products.push(payload);
           renderProducts();
           showToast("नई सेवा (संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट) जुड़ गई!", "success");
@@ -1530,9 +1572,9 @@
         };
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/products", {
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/products", {
               method: "POST",
-              headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+              extraHeaders: { "Content-Type": "application/json", "Prefer": "return=representation" },
               body: JSON.stringify(payload)
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1589,9 +1631,9 @@
         };
         if (state.isLiveSupabase && state.session) {
           try {
-            const resp = await fetch(SUPABASE_URL + "/rest/v1/coupons", {
+            const resp = await sbFetch(SUPABASE_URL + "/rest/v1/coupons", {
               method: "POST",
-              headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+              extraHeaders: { "Content-Type": "application/json", "Prefer": "return=representation" },
               body: JSON.stringify(payload)
             });
             if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1617,9 +1659,9 @@
           const nextState = !c.is_active;
           if (state.isLiveSupabase && state.session) {
             try {
-              const resp = await fetch(SUPABASE_URL + "/rest/v1/coupons?code=eq." + encodeURIComponent(code), {
+              const resp = await sbFetch(SUPABASE_URL + "/rest/v1/coupons?code=eq." + encodeURIComponent(code), {
                 method: "PATCH",
-                headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+                extraHeaders: { "Content-Type": "application/json", "Prefer": "return=minimal" },
                 body: JSON.stringify({ is_active: nextState })
               });
               if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -1635,9 +1677,8 @@
           if (!confirm("क्या आप वाकई कूपन " + code + " को हटाना चाहती हैं?")) return;
           if (state.isLiveSupabase && state.session) {
             try {
-              const resp = await fetch(SUPABASE_URL + "/rest/v1/coupons?code=eq." + encodeURIComponent(code), {
-                method: "DELETE",
-                headers: sbHeaders()
+              const resp = await sbFetch(SUPABASE_URL + "/rest/v1/coupons?code=eq." + encodeURIComponent(code), {
+                method: "DELETE"
               });
               if (!resp.ok) throw new Error("HTTP " + resp.status);
             } catch (err) {
