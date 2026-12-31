@@ -714,24 +714,6 @@
             <p class="text-sm text-stone-600 mt-1" data-i18n="consultSub">अपनी आवश्यकता के अनुसार ऑनलाइन परामर्श पैकेज या प्रत्यक्ष भेंट चुनें।</p>
           </div>
 
-          <!-- Flagship Sample Report Preview Banner -->
-          <div class="rounded-xl bg-gradient-to-r from-[#FBF8F3] to-[#F7EFE4] border border-gold/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="space-y-0.5">
-              <div class="text-xs font-bold text-maroon uppercase tracking-wide">Sampurna Vedic Life Report • संपूर्ण वैदिक जीवन रिपोर्ट</div>
-              <p class="text-xs text-stone-700">हमारे 30 प्रमुख महा-प्रश्न + 3 विशेष निजी प्रश्न — बुकिंग से पहले हमारी 17-पृष्ठ सैंपल रिपोर्ट देखें।</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <a href="Sample_Report_Kundli_Sahi_Hai.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-xs font-semibold transition-colors">
-                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                <span>प्रीव्यू PDF</span>
-              </a>
-              <a href="Sample_Report_Kundli_Sahi_Hai.pdf" download="Sample_Report_Kundli_Sahi_Hai.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-cream text-maroon-dark border border-maroon/35 text-xs font-semibold transition-colors">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>डाउनलोड</span>
-              </a>
-            </div>
-          </div>
-
           <!-- Dynamic Service Cards (populated from /api/catalog) -->
           <div class="space-y-2.5">
             <label class="block text-sm font-bold text-maroon-dark" data-i18n="selectServiceLbl">1. सेवा चुनें</label>
@@ -2875,7 +2857,9 @@
           { code: "online_q1", name_hi: "1 प्रश्न परामर्श", name_en: "1 Question Consultation", mrp_inr: 500, discount_pct: 50, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: false, form_type: "questions" },
           { code: "online_q5", name_hi: "5 प्रश्न विस्तृत परामर्श", name_en: "5 Questions Consultation", mrp_inr: 1500, discount_pct: 50, max_questions: 5, is_active: true, is_popular: true, pay_at_visit: false, form_type: "questions" },
           { code: "online_q10", name_hi: "10 प्रश्न संपूर्ण परामर्श", name_en: "10 Questions Consultation", mrp_inr: 2500, discount_pct: 50, max_questions: 10, is_active: true, is_popular: false, pay_at_visit: false, form_type: "questions" },
-          { code: "face_to_face", name_hi: "प्रत्यक्ष भेंट (30 मिनट)", name_en: "Face-to-Face (30 Min)", mrp_inr: 1000, discount_pct: 0, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: true, form_type: "face_to_face" }
+          { code: "face_to_face", name_hi: "प्रत्यक्ष भेंट (30 मिनट)", name_en: "Face-to-Face (30 Min)", mrp_inr: 1000, discount_pct: 0, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: true, form_type: "face_to_face" },
+          { code: "life_report_25", name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट (Sampurna Vedic Life Report)", name_en: "Sampurna Vedic Life Report", mrp_inr: 2000, discount_pct: 50, max_questions: 3, is_active: true, is_popular: false, pay_at_visit: false, form_type: "questions" },
+          { code: "report_face_to_face", name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट (30 मिनट)", name_en: "Sampurna Vedic Life Report + Face-to-Face (30 Min)", mrp_inr: 3000, discount_pct: 40, max_questions: 3, is_active: true, is_popular: false, pay_at_visit: false, form_type: "report_face_to_face" }
         ];
         const commerce = {
           products: FALLBACK_PRODUCTS.slice(),
@@ -2906,34 +2890,78 @@
           return commerce.products.find(function (p) { return p.code === commerce.selectedCode; }) || commerce.products[0];
         }
 
+        function isReportF2fProduct(p) {
+          if (!p) return false;
+          const code = String(p.code || "").toLowerCase();
+          const ft = String(p.form_type || "").toLowerCase();
+          return ft === "report_face_to_face" || (code.indexOf("report") !== -1 && (code.indexOf("face") !== -1 || code.indexOf("f2f") !== -1 || code.indexOf("meeting") !== -1));
+        }
+
+        function isReportProduct(p) {
+          if (!p || isReportF2fProduct(p)) return false;
+          const code = String(p.code || "").toLowerCase();
+          return code === "life_report_25" || code.indexOf("report") !== -1;
+        }
+
         function renderServiceCards() {
           const grid = document.getElementById("service-cards-grid");
           if (!grid) return;
           const isEn = state.lang === "en";
           grid.innerHTML = commerce.products.map(function (p) {
             const sel = p.code === commerce.selectedCode;
+            const isCombo = isReportF2fProduct(p);
+            const isRep = isReportProduct(p);
+            const isAnyRep = isRep || isCombo;
             const mrp = Number(p.mrp_inr || 0);
             const disc = Number(p.discount_pct || 0);
             const offer = Math.round(mrp * (100 - disc) / 100);
-            const title = isEn ? (p.name_en || p.name_hi) : p.name_hi;
-            const badge = p.is_popular ? ('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon text-white">' + (isEn ? "Popular" : "लोकप्रिय") + '</span>') : "";
+            const title = isCombo
+              ? (isEn ? (p.name_en || "Sampurna Vedic Life Report + Face-to-Face (30 Min)") : (p.name_hi || "संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट (30 मिनट)"))
+              : (isRep
+                ? (isEn ? "Sampurna Vedic Life Report" : "संपूर्ण वैदिक जीवन रिपोर्ट (Sampurna Vedic Life Report)")
+                : (isEn ? (p.name_en || p.name_hi) : p.name_hi));
+            const badge = isCombo
+              ? ('<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-maroon text-white shrink-0">' + (isEn ? "Report + Meeting Combo" : "रिपोर्ट + भेंट कॉम्बो") + '</span>')
+              : (isRep
+                ? ('<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-gold text-white shrink-0">' + (isEn ? "Flagship Report" : "फ्लैगशिप रिपोर्ट") + '</span>')
+                : (p.is_popular ? ('<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-maroon text-white shrink-0">' + (isEn ? "Popular" : "लोकप्रिय") + '</span>') : ""));
             const discTag = disc > 0 ? ('<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">' + disc + '% ' + (isEn ? "OFF" : "छूट") + '</span>') : "";
-            const sub = p.pay_at_visit
-              ? (isEn ? "30 Min • Pay at visit (Thaltej, Ahmedabad)" : "30 मिनट • भेंट के समय भुगतान")
-              : (isEn ? (p.max_questions + " Question" + (p.max_questions > 1 ? "s" : "") + " • WhatsApp & Email") : (p.max_questions + " प्रश्न • WhatsApp व ईमेल पर उत्तर"));
+            const sub = isCombo
+              ? (isEn
+                ? "Fixed 30 Master Questions + 3 Personal Questions • 17-Page PDF Report + 30-Min Face-to-Face Meeting (Thaltej, Ahmedabad)"
+                : "हमारे 30 प्रमुख महा-प्रश्न + 3 विशेष निजी प्रश्न • 17-पृष्ठ विस्तृत PDF रिपोर्ट + 30 मिनट प्रत्यक्ष भेंट (थलतेज, अहमदाबाद)")
+              : (isRep
+                ? (isEn ? "Fixed 30 Master Questions + 3 Personal Questions • 17-Page Personalized PDF Report" : "हमारे 30 प्रमुख महा-प्रश्न + 3 विशेष निजी प्रश्न • 17-पृष्ठ विस्तृत PDF रिपोर्ट")
+                : (p.pay_at_visit
+                  ? (isEn ? "30 Min • Pay at visit (Thaltej, Ahmedabad)" : "30 मिनट • भेंट के समय भुगतान")
+                  : (isEn ? (p.max_questions + " Question" + (p.max_questions > 1 ? "s" : "") + " • WhatsApp & Email") : (p.max_questions + " प्रश्न • WhatsApp व ईमेल पर उत्तर"))));
+            const sampleBtns = isAnyRep
+              ? ('<div class="flex flex-wrap items-center gap-2 mt-2 sm:mt-0">' +
+                  '<a href="Sample_Report_Kundli_Sahi_Hai.pdf" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-maroon hover:bg-maroon-dark text-white text-xs font-semibold transition-colors">' +
+                    '<span>' + (isEn ? "Preview Sample PDF" : "सैंपल PDF देखें") + '</span>' +
+                  '</a>' +
+                  '<a href="Sample_Report_Kundli_Sahi_Hai.pdf" download="Sample_Report_Kundli_Sahi_Hai.pdf" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-cream text-maroon-dark border border-maroon/35 text-xs font-semibold transition-colors">' +
+                    '<span>' + (isEn ? "Download" : "डाउनलोड") + '</span>' +
+                  '</a>' +
+                '</div>')
+              : "";
             return (
-              '<button type="button" data-prod-code="' + p.code + '" class="service-card-btn p-4 rounded-xl text-left transition-all border-2 ' +
-                (sel ? 'border-maroon bg-maroon-soft shadow-sm' : 'border-[#E8DDD0] bg-ivory/40 hover:bg-ivory') + '">' +
+              '<div role="button" tabindex="0" data-prod-code="' + p.code + '" class="service-card-btn cursor-pointer p-4 rounded-xl text-left transition-all border-2 ' +
+                (isAnyRep ? 'sm:col-span-2 ' : '') +
+                (sel ? 'border-maroon bg-maroon-soft shadow-sm' : (isAnyRep ? 'border-gold/60 bg-gradient-to-r from-[#FBF8F3] to-[#F7EFE4] hover:border-maroon' : 'border-[#E8DDD0] bg-ivory/40 hover:bg-ivory')) + '">' +
                 '<div class="flex items-start justify-between gap-2">' +
                   '<div class="font-bold text-maroon-dark text-sm sm:text-base">' + title + '</div>' + badge +
                 '</div>' +
                 '<div class="text-xs text-stone-600 mt-1">' + sub + '</div>' +
-                '<div class="flex items-center gap-2 mt-2.5">' +
-                  (disc > 0 ? ('<span class="text-xs text-stone-400 line-through">₹' + mrp.toLocaleString("en-IN") + '</span>') : '') +
-                  '<span class="text-base font-bold text-maroon-dark">₹' + offer.toLocaleString("en-IN") + '</span>' +
-                  discTag +
+                '<div class="flex flex-wrap items-center justify-between gap-2 mt-2.5">' +
+                  '<div class="flex items-center gap-2">' +
+                    (disc > 0 ? ('<span class="text-xs text-stone-400 line-through">₹' + mrp.toLocaleString("en-IN") + '</span>') : '') +
+                    '<span class="text-base font-bold text-maroon-dark">₹' + offer.toLocaleString("en-IN") + '</span>' +
+                    discTag +
+                  '</div>' +
+                  sampleBtns +
                 '</div>' +
-              '</button>'
+              '</div>'
             );
           }).join("");
         }
@@ -2945,24 +2973,37 @@
           const opdBox = document.getElementById("opd-fields");
           const p = getSelectedProduct();
           if (!wrap || !p) return;
-          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+          const isCombo = isReportF2fProduct(p);
+          const isRep = isReportProduct(p);
+          const isF2fOnly = (p.form_type === "face_to_face" || !!p.pay_at_visit) && !isCombo;
+          const needsOpd = isF2fOnly || isCombo;
           const isEn = state.lang === "en";
-          if (opdBox) opdBox.classList.toggle("hidden", !isF2f);
+          if (opdBox) opdBox.classList.toggle("hidden", !needsOpd);
 
           const existing = Array.from(wrap.querySelectorAll(".dyn-q-input")).map(function (el) { return el.value; });
-          const count = isF2f ? 1 : Math.min(10, Math.max(1, Number(p.max_questions || 1)));
-          if (hint) hint.textContent = isF2f ? (isEn ? "Optional" : "वैकल्पिक") : (count + (isEn ? (count > 1 ? " Questions" : " Question") : " प्रश्न"));
-          if (lbl) lbl.textContent = isF2f
+          const count = isF2fOnly ? 1 : ((isRep || isCombo) ? 3 : Math.min(10, Math.max(1, Number(p.max_questions || 1))));
+          if (hint) hint.textContent = isF2fOnly
+            ? (isEn ? "Optional" : "वैकल्पिक")
+            : (isCombo
+              ? (isEn ? "30 Master + 3 Personal + 30-Min Visit" : "30 प्रमुख + 3 निजी प्रश्न + 30 मिनट भेंट")
+              : (isRep ? (isEn ? "30 Master + 3 Personal" : "30 प्रमुख + 3 विशेष निजी प्रश्न") : (count + (isEn ? (count > 1 ? " Questions" : " Question") : " प्रश्न"))));
+          if (lbl) lbl.textContent = isF2fOnly
             ? (isEn ? "3. Your Question (Optional — can also ask during visit)" : "3. अपना प्रश्न लिखें (वैकल्पिक — भेंट के समय भी पूछ सकते हैं)")
-            : (isEn ? ("3. Enter Your Question" + (count > 1 ? "s" : "")) : (count > 1 ? ("3. अपने " + count + " प्रश्न क्रम से लिखें") : "3. अपना प्रश्न विस्तार से लिखें"));
+            : (isCombo
+              ? (isEn ? "3. Your 3 Personal Questions (Optional — 30 Master Questions included & can discuss in meeting)" : "3. अपने 3 विशेष निजी प्रश्न लिखें (वैकल्पिक — 30 प्रमुख महा-प्रश्न रिपोर्ट में शामिल हैं व भेंट में भी चर्चा होगी)")
+              : (isRep
+                ? (isEn ? "3. Enter Your 3 Personal Questions (30 Master Questions are auto-included)" : "3. अपने 3 विशेष निजी प्रश्न लिखें (30 प्रमुख महा-प्रश्न रिपोर्ट में अपने-आप शामिल हैं)")
+                : (isEn ? ("3. Enter Your Question" + (count > 1 ? "s" : "")) : (count > 1 ? ("3. अपने " + count + " प्रश्न क्रम से लिखें") : "3. अपना प्रश्न विस्तार से लिखें"))));
 
           let htmlQs = "";
           for (let i = 0; i < count; i++) {
             const val = existing[i] || "";
-            const reqAttr = (!isF2f && i === 0) ? "required" : "";
-            const ph = isF2f
+            const reqAttr = (!isF2fOnly && !isCombo && i === 0) ? "required" : "";
+            const ph = isF2fOnly
               ? (isEn ? "Optional brief topic for our 30-min discussion..." : "भेंट के लिए संक्षिप्त विषय (वैकल्पिक)...")
-              : (isEn ? ("Question " + (i + 1) + (i === 0 ? " (Required)" : " (Optional)")) : ("प्रश्न " + (i + 1) + (i === 0 ? " (आवश्यक)" : " (वैकल्पिक)")));
+              : (isCombo
+                ? (isEn ? ("Personal Question " + (i + 1) + " (Optional)") : ("विशेष निजी प्रश्न " + (i + 1) + " (वैकल्पिक)"))
+                : (isEn ? ("Question " + (i + 1) + (i === 0 ? " (Required)" : " (Optional)")) : ("प्रश्न " + (i + 1) + (i === 0 ? " (आवश्यक)" : " (वैकल्पिक)"))));
             if (count === 1) {
               htmlQs += '<textarea rows="4" maxlength="600" ' + reqAttr + ' placeholder="' + ph + '" class="dyn-q-input w-full px-3.5 py-2.5 rounded-lg border border-stone-300 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none text-sm bg-ivory/40">' + val + '</textarea>';
             } else {
@@ -2996,9 +3037,16 @@
           const loySav = q ? Number(q.loyalty_savings_inr || 0) : 0;
           const isFof = q ? !!q.is_first_order_free : false;
           const finalInr = q ? Number(q.final_inr) : afterOffer;
-          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+          const isPayAtVisit = !!p.pay_at_visit;
+          const isRep = isReportProduct(p);
+          const isCombo = isReportF2fProduct(p);
+          const sumName = isCombo
+            ? (isEn ? (p.name_en || "Sampurna Vedic Life Report + Face-to-Face (30 Min)") : (p.name_hi || "संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट (30 मिनट)"))
+            : (isRep
+              ? (isEn ? "Sampurna Vedic Life Report" : "संपूर्ण वैदिक जीवन रिपोर्ट")
+              : (isEn ? (p.name_en || p.name_hi) : p.name_hi));
 
-          document.getElementById("sum-service-name").textContent = isEn ? (p.name_en || p.name_hi) : p.name_hi;
+          document.getElementById("sum-service-name").textContent = sumName;
           document.getElementById("sum-mrp").textContent = "₹" + mrp.toLocaleString("en-IN");
           const offerSav = Math.max(0, mrp - afterOffer);
           document.getElementById("sum-offer-row").classList.toggle("hidden", offerSav <= 0 || isFof);
@@ -3015,7 +3063,7 @@
           document.getElementById("sum-final").textContent = isFof ? "₹0" : ("₹" + finalInr.toLocaleString("en-IN"));
 
           const submitLbl = document.getElementById("consult-submit-label");
-          if (isF2f) {
+          if (isPayAtVisit) {
             submitLbl.textContent = isEn ? "Book Face-to-Face Appointment (Pay at Visit)" : "प्रत्यक्ष भेंट अपॉइंटमेंट बुक करें (भेंट पर भुगतान)";
           } else if (finalInr === 0) {
             submitLbl.textContent = isEn ? "Confirm Free First Consultation (₹0)" : "निःशुल्क पहला परामर्श कन्फर्म करें (₹0)";
@@ -3208,7 +3256,8 @@
           const email = document.getElementById("consult-email").value.trim().toLowerCase();
           if (!email) { showToast("कृपया मान्य ईमेल दर्ज करें।", "error"); return; }
 
-          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit;
+          const isCombo = isReportF2fProduct(p);
+          const isF2f = p.form_type === "face_to_face" || !!p.pay_at_visit || isCombo;
           const opdDate = document.getElementById("opd-date").value.trim();
           const opdSlot = document.getElementById("opd-slot").value;
           if (isF2f && !parseDobToIso(opdDate)) {

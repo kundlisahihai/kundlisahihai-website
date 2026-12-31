@@ -299,6 +299,10 @@
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             ताज़ा करें
           </button>
+          <button id="quick-add-report-f2f-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-dark text-white text-xs font-semibold shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            + रिपोर्ट + प्रत्यक्ष भेंट जोड़ें
+          </button>
           <button id="toggle-new-product-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-xs font-semibold shadow-sm">
             <i data-lucide="plus" class="w-4 h-4"></i>
             नई सेवा जोड़ें
@@ -507,6 +511,8 @@
               <option value="online_q1">केवल 1 प्रश्न</option>
               <option value="online_q5">केवल 5 प्रश्न</option>
               <option value="online_q10">केवल 10 प्रश्न</option>
+              <option value="life_report_25">केवल संपूर्ण वैदिक जीवन रिपोर्ट</option>
+              <option value="report_face_to_face">केवल रिपोर्ट + प्रत्यक्ष भेंट</option>
             </select>
           </div>
           <div>
@@ -613,7 +619,8 @@
         { code: "online_q5", name_hi: "5 प्रश्न विस्तृत परामर्श", name_en: "5 Questions Consultation", mrp_inr: 1500, discount_pct: 50, max_questions: 5, is_active: true, is_popular: true, pay_at_visit: false, sort_order: 2 },
         { code: "online_q10", name_hi: "10 प्रश्न संपूर्ण परामर्श", name_en: "10 Questions Consultation", mrp_inr: 2500, discount_pct: 50, max_questions: 10, is_active: true, is_popular: false, pay_at_visit: false, sort_order: 3 },
         { code: "face_to_face", name_hi: "प्रत्यक्ष भेंट (30 मिनट)", name_en: "Face-to-Face (30 Min)", mrp_inr: 1000, discount_pct: 0, max_questions: 1, is_active: true, is_popular: false, pay_at_visit: true, sort_order: 4 },
-        { code: "life_report_25", name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट (PDF)", name_en: "Sampurna Vedic Life Report (PDF)", mrp_inr: 2000, discount_pct: 50, max_questions: 25, is_active: false, is_popular: false, pay_at_visit: false, sort_order: 5 },
+        { code: "life_report_25", name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट (PDF)", name_en: "Sampurna Vedic Life Report (PDF)", mrp_inr: 2000, discount_pct: 50, max_questions: 3, is_active: true, is_popular: false, pay_at_visit: false, sort_order: 5 },
+        { code: "report_face_to_face", name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट (30 मिनट)", name_en: "Sampurna Vedic Life Report + Face-to-Face (30 Min)", mrp_inr: 3000, discount_pct: 40, max_questions: 3, is_active: true, is_popular: false, pay_at_visit: false, form_type: "report_face_to_face", sort_order: 6 },
         { code: "match_making", name_hi: "विवाह कुंडली मिलान", name_en: "Marriage Match-Making", mrp_inr: 1000, discount_pct: 50, max_questions: 1, is_active: false, is_popular: false, pay_at_visit: false, sort_order: 6 }
       ];
 
@@ -932,6 +939,7 @@
           online_q10: "10 प्रश्न",
           face_to_face: "प्रत्यक्ष भेंट",
           life_report_25: "संपूर्ण वैदिक जीवन रिपोर्ट",
+          report_face_to_face: "रिपोर्ट + प्रत्यक्ष भेंट",
           match_making: "कुंडली मिलान"
         };
         const pLbl = prodLabels[c.product_code] || (c.question_count > 1 ? (c.question_count + " प्रश्न") : "");
@@ -1042,6 +1050,11 @@
       }
 
       function renderProducts() {
+        const qaBtn = document.getElementById("quick-add-report-f2f-btn");
+        if (qaBtn) {
+          const hasCombo = state.products.some(function (x) { return String(x.code || "").toLowerCase() === "report_face_to_face"; });
+          qaBtn.classList.toggle("hidden", hasCombo);
+        }
         const wrap = document.getElementById("products-list");
         if (!state.products.length) {
           wrap.innerHTML = '<div class="col-span-full bg-white rounded-2xl border border-[#E8DDD0] p-8 text-center text-sm text-stone-500">अभी कोई सेवा उपलब्ध नहीं है।</div>';
@@ -1442,6 +1455,43 @@
 
       // Products Events
       document.getElementById("refresh-products-btn").addEventListener("click", loadProducts);
+      const qaComboBtn = document.getElementById("quick-add-report-f2f-btn");
+      if (qaComboBtn) {
+        qaComboBtn.addEventListener("click", async function () {
+          if (state.products.some(function (x) { return String(x.code || "").toLowerCase() === "report_face_to_face"; })) return;
+          const payload = {
+            code: "report_face_to_face",
+            name_hi: "संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट (30 मिनट)",
+            name_en: "Sampurna Vedic Life Report + Face-to-Face (30 Min)",
+            mrp_inr: 3000,
+            discount_pct: 40,
+            max_questions: 3,
+            is_active: true,
+            is_popular: false,
+            pay_at_visit: false,
+            form_type: "report_face_to_face",
+            sort_order: state.products.length + 1
+          };
+          qaComboBtn.disabled = true;
+          if (state.isLiveSupabase && state.session) {
+            try {
+              const resp = await fetch(SUPABASE_URL + "/rest/v1/products", {
+                method: "POST",
+                headers: sbHeaders({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+                body: JSON.stringify(payload)
+              });
+              if (!resp.ok) throw new Error("HTTP " + resp.status);
+            } catch (err) {
+              qaComboBtn.disabled = false;
+              showToast("सेवा जुड़ नहीं पाई: " + err.message, "error");
+              return;
+            }
+          }
+          state.products.push(payload);
+          renderProducts();
+          showToast("नई सेवा (संपूर्ण वैदिक जीवन रिपोर्ट + प्रत्यक्ष भेंट) जुड़ गई!", "success");
+        });
+      }
       document.getElementById("toggle-new-product-btn").addEventListener("click", function () {
         document.getElementById("new-product-form").classList.toggle("hidden");
       });
